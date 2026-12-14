@@ -124,7 +124,7 @@ if (
 
     $accounts = [
         [
-            'Student',
+            'student',
             'student_id',
             'student_name',
             'student_password',
