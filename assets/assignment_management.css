@@ -1,0 +1,545 @@
+/* ASSIGNMENT MANAGEMENT: TABS, FORMS AND SCHEDULING */
+@media screen {
+    body .main-workspace.assignment-workspace {
+        background: #fff;
+    }
+
+    .assignment-workspace .assignment-page {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0 0 36px;
+        box-sizing: border-box;
+        color: #263247;
+        font: 400 14px/1.6 Arial, sans-serif;
+    }
+
+    .assignment-workspace .assignment-page h1 {
+        margin: 0 0 6px;
+        color: #000080;
+        font: 700 28px/1.25 Arial, sans-serif;
+        letter-spacing: -.6px;
+    }
+
+    .assignment-workspace .assignment-page>p {
+        margin: 0 0 24px;
+        color: #69758a;
+        font-size: 14px;
+    }
+
+    /* Tabs */
+    .assignment-workspace .assignment-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        width: fit-content;
+        max-width: 100%;
+        margin: 24px 0;
+        padding: 5px;
+        border-radius: 12px;
+        background: #eaf0f7;
+    }
+
+    .assignment-workspace .assignment-tab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 8px 19px;
+        border-radius: 8px;
+        color: #5c6980;
+        text-decoration: none;
+        font-weight: 600;
+        transition: background* .15s, color .15s;
+    }
+
+    .assignment-workspace .assignment-tab:hover {
+        background: #f6f8fc;
+        color: #000080;
+    }
+
+    .assignment-workspace .assignment-tab[aria-current="page"] {
+        background: #fff;
+        color: #000080;
+        box-shadow: 0 1px 5px #172e6512;
+    }
+
+    /* Cards */
+    .assignment-workspace .assignment-panel {
+        margin-top: 20px;
+        padding: 24px;
+        border: 1px solid #e1e7ef;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 3px 14px #18274703;
+    }
+
+    .assignment-workspace .assignment-panel h2 {
+        margin: 0 0 6px;
+        color: #000080;
+        font: 600 18px/1.4 Arial, sans-serif;
+    }
+
+    .assignment-workspace .assignment-panel>p {
+        margin: 0 0 18px;
+        color: #718096;
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .assignment-workspace .assignment-staff-grid {
+        display: block;
+        margin-top: 20px;
+    }
+
+    .assignment-workspace .assignment-staff-grid>.assignment-panel {
+        margin: 20px 0 0;
+    }
+
+    /* Fields */
+    .assignment-workspace .assignment-field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        min-width: 0;
+        margin: 0 0 18px;
+    }
+
+    .assignment-workspace .assignment-field label {
+        color: #000080;
+        font: 600 13px/1.4 Arial, sans-serif;
+    }
+
+    .assignment-workspace .assignment-page select,
+    .assignment-workspace .assignment-page input[type="datetime-local"],
+    .assignment-workspace .assignment-page #scheduleOpening,
+    .assignment-workspace .assignment-page #scheduleClosing {
+        width: 100%;
+        min-width: 0;
+        min-height: 46px;
+        padding: 10px 13px;
+        border: 1px solid #d9e1ec;
+        border-radius: 9px;
+        background: #fff;
+        color: #24344f;
+        font: 400 14px/1.5 Arial, sans-serif;
+        box-sizing: border-box;
+    }
+
+    .assignment-workspace .assignment-page select:focus-visible,
+    .assignment-workspace .assignment-page input[type="datetime-local"]:focus-visible,
+    .assignment-workspace .assignment-page #scheduleOpening:focus-visible,
+    .assignment-workspace .assignment-page #scheduleClosing:focus-visible {
+        border-color: #000080;
+        outline: 3px solid #0000800d;
+        outline-offset: 1px;
+    }
+
+    .assignment-workspace .assignment-page select:disabled,
+    .assignment-workspace .assignment-page button:disabled {
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+    /* Current assignments */
+    .assignment-workspace .assignment-current {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid #e4eaf2;
+        border-radius: 10px;
+        background: #f8fafc;
+        color: #33445e;
+        font: 400 14px/1.6 Arial, sans-serif;
+        box-sizing: border-box;
+    }
+
+    .assignment-workspace .assignment-status {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 20px;
+        background: #edf1f7;
+        color: #65738b;
+        font: 600 11px/1.6 Arial, sans-serif;
+        white-space: nowrap;
+    }
+
+    .assignment-workspace .assignment-status[data-status="assigned"],
+    .assignment-workspace .assignment-status[data-status="open"] {
+        background: #e7f5ee;
+        color: #23734d;
+    }
+
+    .assignment-workspace .assignment-status[data-status="scheduled"] {
+        background: #eaf0ff;
+        color: #4264a9;
+    }
+
+    .assignment-workspace .assignment-status[data-status="closed"] {
+        background: #fff0eb;
+        color: #a35f40;
+    }
+
+    .assignment-workspace .assignment-panel .assignment-note {
+        margin: 12px 0 18px;
+        padding: 12px 14px;
+        border: 0;
+        border-radius: 9px;
+        background: #f5f7fb;
+        color: #6c7890;
+        font: 400 12px/1.65 Arial, sans-serif;
+    }
+
+    .assignment-workspace .assignment-note i {
+        margin-right: 5px;
+    }
+
+    /* Edit assignment */
+    .assignment-workspace .examiner-change {
+        margin-top: 12px;
+    }
+
+    .assignment-workspace .examiner-change>summary {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        width: fit-content;
+        padding: 7px 11px;
+        border: 1px solid #e0e7f2;
+        border-radius: 7px;
+        color: #31578f;
+        font: 600 12px/1.5 Arial, sans-serif;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .assignment-workspace .examiner-change>summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .assignment-workspace .examiner-change>summary::after {
+        content: "+";
+        margin-left: 8px;
+    }
+
+    .assignment-workspace .examiner-change[open]>summary {
+        margin-bottom: 16px;
+        background: #f4f7fc;
+    }
+
+    .assignment-workspace .examiner-change[open]>summary::after {
+        content: "−";
+    }
+
+    /* Buttons */
+    .assignment-workspace .assignment-save {
+        display: flex;
+        width: fit-content;
+        margin-inline-start: auto;
+        align-items: center;
+        justify-content: center;
+        min-height: 43px;
+        margin-top: 8px;
+        padding: 10px 18px;
+        border: 1px solid #000080;
+        border-radius: 8px;
+        background: #000080;
+        color: #fff;
+        font: 600 13px/1.5 Arial, sans-serif;
+        box-shadow: none;
+        cursor: pointer;
+    }
+
+    .assignment-workspace .assignment-save:hover {
+        border-color: #101065;
+        background: #101065;
+    }
+
+    .assignment-workspace .assignment-save:focus-visible,
+    .assignment-workspace .assignment-tab:focus-visible,
+    .assignment-workspace .examiner-change>summary:focus-visible {
+        outline: 3px solid #bfd1f3;
+        outline-offset: 2px;
+    }
+
+    /* Schedule */
+    .assignment-workspace .assignment-period-grid,
+    .assignment-workspace .assignment-date-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin: 18px 0;
+    }
+
+    .assignment-workspace .assignment-period-card {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 7px 12px;
+        padding: 18px;
+        border: 1px solid #e2e8f1;
+        border-radius: 12px;
+        background: #fbfcfe;
+    }
+
+    .assignment-workspace .assignment-period-card strong {
+        align-self: center;
+        color: #2a3e5a;
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .assignment-workspace .assignment-period-card p {
+        grid-column: 1 / -1;
+        margin: 0;
+        color: #738098;
+        font: 400 13px/1.5 Arial, sans-serif;
+    }
+
+    .assignment-workspace .assignment-date-grid .assignment-field {
+        margin: 0;
+    }
+
+    .assignment-workspace #scheduleSaveStatus {
+        margin-top: 12px;
+        font-size: 13px;
+    }
+
+    /* Feedback */
+    .assignment-workspace .assignment-alert,
+    .assignment-workspace .assignment-success {
+        margin: 18px 0;
+        padding: 12px 16px;
+        border-radius: 9px;
+        font-size: 13px;
+    }
+
+    .assignment-workspace .assignment-alert {
+        background: #fef2f2;
+        color: #991b1b;
+    }
+
+    .assignment-workspace .assignment-success {
+        background: #f0fdf4;
+        color: #166534;
+    }
+
+}
+
+/* Stack the assignment layout on narrow screens. */
+@media screen and (max-width: 680px) {
+    .assignment-workspace .assignment-page h1 {
+        font-size: 24px;
+    }
+
+    .assignment-workspace .assignment-panel {
+        padding: 18px;
+    }
+
+    .assignment-workspace .assignment-tabs {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .assignment-workspace .assignment-tab {
+        flex: 1;
+        padding: 8px 10px;
+    }
+
+    .assignment-workspace .assignment-period-grid,
+    .assignment-workspace .assignment-date-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Section navigation, current assessment, and academic calendar */
+.assignment-workspace .assignment-section-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px;
+    margin: 1.5rem 0;
+    border: 1px solid #dbe4f1;
+    border-radius: 14px;
+    background: #eef3fa;
+}
+
+.assignment-workspace .assignment-section-nav .assignment-tab {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 44px;
+    padding: .65rem .5rem;
+    border-radius: 9px;
+    color: #33476a;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+}
+
+.assignment-workspace .assignment-section-nav .assignment-tab:hover {
+    background: #fff;
+    color: #161872;
+}
+
+.assignment-workspace .assignment-section-nav .assignment-tab[aria-current="page"] {
+    background: #171983;
+    color: #fff;
+}
+
+.assignment-workspace .assignment-section-nav .assignment-tab:focus-visible {
+    outline: 2px solid #3f58b4;
+    outline-offset: 2px;
+}
+
+.assignment-current-summary {
+    box-sizing: border-box;
+    width: min(100%, 600px);
+    margin: 0 0 1rem;
+    padding: .85rem 1rem;
+    border: 1px solid #dbe4f1;
+    border-inline-start: 4px solid #171983;
+    border-radius: 10px;
+    background: #f5f8fd;
+}
+
+.assignment-current-summary dt {
+    color: #4b5c79;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.assignment-current-summary dd {
+    margin: .2rem 0 0;
+    color: #192752;
+    font-size: 1.05rem;
+    font-weight: 700;
+}
+
+.assignment-calendar-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    max-width: 760px;
+}
+
+.assignment-workspace .assignment-calendar-form .assignment-field {
+    min-width: 0;
+    margin: 0;
+}
+
+.assignment-workspace .assignment-calendar-form .assignment-field :is(input, select) {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: .6rem .75rem;
+    border: 1px solid #dbe4f1;
+    border-radius: 9px;
+    background: #fff;
+    color: #192752;
+    font: inherit;
+}
+
+.assignment-calendar-form .assignment-save {
+    grid-column: 1 / -1;
+    justify-self: end;
+}
+
+.assignment-calendar-heading {
+    margin: 1.75rem 0 .75rem;
+    color: #192752;
+}
+
+.assignment-workspace .assignment-calendar-list {
+    display: grid;
+    gap: .55rem;
+    max-width: 760px;
+    padding: 0;
+    list-style: none;
+}
+
+.assignment-calendar-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .4rem .8rem;
+    padding: .75rem 1rem;
+    border: 1px solid #dbe4f1;
+    border-radius: 9px;
+    color: #192752;
+}
+
+.assignment-calendar-dates {
+    display: block;
+    margin-top: .2rem;
+    color: #4b5c79;
+    font-size: .875rem;
+}
+
+.assignment-calendar-current {
+    padding: .25rem .55rem;
+    border-radius: 999px;
+    background: #e6f5eb;
+    color: #205b37;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+@media (max-width: 1050px) {
+    .assignment-workspace .assignment-section-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+
+    .assignment-workspace .assignment-section-nav,
+    .assignment-calendar-form {
+        grid-template-columns: 1fr;
+    }
+
+    .assignment-workspace .assignment-section-nav .assignment-tab {
+        justify-content: flex-start;
+        padding-inline: .85rem;
+    }
+}
+
+/* Style the opening and closing dates to match the academic calendar inputs. */
+.assignment-workspace .assignment-page .assignment-date-grid:is(input[type="date"], input[type="datetime-local"]) {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: .6rem .75rem;
+    border: 1px solid #dbe4f1;
+    border-radius: 9px;
+    background: #fff;
+    color: #192752;
+    font: inherit;
+}
+
+.assignment-workspace .assignment-page .assignment-date-grid:is(input[type="date"], input[type="datetime-local"]):focus-visible {
+    border-color: #000080;
+    outline: 2px solid #bfd1f3;
+    outline-offset: 1px;
+}
+
+.assignment-workspace .assignment-date-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.assignment-workspace .assignment-current-summary {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    box-sizing: border-box;
+}

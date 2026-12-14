@@ -1,0 +1,3586 @@
+	/* ASSESSMENT PAGES: BASE LAYOUT AND SHARED STYLES */
+	.proposal-workspace {
+	    background: #ffffff;
+	    padding: 35px 45px;
+	    overflow-y: auto;
+	}
+
+	.proposal-title {
+	    font-size: 2rem;
+	    font-weight: 800;
+	    color: #000080;
+	    margin-bottom: 6px;
+	}
+
+	.proposal-subtitle {
+	    color: #555;
+	    font-weight: 600;
+	    margin-bottom: 25px;
+	}
+
+	.proposal-card {
+	    background: #ffffff;
+	    border: 1px solid #d9d9d9;
+	    border-radius: 12px;
+	    padding: 22px 25px;
+	    margin-bottom: 22px;
+	    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+	}
+
+	.section-title {
+	    background: #063b18;
+	    color: #ffffff;
+	    padding: 10px 14px;
+	    font-size: 0.95rem;
+	    font-weight: 800;
+	    border-radius: 8px;
+	    margin-bottom: 18px;
+	    text-transform: uppercase;
+	}
+
+	.student-select-form {
+	    margin-bottom: 20px;
+	}
+
+	.student-select-form label {
+	    font-weight: 800;
+	    margin-right: 10px;
+	}
+
+	.student-select-form select {
+	    padding: 10px 12px;
+	    border-radius: 8px;
+	    min-width: 330px;
+	    border: 1px solid #cfcfcf;
+	    font-weight: 600;
+	}
+
+	.info-grid {
+	    display: grid;
+	    grid-template-columns: 180px 20px 1fr 180px 20px 1fr;
+	    gap: 14px 10px;
+	    align-items: center;
+	    font-size: 0.95rem;
+	}
+
+	.info-label {
+	    font-weight: 800;
+	}
+
+	.info-colon {
+	    font-weight: 800;
+	    text-align: center;
+	}
+
+	.info-value,
+	.info-input {
+	    min-height: 38px;
+	    background: #eeeeee;
+	    border-radius: 4px;
+	    padding: 10px 12px;
+	    border: none;
+	    font-weight: 600;
+	    box-sizing: border-box;
+	}
+
+	.info-input {
+	    width: 100%;
+	    font-family: inherit;
+	}
+
+	.upload-row {
+	    display: flex;
+	    gap: 14px;
+	    align-items: center;
+	    flex-wrap: wrap;
+	}
+
+	.dummy-file-input {
+	    padding: 10px;
+	    border: 1px solid #cfcfcf;
+	    border-radius: 8px;
+	}
+
+	.upload-status {
+	    display: none;
+	    margin-top: 14px;
+	    color: #0f7a2a;
+	    font-weight: 800;
+	}
+
+	.proposal-btn {
+	    border: none;
+	    background: #000080;
+	    color: #ffffff;
+	    padding: 12px 22px;
+	    border-radius: 8px;
+	    font-weight: 800;
+	    cursor: pointer;
+	}
+
+	.proposal-btn:hover {
+	    transform: translateY(-1px);
+	}
+
+	.comment-box {
+	    width: 100%;
+	    min-height: 110px;
+	    padding: 12px;
+	    border-radius: 8px;
+	    border: 1px solid #cfcfcf;
+	    resize: vertical;
+	    font-family: inherit;
+	    font-size: 0.95rem;
+	    box-sizing: border-box;
+	}
+
+	.final-comment {
+	    margin-top: 20px;
+	}
+
+	.checkbox-row {
+	    display: flex;
+	    align-items: center;
+	    gap: 10px;
+	    font-weight: 700;
+	}
+
+	.criteria-card {
+	    border: 1px solid #cfcfcf;
+	    border-radius: 10px;
+	    margin-bottom: 18px;
+	    overflow: hidden;
+	}
+
+	.criteria-header {
+	    background: #063b18;
+	    color: #ffffff;
+	    padding: 10px 14px;
+	    font-weight: 800;
+	    display: flex;
+	    justify-content: space-between;
+	}
+
+	.rating-row {
+	    display: grid;
+	    grid-template-columns: repeat(5, 1fr);
+	    gap: 10px;
+	    padding: 15px;
+	}
+
+	.rating-option {
+	    border: 1px solid #cfcfcf;
+	    border-radius: 8px;
+	    padding: 12px 8px;
+	    text-align: center;
+	    cursor: pointer;
+	    font-weight: 700;
+	    background: #f8f8f8;
+	}
+
+	.rating-option:hover {
+	    background: #e8ecff;
+	    border-color: #000080;
+	}
+
+	.rating-option input {
+	    display: block;
+	    margin: 0 auto 8px auto;
+	}
+
+	.rating-option small {
+	    display: block;
+	    font-size: 0.78rem;
+	    color: #555;
+	    margin-top: 4px;
+	}
+
+	.criteria-bottom {
+	    display: grid;
+	    grid-template-columns: 1fr 140px 150px;
+	    gap: 14px;
+	    padding: 0 15px 15px 15px;
+	}
+
+	.criteria-bottom textarea {
+	    min-height: 55px;
+	    border-radius: 8px;
+	    border: 1px solid #cfcfcf;
+	    padding: 10px;
+	    font-family: inherit;
+	}
+
+	.weight-box,
+	.mark-box {
+	    background: #f1f1f1;
+	    padding: 12px;
+	    border-radius: 8px;
+	    text-align: center;
+	    font-weight: 800;
+	}
+
+	.mark-box strong {
+	    color: #000080;
+	    font-size: 1.2rem;
+	}
+
+	.result-layout {
+	    display: grid;
+	    grid-template-columns: 1fr 250px;
+	    gap: 20px;
+	}
+
+	.result-box {
+	    background: #f7f7f7;
+	    border-radius: 10px;
+	    padding: 16px;
+	    border: 1px solid #ddd;
+	}
+
+	.result-line {
+	    display: flex;
+	    justify-content: space-between;
+	    margin-bottom: 12px;
+	    font-weight: 800;
+	}
+
+	.recommendation-box {
+	    background: #ffe4dc;
+	    color: #b30000;
+	    padding: 18px;
+	    border-radius: 10px;
+	    font-weight: 900;
+	    text-align: center;
+	    font-size: 1.1rem;
+	    margin-bottom: 15px;
+	}
+
+	.save-area {
+	    text-align: right;
+	    margin-bottom: 40px;
+	}
+
+	@media (max-width: 1200px) {
+
+	    .info-grid {
+	        grid-template-columns: 180px 20px 1fr;
+	    }
+
+	    .rating-row {
+	        grid-template-columns: 1fr;
+	    }
+
+	    .criteria-bottom {
+	        grid-template-columns: 1fr;
+	    }
+
+	    .result-layout {
+	        grid-template-columns: 1fr;
+	    }
+	}
+
+	/* ======================================== SECTION A - MATCH FORM STYLE ======================================== */
+
+	.proposal-section-a-card {
+	    padding: 0;
+	    overflow: hidden;
+	    border: 2px solid #000000;
+	    border-radius: 0;
+	    box-shadow: none;
+	}
+
+	.proposal-form-header {
+	    background: #063b18;
+	    color: #ffffff;
+	    padding: 10px 12px;
+	    font-weight: 900;
+	    font-size: 0.95rem;
+	    text-transform: uppercase;
+	    line-height: 1.4;
+	}
+
+	.proposal-form-header span {
+	    display: block;
+	    font-style: italic;
+	    font-size: 0.88rem;
+	    margin-top: 2px;
+	}
+
+	.section-a-layout {
+	    display: grid;
+	    grid-template-columns: 1fr 1fr;
+	    gap: 45px;
+	    padding: 22px 28px;
+	}
+
+	.section-a-left,
+	.section-a-right {
+	    display: flex;
+	    flex-direction: column;
+	    gap: 18px;
+	}
+
+	.section-a-row {
+	    display: grid;
+	    grid-template-columns: 190px 1fr;
+	    gap: 18px;
+	    align-items: center;
+	}
+
+	.section-a-label {
+	    font-weight: 900;
+	    font-size: 0.85rem;
+	    color: #000000;
+	    text-transform: uppercase;
+	    line-height: 1.25;
+	}
+
+	.section-a-label span {
+	    display: block;
+	    color: #777777;
+	    font-style: italic;
+	    font-size: 0.78rem;
+	    margin-top: 3px;
+	}
+
+	.section-a-value {
+	    min-height: 54px;
+	    background: #d9d9d9;
+	    padding: 12px 14px;
+	    font-size: 0.95rem;
+	    font-weight: 700;
+	    display: flex;
+	    align-items: center;
+	    color: #000000;
+	}
+
+	.signature-title {
+	    margin-top: 4px;
+	    font-weight: 900;
+	    font-size: 0.82rem;
+	    color: #000000;
+	    text-transform: uppercase;
+	}
+
+	.signature-title span {
+	    color: #777777;
+	}
+
+	.signature-box {
+	    height: 80px;
+	    background: #d9d9d9;
+	    color: #777777;
+	    font-size: 0.8rem;
+	    font-weight: 700;
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	}
+
+	.section-a-results {
+	    margin-top: 4px;
+	    border-top: 2px solid #000000;
+	    padding-top: 8px;
+	}
+
+	.result-title {
+	    color: #000080;
+	    font-weight: 900;
+	    font-size: 0.85rem;
+	    text-decoration: underline;
+	    margin-bottom: 6px;
+	}
+
+	.section-a-result-row {
+	    display: grid;
+	    grid-template-columns: 1fr 120px;
+	    align-items: center;
+	    font-size: 0.85rem;
+	    font-weight: 900;
+	    margin-bottom: 5px;
+	}
+
+	.section-a-result-row strong {
+	    text-align: center;
+	}
+
+	.recommendation-row strong {
+	    background: #ffc7d1;
+	    color: #b30000;
+	    padding: 5px 10px;
+	    font-weight: 900;
+	}
+
+	/* responsive */
+
+	@media (max-width: 1200px) {
+
+	    .section-a-layout {
+	        grid-template-columns: 1fr;
+	    }
+
+	    .section-a-row {
+	        grid-template-columns: 170px 1fr;
+	    }
+	}
+
+	/* ======================================== PROPOSAL DEFENSE - SECTION A FIX ======================================== */
+
+	.pd-section-a {
+	    width: 100%;
+	    background: #ffffff;
+	    border: 2px solid #000000;
+	    margin-bottom: 22px;
+	    box-sizing: border-box;
+	}
+
+	.pd-section-a-header {
+	    background: #063b18;
+	    color: #ffffff;
+	    padding: 10px 12px;
+	    font-weight: 900;
+	    font-size: 0.95rem;
+	    text-transform: uppercase;
+	    line-height: 1.4;
+	}
+
+	.pd-section-a-header span {
+	    display: block;
+	    font-size: 0.85rem;
+	    font-style: italic;
+	    margin-top: 2px;
+	}
+
+	.pd-section-a-content {
+	    display: grid;
+	    grid-template-columns: 1fr 1fr;
+	    gap: 50px;
+	    padding: 22px 28px;
+	    box-sizing: border-box;
+	}
+
+	.pd-section-a-left,
+	.pd-section-a-right {
+	    display: flex;
+	    flex-direction: column;
+	    gap: 20px;
+	}
+
+	.pd-info-row {
+	    display: grid;
+	    grid-template-columns: 190px 1fr;
+	    gap: 18px;
+	    align-items: center;
+	}
+
+	.pd-info-label {
+	    font-size: 0.85rem;
+	    font-weight: 900;
+	    color: #000000;
+	    text-transform: uppercase;
+	    line-height: 1.25;
+	}
+
+	.pd-info-label span {
+	    display: block;
+	    color: #777777;
+	    font-size: 0.78rem;
+	    font-style: italic;
+	    margin-top: 3px;
+	}
+
+	.pd-info-value {
+	    min-height: 55px;
+	    background: #d9d9d9;
+	    color: #000000;
+	    padding: 12px 14px;
+	    font-size: 0.95rem;
+	    font-weight: 700;
+	    display: flex;
+	    align-items: center;
+	    box-sizing: border-box;
+	}
+
+	.pd-signature-title {
+	    margin-top: 2px;
+	    font-size: 0.82rem;
+	    font-weight: 900;
+	    color: #000000;
+	    text-transform: uppercase;
+	}
+
+	.pd-signature-title span {
+	    color: #777777;
+	}
+
+	.pd-signature-box {
+	    height: 82px;
+	    background: #d9d9d9;
+	    color: #777777;
+	    font-size: 0.85rem;
+	    font-weight: 700;
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	}
+
+	.pd-result-box {
+	    margin-top: 2px;
+	    border-top: 2px solid #000000;
+	    padding-top: 8px;
+	}
+
+	.pd-result-title {
+	    color: #000080;
+	    font-weight: 900;
+	    font-size: 0.85rem;
+	    text-decoration: underline;
+	    margin-bottom: 6px;
+	}
+
+	.pd-result-row {
+	    display: grid;
+	    grid-template-columns: 1fr 120px;
+	    align-items: center;
+	    margin-bottom: 5px;
+	    font-size: 0.85rem;
+	    font-weight: 900;
+	}
+
+	.pd-result-row strong {
+	    text-align: center;
+	}
+
+	.pd-recommendation-fail {
+	    background: #ffc7d1;
+	    color: #b30000;
+	    padding: 5px 10px;
+	}
+
+	/* Responsive */
+
+	@media (max-width: 1200px) {
+
+	    .pd-section-a-content {
+	        grid-template-columns: 1fr;
+	        gap: 25px;
+	    }
+
+	    .pd-info-row {
+	        grid-template-columns: 170px 1fr;
+	    }
+	}
+
+	/* ======================================== SECTION A SIGNATURE + STAMP ======================================== */
+
+	.signature-stamp-area {
+	    display: grid;
+	    grid-template-columns: 1fr 1fr;
+	    gap: 24px;
+	    margin-top: 25px;
+	}
+
+	.signature-box-area,
+	.stamp-box-area {
+	    border: 1px solid #cfcfcf;
+	    border-radius: 10px;
+	    padding: 18px;
+	    background: #fafafa;
+	}
+
+	.small-action-btn {
+	    margin-top: 12px;
+	}
+
+	.section-a-result-summary {
+	    margin-top: 25px;
+	    background: #f7f7f7;
+	    border: 1px solid #d9d9d9;
+	    border-radius: 10px;
+	    padding: 16px;
+	}
+
+	.result-summary-title {
+	    margin-bottom: 12px;
+	}
+
+	.result-summary-grid {
+	    display: grid;
+	    grid-template-columns: repeat(4, 1fr);
+	    gap: 14px;
+	}
+
+	.result-summary-item {
+	    background: #ffffff;
+	    border-radius: 8px;
+	    padding: 12px;
+	    text-align: center;
+	    border: 1px solid #dddddd;
+	}
+
+	.result-summary-item span {
+	    display: block;
+	    font-weight: 800;
+	    font-size: 0.85rem;
+	    margin-bottom: 8px;
+	}
+
+	.result-summary-item strong {
+	    color: #000080;
+	    font-size: 1.1rem;
+	}
+
+	@media (max-width: 1200px) {
+
+	    .signature-stamp-area {
+	        grid-template-columns: 1fr;
+	    }
+
+	    .result-summary-grid {
+	        grid-template-columns: 1fr 1fr;
+	    }
+	}
+
+	/* ======================================== SECTION A NEW LAYOUT Signature + Stamp one box, Result at side ======================================== */
+
+	.section-a-main-layout {
+	    display: grid;
+	    grid-template-columns: 1fr 1fr;
+	    gap: 30px;
+	}
+
+	.section-a-left-column,
+	.section-a-right-column {
+	    gap: 22px;
+	}
+
+	.info-grid-one {
+	    display: grid;
+	    grid-template-columns: 180px 20px 1fr;
+	    gap: 14px 10px;
+	    align-items: center;
+	    font-size: 0.95rem;
+	}
+
+	.signature-combined-box {
+	    border: 1px solid #cfcfcf;
+	    border-radius: 10px;
+	    padding: 18px;
+	    background: #fafafa;
+	}
+
+	.signature-label {
+	    display: block;
+	    font-weight: 800;
+	    margin-bottom: 12px;
+	}
+
+	.signature-label span {
+	    display: block;
+	    font-size: 0.82rem;
+	    font-weight: 600;
+	    color: #666666;
+	    margin-top: 4px;
+	}
+
+	.signature-pad {
+	    width: 100%;
+	    background: #ffffff;
+	    border: 2px dashed #999999;
+	    border-radius: 8px;
+	    display: block;
+	    touch-action: none;
+	    cursor: crosshair;
+	}
+
+	.signature-action-row {
+	    flex-wrap: wrap;
+	}
+
+	.signature-file-input {
+	    max-width: 230px;
+	}
+
+	.small-action-btn {
+	    border: none;
+	    background: #000080;
+	    color: #ffffff;
+	    padding: 10px 18px;
+	    border-radius: 8px;
+	    font-weight: 800;
+	    cursor: pointer;
+	}
+
+	.stamp-status {
+	    margin-top: 12px;
+	}
+
+	/* Result box at right side */
+
+	.section-a-result-side {
+	    margin-top: 8px;
+	    padding-top: 10px;
+	}
+
+	.result-summary-title {
+	    margin-bottom: 10px;
+	    text-transform: uppercase;
+	}
+
+	.result-side-row {
+	    grid-template-columns: 1fr 130px;
+	    margin-bottom: 8px;
+	}
+
+	.result-fail {
+	    background: #ffc7d1;
+	    color: #b30000;
+	    padding: 6px 10px;
+	    border-radius: 4px;
+	}
+
+	/* Responsive */
+
+	@media (max-width: 1200px) {
+
+	    .section-a-main-layout {
+	        grid-template-columns: 1fr;
+	    }
+
+	    .info-grid-one {
+	        grid-template-columns: 170px 20px 1fr;
+	    }
+
+	    .result-side-row {
+	        grid-template-columns: 1fr 120px;
+	    }
+	}
+
+	/* ======================================== SECTION A FIX: ACTION BUTTONS + RESULT HEIGHT ======================================== */
+
+	.section-a-main-layout {
+	    align-items: stretch;
+	}
+
+	.section-a-left-column,
+	.section-a-right-column {
+	    display: flex;
+	    flex-direction: column;
+	}
+
+	.signature-combined-box {
+	    flex: 1;
+	}
+
+	/* Let the Section A results panel fill the available space. */
+	.section-a-result-side {
+	    flex: 1;
+	    min-height: 320px;
+	    border: 1px solid #cfcfcf;
+	    border-radius: 10px;
+	    padding: 22px 26px;
+	    background: #fafafa;
+	    flex-direction: column;
+	    justify-content: center;
+	}
+
+	/* Set the top border of the Section A results panel. */
+	.section-a-result-side {
+	    border-top: 1px solid #cfcfcf !important;
+	}
+
+	/* Keep the signature and file controls on one row. */
+	.signature-action-row {
+	    flex-wrap: nowrap;
+	}
+
+	/* Set the file input width and align its contents vertically. */
+	.signature-file-input {
+	    width: 270px;
+	    max-width: 270px;
+	    display: flex;
+	    align-items: center;
+	}
+
+	/* Set spacing between the results heading and rows. */
+	.result-summary-title {
+	    margin-bottom: 18px;
+	}
+
+	.result-side-row {
+	    margin-bottom: 14px;
+	}
+
+	/* Set a minimum width for the recommendation label. */
+	.result-side-row strong#headerRecommendationBox {
+	    min-width: 130px;
+	}
+
+	/* SECTION A: RESULTS PANEL AND UPLOAD CONTROLS */
+	/* Result side: no box, only top line */
+
+	.section-a-result-side {
+	    flex: initial !important;
+	    min-height: unset !important;
+	    border: none !important;
+	    border-top: 2px solid #000000 !important;
+	    border-radius: 0 !important;
+	    background: transparent !important;
+	    padding: 14px 0 0 0 !important;
+	    margin-top: 28px !important;
+	    display: block !important;
+	}
+
+	/* Result title */
+
+	.result-summary-title {
+	    color: #000080 !important;
+	    font-weight: 900 !important;
+	    text-decoration: underline !important;
+	    margin-bottom: 14px !important;
+	}
+
+	/* Result rows */
+
+	.result-side-row {
+	    display: grid !important;
+	    grid-template-columns: 1fr 120px !important;
+	    align-items: center !important;
+	    margin-bottom: 12px !important;
+	    font-weight: 900 !important;
+	    font-size: 0.95rem !important;
+	}
+
+	.result-side-row strong {
+	    text-align: center !important;
+	}
+
+	/* Neutral recommendation until a grade class is assigned. */
+
+	.result-side-row strong#headerRecommendationBox {
+	    background: #f1f3f5;
+	    color: #475467;
+	    padding: 8px 12px !important;
+	    border-radius: 6px !important;
+	    text-align: center !important;
+	}
+
+	/* Signature box: don't force too tall */
+
+	.signature-combined-box {
+	    flex: initial !important;
+	    min-height: unset !important;
+	}
+
+	.signature-pad,
+	.section-f-signature-pad,
+	.proposal-workspace .chair-declaration-signature-preview {
+	    height: 160px;
+	}
+
+	.signature-action-row {
+	    display: flex;
+	    flex-direction: row;
+	    gap: 12px !important;
+	    align-items: center !important;
+	    margin-top: 14px !important;
+	    flex-wrap: unset !important;
+	}
+
+	/* Buttons don't get cut */
+
+	.signature-action-row .small-action-btn {
+	    margin-top: 0 !important;
+	    flex-shrink: 1;
+	    white-space: normal;
+	    padding: 10px 14px !important;
+	    font-size: 0.9rem !important;
+	}
+
+	/* File input fit in the middle */
+
+	.signature-file-input {
+	    width: 100% !important;
+	    max-width: none !important;
+	    height: 48px !important;
+	    box-sizing: border-box !important;
+	}
+
+	/* Upload success message below the row */
+
+	.stamp-status {
+	    display: none;
+	    margin-top: 14px !important;
+	    color: #0f7a2a !important;
+	    font-weight: 800 !important;
+	}
+
+	/* If screen smaller, allow row to wrap nicely */
+
+	@media (max-width: 1300px) {
+
+	    .signature-action-row {
+	        flex-wrap: wrap;
+	    }
+	}
+
+	/* ======================================== RUBRIC TABLE STYLE - PROPOSAL DEFENSE ======================================== */
+
+	.rubric-table-card {
+	    border: 1px solid #cfcfcf;
+	    border-radius: 12px;
+	    overflow: hidden;
+	    margin-bottom: 24px;
+	    background: #ffffff;
+	    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.08);
+	}
+
+	.rubric-criteria-title {
+	    background: #063b18;
+	    color: #ffffff;
+	    padding: 12px 16px;
+	    font-weight: 900;
+	    text-transform: uppercase;
+	    line-height: 1.35;
+	}
+
+	.rubric-criteria-title span {
+	    display: block;
+	    font-style: italic;
+	    font-size: 0.85rem;
+	    margin-top: 3px;
+	}
+
+	.rubric-cluster-box {
+	    background: #5b9bd5;
+	    color: #000000;
+	    padding: 12px 16px;
+	    font-size: 0.85rem;
+	    font-weight: 800;
+	    line-height: 1.6;
+	}
+
+	.rubric-table {
+	    width: 100%;
+	    border-collapse: collapse;
+	    table-layout: fixed;
+	}
+
+	.rubric-table th {
+	    background: #002060;
+	    color: #ffffff;
+	    padding: 14px 10px;
+	    font-size: 0.85rem;
+	    text-align: center;
+	    border: 1px solid #000000;
+	}
+
+	.rubric-table td {
+	    border: 1px solid #000000;
+	    vertical-align: middle;
+	}
+
+	/* Rubric table header alignment */
+
+	.rubric-table thead th.weight-col,
+	.rubric-table thead th.mark-col {
+	    text-align: center;
+	    vertical-align: middle;
+	    padding: 12px 8px;
+	    white-space: normal;
+	    box-sizing: border-box;
+	}
+
+	.rubric-table thead th.weight-col {
+	    border-right: 1px solid #000000;
+	}
+
+	.basis-text {
+	    padding: 14px;
+	    font-size: 0.82rem;
+	    line-height: 1.45;
+	    text-align: left;
+	}
+
+	.rating-cell {
+	    padding: 10px;
+	    text-align: center;
+	}
+
+	.rubric-radio-label {
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    gap: 8px;
+	    font-size: 0.82rem;
+	    font-weight: 800;
+	    cursor: pointer;
+	}
+
+	.rubric-radio-label input {
+	    width: 16px;
+	    height: 16px;
+	    cursor: pointer;
+	}
+
+	.weight-cell,
+	.mark-cell {
+	    text-align: center;
+	    font-weight: 900;
+	    font-size: 1.3rem;
+	    background: #ffffff;
+	}
+
+	.mark-cell span {
+	    color: #000080;
+	    font-size: 1.3rem;
+	}
+
+	.remarks-header {
+	    background: #063b18;
+	    color: #ffffff;
+	    padding: 8px 12px;
+	    font-size: 0.85rem;
+	    font-weight: 900;
+	}
+
+	.rubric-remarks {
+	    width: 100%;
+	    min-height: 90px;
+	    border: none;
+	    padding: 12px;
+	    resize: vertical;
+	    font-family: inherit;
+	    font-size: 0.9rem;
+	    box-sizing: border-box;
+	}
+
+	.rubric-remarks:focus {
+	    outline: 2px solid rgba(0, 0, 128, 0.18);
+	}
+
+	/* Radio selected effect */
+
+	.rubric-radio-label input:checked+span {
+	    color: #000080;
+	    font-weight: 900;
+	}
+
+	/* Responsive */
+
+	@media (max-width: 1200px) {
+
+	    .rubric-table {
+	        table-layout: auto;
+	    }
+
+	    .basis-text {
+	        font-size: 0.78rem;
+	    }
+
+	    .rubric-radio-label {
+	        flex-direction: column;
+	        gap: 4px;
+	    }
+	}
+
+	/* SECTION F: EXAMINER DECLARATION */
+	.section-f-form {
+	    padding: 0 !important;
+	    background: #ffffff !important;
+	    border: 1px solid #cfcfcf !important;
+	    border-radius: 14px !important;
+	    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06) !important;
+	    overflow: hidden !important;
+	}
+
+	.section-f-header {
+	    background: #063b18 !important;
+	    color: #ffffff !important;
+	    padding: 14px 18px !important;
+	    font-weight: 900 !important;
+	    font-size: 1rem !important;
+	    text-transform: uppercase !important;
+	}
+
+	.section-f-content {
+	    padding: 26px 30px !important;
+	}
+
+	.section-f-declaration {
+	    margin-bottom: 24px !important;
+	    line-height: 1.7 !important;
+	    font-size: 0.96rem !important;
+	}
+
+	.section-f-declaration .bm-text {
+	    color: #777777 !important;
+	    font-style: italic !important;
+	}
+
+	.section-f-layout {
+	    gap: 32px !important;
+	    align-items: start !important;
+	}
+
+	.section-f-left,
+	.section-f-right {
+	    min-width: 0;
+	    display: flex !important;
+	    flex-direction: column !important;
+	    gap: 18px !important;
+	}
+
+	/* left sign box */
+
+	.section-f-sign-box {
+	    border: 1px solid #d6d6d6;
+	    border-radius: 12px;
+	    padding: 18px;
+	    background: #fafafa;
+	}
+
+	.section-f-sign-title {
+	    font-size: 1rem;
+	    font-weight: 900;
+	    color: #000000;
+	    margin-bottom: 6px;
+	}
+
+	.section-f-sign-subtitle {
+	    font-size: 0.85rem;
+	    color: #666666;
+	    margin-bottom: 12px;
+	    line-height: 1.5;
+	}
+
+	.section-f-signature-pad {
+	    width: 100%;
+	    background: #ffffff;
+	    border: 2px dashed #999999;
+	    border-radius: 8px;
+	    display: block;
+	    touch-action: none;
+	    cursor: crosshair;
+	}
+
+	.section-f-sign-actions {
+	    display: flex;
+	    gap: 12px;
+	    flex-wrap: wrap;
+	    margin-top: 14px;
+	}
+
+	.section-f-stamp-label {
+	    text-align: center;
+	    font-size: 0.9rem;
+	    font-weight: 900;
+	}
+
+	.section-f-status {
+	    display: none;
+	    margin-top: 12px;
+	    color: #0f7a2a;
+	    font-weight: 900;
+	    font-size: 0.9rem;
+	}
+
+	/* right result side */
+
+	.section-f-result-row,
+	.chair-declaration-result-row {
+	    display: grid;
+	    grid-template-columns: minmax(0, 280px) minmax(0, min(240px, 55%));
+	    justify-content: start;
+	    gap: 16px;
+	    align-items: center;
+	}
+
+	.section-f-result-label {
+	    text-align: center;
+	}
+
+	.section-f-result-label strong {
+	    display: block;
+	    font-size: 0.95rem;
+	    font-weight: 900;
+	}
+
+	/* Shared Examiner / Chairperson result box base. Role-specific sizes remain below. */
+
+	.section-f-result-value,
+	.section-f-recommendation,
+	.section-f-phd-box,
+	.chair-declaration-result-row> :is(.section-f-result-value, .chair-declaration-recommendation, .section-f-phd-box) {
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    box-sizing: border-box;
+	}
+
+	.section-f-result-value {
+	    min-height: 62px;
+	    height: auto;
+	    padding: 12px;
+	    text-align: center;
+	    background: #f9fbfa;
+	    color: #203329;
+	    border: 1px solid #dfe7e1;
+	    border-radius: 9px;
+	    font-variant-numeric: tabular-nums;
+	    font-size: 1rem;
+	    font-weight: 800;
+	}
+
+	.section-f-recommendation {
+	    min-height: 62px;
+	    height: auto;
+	    padding: 12px;
+	    font-weight: 900;
+	    font-size: 1rem;
+	    border-radius: 9px;
+	    text-align: center;
+	}
+
+	.section-f-phd-box {
+	    min-height: 62px;
+	    height: auto;
+	    padding: 0;
+	    border: 1px solid #dfe7e1;
+	    border-radius: 9px;
+	    background: #ffffff;
+	    overflow: hidden;
+	}
+
+	.section-f-phd-box:has(.phd-yes) {
+	    background: #e8f5e9;
+	    color: #256b3b;
+	}
+
+	.section-f-phd-box:has(.phd-no) {
+	    background: #fdecec;
+	    color: #b42318;
+	}
+
+	.section-f-phd-box .assessment-phd-choice {
+	    width: 100%;
+	}
+
+	.section-f-phd-box .assessment-phd-value {
+	    background: transparent;
+	    color: inherit;
+	}
+
+	.section-f-phd-box input {
+	    width: 20px;
+	    height: 20px;
+	}
+
+	.section-f-upload-area {
+	    margin-top: 10px;
+	    display: flex;
+	    flex-direction: column;
+	    align-items: flex-end;
+	}
+
+	.marked-thesis-status {
+	    display: none;
+	    margin-top: 14px;
+	    color: #0f7a2a;
+	    font-weight: 900;
+	    text-align: right;
+	}
+
+	.section-f-phd-box .assessment-phd-value {
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    width: 100%;
+	    box-sizing: border-box;
+	    border-radius: 6px;
+	    font-weight: 800;
+	    text-align: center;
+	    min-height: 0;
+	    padding: 0;
+	    text-transform: uppercase;
+	}
+
+	/* recommendation colors */
+
+	.section-f-recommendation.rec-pass {
+	    background: var(--recommendation-pass-bg) !important;
+	    color: var(--recommendation-pass-text) !important;
+	}
+
+	.section-f-recommendation.rec-correction {
+	    background: #fff4cc !important;
+	    color: #8a5a00 !important;
+	}
+
+	.section-f-recommendation.rec-fail {
+	    background: #ffe4dc !important;
+	    color: #b30000 !important;
+	}
+
+	@media (max-width: 1200px) {
+
+	    .section-f-layout {
+	        grid-template-columns: 1fr !important;
+	    }
+
+	    .section-f-result-row:not(:has(> #finalRecommendationBox)) {
+	        grid-template-columns: 1fr !important;
+	    }
+
+	    .section-f-upload-area {
+	        align-items: flex-start;
+	    }
+
+	    .marked-thesis-status {
+	        text-align: left;
+	    }
+	}
+
+	/* FORCE SECTION F TO DISPLAY */
+
+	.section-f-form {
+	    display: block !important;
+	    visibility: visible !important;
+	    opacity: 1 !important;
+	    height: auto !important;
+	}
+
+	.section-f-content {
+	    display: block !important;
+	    visibility: visible !important;
+	    opacity: 1 !important;
+	    height: auto !important;
+	}
+
+	.section-f-layout {
+	    display: grid !important;
+	    grid-template-columns: 1fr 1fr !important;
+	}
+
+	/* PROPOSAL DEFENSE: PAGE SCROLLING AND SECTION F LAYOUT */
+	body:has(.sidebar-wrapper) .main-workspace.proposal-workspace {
+	    height: 100vh !important;
+	    min-height: 100vh !important;
+	    overflow-y: auto !important;
+	    overflow-x: hidden !important;
+	    display: block !important;
+	    padding-bottom: 140px !important;
+	}
+
+	/* Force Section F to appear */
+
+	body:has(.sidebar-wrapper) .proposal-workspace .section-f-form {
+	    display: block !important;
+	    visibility: visible !important;
+	    opacity: 1 !important;
+	    height: auto !important;
+	    min-height: fit-content !important;
+	    margin-top: 30px !important;
+	    margin-bottom: 40px !important;
+	    position: relative !important;
+	    z-index: 10 !important;
+	}
+
+	/* Make sure Section F content is visible */
+
+	body:has(.sidebar-wrapper) .proposal-workspace .section-f-content,
+	body:has(.sidebar-wrapper) .proposal-workspace .section-f-layout {
+	    display: block !important;
+	    visibility: visible !important;
+	    opacity: 1 !important;
+	    height: auto !important;
+	}
+
+	/* Return Section F layout to 2 columns */
+
+	body:has(.sidebar-wrapper) .proposal-workspace .section-f-layout {
+	    display: grid !important;
+	    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)) !important;
+	    gap: 32px !important;
+	}
+
+	/* Save button spacing */
+
+	body:has(.sidebar-wrapper) .proposal-workspace .save-area {
+	    margin-bottom: 120px !important;
+	}
+
+	/* RECOMMENDATION LABEL ALIGNMENT AND COLOURS */
+
+	/* PASS = Green */
+
+	/* Center the recommendation label inside the Examiner result box. */
+
+	#headerRecommendationBox {
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    text-align: center;
+	    line-height: 1.35;
+	}
+
+	.result-side-row strong#headerRecommendationBox.rec-pass,
+	:is(#recommendationBox, #finalRecommendationBox).rec-pass {
+	    background: var(--recommendation-pass-bg, #d9fbe3) !important;
+	    color: var(--recommendation-pass-text, #087a2a) !important;
+	}
+
+	.result-side-row strong#headerRecommendationBox.rec-correction,
+	:is(#recommendationBox, #finalRecommendationBox).rec-correction {
+	    background: var(--assessment-correction-bg, #fff4cc) !important;
+	    color: var(--assessment-correction-text, #8a5a00) !important;
+	}
+
+	/* FAIL = Red */
+
+	.result-side-row strong#headerRecommendationBox.rec-fail,
+	#headerRecommendationBox.rec-fail,
+	#recommendationBox.rec-fail,
+	#finalRecommendationBox.rec-fail {
+	    background: #ffe4dc !important;
+	    color: #b30000 !important;
+	}
+
+	/* ======================================== SAVE ASSESSMENT SUCCESS MESSAGE FIX ======================================== */
+
+	.save-assessment-status,
+	#saveAssessmentStatus,
+	.upload-status {
+	    display: none;
+	    margin-top: 16px;
+	    color: #087a2a !important;
+	    font-weight: 900 !important;
+	    text-align: right;
+	}
+
+	.save-assessment-status i,
+	#saveAssessmentStatus i,
+	.upload-status i {
+	    color: #087a2a !important;
+	    margin-right: 6px;
+	}
+
+	/* ======================================== EXAMINER VIEW SELECT ======================================== */
+
+	/* ======================================== EXAMINER / STUDENT SEARCHABLE DROPDOWN ======================================== */
+
+	.examiner-view-select-form {
+	    display: flex;
+	    flex-direction: column;
+	    align-items: flex-start;
+	    gap: 8px;
+	    margin-bottom: 16px;
+	}
+
+	.examiner-view-select-form label {
+	    font-weight: 800;
+	    color: #000080;
+	    font-size: 0.9rem;
+	}
+
+	.proposal-combobox {
+	    position: relative;
+	    width: 100%;
+	    max-width: 480px;
+	}
+
+	.proposal-combo-control {
+	    display: flex;
+	    align-items: center;
+	    cursor: pointer;
+	    gap: 12px;
+	    width: 100%;
+	    padding: 0 14px;
+	    background: #ffffff;
+	    border: 1px solid #cfcfcf;
+	    border-radius: 9px;
+	    box-sizing: border-box;
+	    transition: border-color 0.2s, box-shadow 0.2s;
+	}
+
+	.proposal-combo-control:focus-within {
+	    border-color: #000080;
+	    box-shadow: 0 0 0 3px rgba(0, 0, 128, 0.08);
+	}
+
+	.proposal-combo-control i {
+	    color: #777777;
+	    font-size: 0.85rem;
+	    pointer-events: none;
+	}
+
+	.proposal-combo-control input {
+	    flex: 1;
+	    min-width: 0;
+	    width: 100%;
+	    height: 46px;
+	    border: none;
+	    outline: none;
+	    background: transparent;
+	    font-family: inherit;
+	    font-size: 0.9rem;
+	    font-weight: 600;
+	    color: #333333;
+	    padding: 0;
+	    box-shadow: none;
+	}
+
+	.proposal-combo-control input::placeholder {
+	    color: #999999;
+	    font-weight: 400;
+	}
+
+	.proposal-combo-list {
+	    position: absolute;
+	    top: calc(100% + 5px);
+	    left: 0;
+	    right: 0;
+	    z-index: 1000;
+	    max-height: 220px;
+	    overflow-y: auto;
+	    background: #ffffff;
+	    border: 1px solid #dedede;
+	    border-radius: 9px;
+	    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+	    padding: 5px;
+	}
+
+	.proposal-combo-list[hidden],
+	.proposal-combo-option[hidden],
+	.proposal-combo-empty[hidden] {
+	    display: none !important;
+	}
+
+	.proposal-combo-option {
+	    display: block;
+	    width: 100%;
+	    padding: 11px 12px;
+	    margin: 0;
+	    border: none;
+	    border-radius: 6px;
+	    background: #ffffff;
+	    color: #333333;
+	    font-family: inherit;
+	    font-size: 0.88rem;
+	    font-weight: 600;
+	    text-align: left;
+	    cursor: pointer;
+	}
+
+	.proposal-combo-option:hover,
+	.proposal-combo-option.is-active {
+	    background: #eef2ff;
+	    color: #000080;
+	}
+
+	.proposal-combo-option[aria-selected="true"] {
+	    font-weight: 800;
+	}
+
+	.proposal-combo-empty {
+	    padding: 14px;
+	    color: #888888;
+	    font-size: 0.85rem;
+	    text-align: center;
+	}
+
+	@media (max-width: 600px) {
+
+	    .proposal-combobox {
+	        max-width: 100%;
+	    }
+	}
+
+	.viewer-note {
+	    margin-bottom: 20px;
+	    color: #555555;
+	    font-weight: 700;
+	}
+
+	.viewer-note strong {
+	    color: #000080;
+	}
+
+	.save-assessment-status {
+	    display: none;
+	    margin-top: 16px;
+	    color: #087a2a !important;
+	    font-weight: 900 !important;
+	    text-align: right;
+	}
+
+	/* ======================================== FINAL VIEW ONLY STYLE ======================================== */
+
+	.proposal-workspace input:disabled,
+	.proposal-workspace textarea:disabled,
+	.proposal-workspace select:disabled {
+	    opacity: 1 !important;
+	    color: #111111 !important;
+	    background-color: #f7f7f7 !important;
+	    cursor: not-allowed !important;
+	}
+
+	.view-only-message {
+	    color: #000080;
+	    font-weight: 900;
+	    text-align: right;
+	    margin-bottom: 20px;
+	}
+
+	/* ======================================== CHAIRPERSON OVERALL DECISION ======================================== */
+
+	.chair-overall-btn {
+	    border: none;
+	    background: #063b18;
+	    color: #ffffff;
+	    padding: 10px 18px;
+	    border-radius: 8px;
+	    font-weight: 900;
+	    cursor: pointer;
+	    margin-bottom: 18px;
+	    box-shadow: 5px 5px 0 #000080;
+	}
+
+	.chair-overall-section {
+	    border: 2px solid #063b18 !important;
+	}
+
+	.chair-summary-box {
+	    background: #f3f7ff;
+	    border-left: 5px solid #000080;
+	    padding: 14px 16px;
+	    margin-bottom: 18px;
+	    font-weight: 700;
+	    line-height: 1.5;
+	}
+
+	.chair-form-row {
+	    margin-bottom: 18px;
+	}
+
+	.chair-form-row label {
+	    display: block;
+	    font-weight: 900;
+	    color: #000080;
+	    margin-bottom: 8px;
+	}
+
+	.chair-form-row textarea {
+	    width: 100%;
+	    min-height: 120px;
+	    border: 1px solid #cfcfcf;
+	    border-radius: 8px;
+	    padding: 12px;
+	    font-family: inherit;
+	    resize: vertical;
+	    box-sizing: border-box;
+	}
+
+	.chair-form-row select {
+	    width: 360px;
+	    max-width: 100%;
+	    padding: 11px 12px;
+	    border-radius: 8px;
+	    border: 1px solid #cfcfcf;
+	    font-weight: 800;
+	}
+
+	.chair-save-row {
+	    text-align: right;
+	}
+
+	.chair-overall-status {
+	    display: none;
+	    margin-top: 14px;
+	    color: #087a2a;
+	    font-weight: 900;
+	    text-align: right;
+	}
+
+	.chair-overall-status i {
+	    color: #087a2a;
+	    margin-right: 6px;
+	}
+
+	/* TOP NOTIFICATION */
+
+	.prime-toast {
+	    position: fixed;
+	    top: 25px;
+	    right: 30px;
+	    z-index: 9999;
+	    max-width: 380px;
+	    padding: 16px 22px;
+	    background: #ffffff;
+	    color: #222;
+	    border: 1px solid #e5e7eb;
+	    border-left: 5px solid #16a34a;
+	    border-radius: 10px;
+	    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+	    font-size: 14px;
+	    font-weight: 600;
+	    opacity: 0;
+	    transform: translateY(-15px);
+	    pointer-events: none;
+	    transition: opacity 0.25s, transform 0.25s;
+	}
+
+	.prime-toast.show {
+	    opacity: 1;
+	    transform: translateY(0);
+	}
+
+	.prime-toast.warning {
+	    border-left-color: #eab308;
+	}
+
+	.prime-toast.info {
+	    border-left-color: #2563eb;
+	}
+
+	/* HIDE OLD GREEN STATUS MESSAGES */
+
+	#stampStatus,
+	#sectionFSignatureStatus,
+	#markedThesisStatus,
+	#saveAssessmentStatus,
+	#uploadStatus {
+	    display: none !important;
+	}
+
+	.signature-combined-box,
+	.section-f-sign-box {
+	    background: #fff;
+	    border: 1px solid #dce2eb;
+	    border-radius: 12px;
+	    box-shadow: none;
+	    padding: 20px;
+	}
+
+	.signature-pad,
+	.section-f-signature-pad {
+	    display: block;
+	    width: 100%;
+	    background: #f8fafc;
+	    border: 1px dashed #a8b4c5;
+	    border-radius: 8px;
+	    cursor: crosshair;
+	    touch-action: none;
+	}
+
+	.signature-action-row,
+	.section-f-sign-actions {
+	    display: flex;
+	    flex-wrap: wrap;
+	    gap: 10px;
+	    margin-top: 14px;
+	}
+
+	/* ======================================== PROPOSAL DEFENSE - PDF FILE AREA ======================================== */
+
+	.section-f-upload-area.proposal-pdf-area {
+	    display: flex;
+	    flex-direction: column;
+	    align-items: flex-end;
+	    gap: 10px;
+	    width: 100%;
+	    margin-top: 18px;
+	}
+
+	.proposal-pdf-upload-btn {
+	    width: auto;
+	    min-width: 150px;
+	    font-size: 0.9rem;
+	}
+
+	.proposal-pdf-note {
+	    font-size: 0.75rem;
+	    font-weight: 400;
+	    color: #777777;
+	    line-height: 1.5;
+	    text-align: right;
+	    margin: 0;
+	    max-width: 310px;
+	}
+
+	.proposal-pdf-file-row {
+	    display: flex;
+	    align-items: center;
+	    gap: 10px;
+	    max-width: 100%;
+	    padding: 10px 13px;
+	    border: 1px solid #DDE2EA;
+	    background: #F8FAFC;
+	    border-radius: 8px;
+	}
+
+	.proposal-pdf-icon {
+	    font-size: 1.1rem;
+	    color: #000080;
+	}
+
+	.proposal-pdf-file-row a {
+	    font-size: 0.85rem;
+	    font-weight: 600;
+	    color: #000080;
+	    text-decoration: underline;
+	}
+
+	.proposal-pdf-file-row:hover,
+	a.proposal-pdf-file-row:hover {
+	    background: #e4ebf7;
+	}
+
+	.proposal-pdf-file-row:hover a,
+	a.proposal-pdf-file-row:hover {
+	    color: #000080;
+	}
+
+	.proposal-pdf-delete-btn {
+	    background: transparent;
+	    border: none;
+	    box-shadow: none;
+	    padding: 4px;
+	    margin-left: 5px;
+	    color: #DC2626;
+	    font-size: 1rem;
+	    cursor: pointer;
+	}
+
+	.proposal-pdf-delete-btn:hover {
+	    color: #991B1B;
+	}
+
+	.proposal-pdf-delete-btn:disabled {
+	    opacity: 0.5;
+	    cursor: not-allowed;
+	}
+
+	/* ======================================== PROPOSAL DEFENSE - ASSESSMENT PERIOD ======================================== */
+
+	.proposal-period-status {
+	    display: flex;
+	    align-items: center;
+	    gap: 10px;
+	    margin-bottom: 14px;
+	    font-size: 0.95rem;
+	}
+
+	.proposal-period-status span {
+	    padding: 6px 12px;
+	    background: #eef2ff;
+	    color: #000080;
+	    border-radius: 6px;
+	    font-weight: 800;
+	}
+
+	.proposal-period-info {
+	    font-size: 0.9rem;
+	    color: #333333;
+	    margin: 7px 0;
+	}
+
+	.proposal-period-grid {
+	    display: grid;
+	    grid-template-columns: repeat(2, minmax(0, 1fr));
+	    gap: 20px;
+	    margin-top: 22px;
+	}
+
+	.proposal-period-grid label {
+	    display: block;
+	    font-weight: 700;
+	    font-size: 0.9rem;
+	    margin-bottom: 8px;
+	}
+
+	.proposal-period-grid input {
+	    width: 100%;
+	    padding: 12px;
+	    border: 1px solid #cfcfcf;
+	    border-radius: 8px;
+	    font: inherit;
+	    box-sizing: border-box;
+	}
+
+	.proposal-period-actions {
+	    display: flex;
+	    justify-content: flex-end;
+	    margin-top: 24px;
+	}
+
+	.proposal-period-save-btn {
+	    display: inline-flex;
+	    align-items: center;
+	    justify-content: center;
+	    gap: 10px;
+	    min-width: 125px;
+	    padding: 12px 26px;
+	    background: linear-gradient(135deg, #000080, #253fa8);
+	    color: #ffffff;
+	    border: none;
+	    border-radius: 9px;
+	    font-family: inherit;
+	    font-size: 0.92rem;
+	    font-weight: 700;
+	    cursor: pointer;
+	    box-shadow: 0 4px 12px rgba(0, 0, 128, 0.18);
+	    transition: transform 0.2s, box-shadow 0.2s;
+	}
+
+	.proposal-period-save-btn:hover {
+	    transform: translateY(-2px);
+	    box-shadow: 0 7px 16px rgba(0, 0, 128, 0.25);
+	}
+
+	.proposal-period-save-btn:active {
+	    transform: translateY(0);
+	}
+
+	.proposal-period-save-btn:focus-visible {
+	    outline: 3px solid #9cb6ff;
+	    outline-offset: 3px;
+	}
+
+	.proposal-period-note {
+	    margin-top: 15px;
+	    color: #777777;
+	    font-size: 0.82rem;
+	}
+
+	@media (max-width: 800px) {
+
+	    .proposal-period-grid {
+	        grid-template-columns: 1fr;
+	    }
+	}
+
+	/* ======================================== PROPOSAL DEFENSE COUNTDOWN ======================================== */
+
+	.proposal-countdown-wrap {
+	    padding: 28px 22px;
+	    border: 1px solid #dbe3ef;
+	    border-radius: 14px;
+	    background: #f8faff;
+	    text-align: center;
+	}
+
+	.progress-report-workspace>.proposal-countdown-wrap,
+	#proposalPeriodSection {
+	    margin-bottom: 24px;
+	}
+
+	.proposal-countdown-label {
+	    font-size: 16px;
+	    font-weight: 700;
+	    color: #142a57;
+	    margin-bottom: 16px;
+	}
+
+	.proposal-countdown-clock {
+	    font-size: clamp(22px, 3vw, 36px);
+	    font-weight: 800;
+	    color: #11295b;
+	    letter-spacing: 1px;
+	    font-variant-numeric: tabular-nums;
+	    margin-bottom: 15px;
+	}
+
+	.proposal-countdown-note {
+	    font-size: 13px;
+	    color: #64748b;
+	    margin: 0;
+	    line-height: 1.6;
+	}
+
+	/* PRIME Assessment: Shared Examiner + Chairperson UI, with Chairperson layout rules. */
+
+	:root {
+	    --chair-green: #063b18;
+	    --chair-green-dark: #042c12;
+	    --chair-text: #203329;
+	    --chair-muted: #64736a;
+	    --chair-border: #e2e9e4;
+	    --chair-surface: #f6f8f7;
+	    --chair-sage: #edf4ef;
+	    --chair-white: #ffffff;
+	    --assessment-navy: #132c74;
+	    --assessment-navy-hover: #0b205c;
+	    --assessment-font: "Segoe UI", Arial, sans-serif;
+	    --assessment-pass-bg: #d9fbe3;
+	    --assessment-pass-text: #087a2a;
+	    --assessment-correction-bg: #fff4cc;
+	    --assessment-correction-text: #8a5a00;
+	    --assessment-fail-bg: #ffe4dc;
+	    --assessment-fail-text: #b30000;
+	}
+
+	/* =================================================== SHARED UI — Examiner + Chairperson This file is loaded by assessment.php for both roles. Keep design tokens and common components in ONE place. =================================================== */
+
+	.proposal-workspace,
+	.proposal-workspace button,
+	.proposal-workspace input,
+	.proposal-workspace select,
+	.proposal-workspace textarea,
+	.proposal-workspace table,
+	.prime-toast {
+	    font-family: var(--assessment-font);
+	}
+
+	/* Matching signature containers, pads, and preview. */
+
+	.proposal-workspace :is(.signature-combined-box, .section-f-sign-box) {
+	    background: var(--chair-surface);
+	    border: 1px solid var(--chair-border);
+	    border-radius: 12px;
+	    box-shadow: none;
+	    padding: 24px;
+	}
+
+	.proposal-workspace :is(.signature-pad, .section-f-signature-pad, .chair-declaration-signature-preview) {
+	    width: 100%;
+	    box-sizing: border-box;
+	    background: #ffffff;
+	    border: 1px dashed #aabbb0;
+	    border-radius: 10px;
+	}
+
+	@media screen {
+
+	    .proposal-workspace :is(.signature-combined-box, .section-f-sign-box):has(> :is(#signaturePad, #examinerConsentSignaturePad, #progressConsentStamp, #sectionFSignaturePad, .progress-empty-stamp)) {
+	        box-sizing: border-box;
+	        width: 100%;
+	        max-width: 440px;
+	        min-width: 0;
+	        margin-inline: auto;
+	    }
+
+	    .proposal-workspace .signature-combined-box:has(> #signaturePad) .signature-action-row {
+	        display: flex;
+	        flex-direction: row;
+	    }
+	}
+
+	/* The lower signature is a preview, so its image/placeholder stays centered. */
+
+	.proposal-workspace .chair-declaration-signature-preview {
+	    display: flex;
+	    justify-content: center;
+	    align-items: center;
+	}
+
+	/* The two roles reuse the same button styles, without red shadows. */
+
+	.proposal-workspace :is(.proposal-btn, .small-action-btn),
+	.proposal-workspace .chair-sign-actions label.small-action-btn {
+	    display: inline-flex;
+	    align-items: center;
+	    justify-content: center;
+	    min-height: 44px;
+	    padding: 11px 18px;
+	    margin: 0;
+	    border: 1px solid var(--assessment-navy);
+	    border-radius: 9px;
+	    background: var(--assessment-navy);
+	    color: #ffffff;
+	    box-shadow: none;
+	    font-size: 0.92rem;
+	    font-weight: 700;
+	    line-height: 1.3;
+	    text-align: center;
+	    text-decoration: none;
+	    cursor: pointer;
+	    transform: none;
+	    transition: background-color 180ms ease-out,
+	        border-color 180ms ease-out,
+	        color 180ms ease-out;
+	}
+
+	.proposal-workspace :is(.proposal-btn, .small-action-btn):hover,
+	.proposal-workspace .chair-sign-actions label.small-action-btn:hover {
+	    background: var(--assessment-navy-hover);
+	    border-color: var(--assessment-navy-hover);
+	    transform: none;
+	}
+
+	/* Clear and Finalize are outline; Save Draft and Upload are solid. */
+
+	.proposal-workspace :is(#finalizeProposalBtn, #chairFinalizeBtn),
+	.proposal-workspace :is(.signature-action-row, .chair-sign-actions) .small-action-btn:first-child {
+	    background: #ffffff;
+	    color: var(--assessment-navy);
+	}
+
+	.proposal-workspace :is(#finalizeProposalBtn, #chairFinalizeBtn):hover,
+	.proposal-workspace :is(.signature-action-row, .chair-sign-actions) .small-action-btn:first-child:hover {
+	    background: #f0f4fc;
+	    border-color: var(--assessment-navy);
+	}
+
+	/*button clear and upload*/
+	.proposal-workspace :is(.signature-action-row, .chair-sign-actions) {
+	    display: flex !important;
+	    flex-direction: row;
+	    align-items: stretch;
+	    justify-content: center;
+	    flex-wrap: nowrap;
+	    width: 100%;
+	    gap: 8px;
+	    margin-top: 14px;
+	}
+
+	.proposal-workspace :is(.signature-action-row, .chair-sign-actions) .small-action-btn {
+	    display: inline-flex;
+	    flex: 1 1 0;
+	    min-width: 0;
+	    width: auto;
+	    min-height: 52px;
+	    height: 52px;
+	    margin-top: 0 !important;
+	    padding: 10px 12px !important;
+	    align-items: center;
+	    justify-content: center;
+	    box-sizing: border-box;
+	    font-size: 0.85rem !important;
+	    font-weight: 600;
+	    line-height: 1.4;
+	    text-align: center;
+	    white-space: normal;
+	    overflow-wrap: normal;
+	    cursor: pointer;
+	}
+
+	.proposal-workspace :is(.proposal-btn, .small-action-btn):disabled {
+	    opacity: 0.55;
+	    cursor: not-allowed;
+	}
+
+	.proposal-workspace :is(.chair-verdict-recommendation, .chair-declaration-recommendation).rec-pass {
+	    background: var(--recommendation-pass-bg) !important;
+	    color: var(--recommendation-pass-text) !important;
+	}
+
+	.proposal-workspace :is(.chair-verdict-recommendation, .chair-declaration-recommendation).rec-correction {
+	    background: var(--assessment-correction-bg);
+	    color: var(--assessment-correction-text);
+	}
+
+	.proposal-workspace :is(.chair-verdict-recommendation, .chair-declaration-recommendation).rec-fail {
+	    background: var(--assessment-fail-bg);
+	    color: var(--assessment-fail-text);
+	}
+
+	.proposal-workspace .chair-declaration-recommendation.rec-pending,
+	.proposal-workspace .chair-verdict-table .rec-pending {
+	    background: var(--chair-surface);
+	    color: var(--chair-muted);
+	}
+
+	/* ==================================================== SHARED ASSESSMENT - MARKS, RECOMMENDATION, PhD CHOICE Examiner and Chairperson use the SAME components. ==================================================== */
+
+	/* Two choices; original checkbox stays in the DOM for existing save code. */
+
+	.proposal-workspace .assessment-phd-choice {
+	    display: flex;
+	    align-items: stretch;
+	    justify-content: center;
+	    gap: 8px;
+	    width: 100%;
+	}
+
+	.proposal-workspace .assessment-phd-source {
+	    position: absolute;
+	    width: 1px;
+	    height: 1px;
+	    opacity: 0;
+	    pointer-events: none;
+	}
+
+	.proposal-workspace .assessment-phd-option {
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    flex: 1 1 80px;
+	    min-height: 42px;
+	    position: relative;
+	    cursor: pointer;
+	}
+
+	.proposal-workspace .assessment-phd-option input[type="radio"] {
+	    position: absolute;
+	    width: 1px !important;
+	    height: 1px !important;
+	    margin: 0;
+	    opacity: 0 !important;
+	    appearance: none !important;
+	    clip-path: inset(50%);
+	    overflow: hidden;
+	}
+
+	.proposal-workspace .assessment-phd-option span {
+	    width: 100%;
+	    padding: 9px 18px;
+	    box-sizing: border-box;
+	    border: 1px solid #dfe7e1;
+	    border-radius: 8px;
+	    font-weight: 700;
+	    font-size: 0.92rem;
+	    text-align: center;
+	    color: #64736a;
+	    background: #f7f9f8;
+	}
+
+	.proposal-workspace .assessment-phd-option input:checked+span {
+	    color: #ffffff;
+	    background: #132c74;
+	    border-color: #132c74;
+	}
+
+	.proposal-workspace .assessment-phd-option input:focus-visible+span {
+	    outline: 3px solid #9bb4f5;
+	    outline-offset: 2px;
+	}
+
+	.proposal-workspace .assessment-phd-option input:disabled+span {
+	    cursor: not-allowed;
+	    opacity: 0.65;
+	}
+
+	@media (max-width: 540px) {
+
+	    .proposal-workspace .assessment-phd-option span {
+	        padding: 9px 12px;
+	    }
+	}
+
+	/* Admin: choose an Examiner directly from Completion Status. */
+
+	.proposal-workspace .proposal-completion-list {
+	    display: grid;
+	    gap: 5px;
+	}
+
+	.proposal-workspace .proposal-completion-option {
+	    display: flex;
+	    align-items: flex-start;
+	    gap: 10px;
+	    padding: 9px 11px;
+	    border: 1px solid transparent;
+	    border-radius: 8px;
+	    cursor: pointer;
+	    line-height: 1.45;
+	}
+
+	.proposal-workspace .proposal-completion-option:hover {
+	    background: #f6f8f7;
+	    border-color: #e2e9e4;
+	}
+
+	.proposal-workspace .proposal-completion-option:has(input:checked) {
+	    background: #edf4ef;
+	    border-color: #b9d2c1;
+	}
+
+	.proposal-workspace .proposal-completion-option input {
+	    width: 18px;
+	    height: 18px;
+	    flex: 0 0 18px;
+	    margin: 2px 0 0;
+	    accent-color: #063b18;
+	}
+
+	#proposalExaminerRubric .basis-recommendation-text {
+	    margin-bottom: 20px;
+	}
+
+	@media screen {
+
+	    .proposal-workspace .result-side-row:has(> #headerRecommendationBox) {
+	        grid-template-columns: minmax(0, 1fr) minmax(0, min(240px, 50%)) !important;
+	        align-items: center;
+	        column-gap: 10px;
+	    }
+
+	    .proposal-workspace #headerRecommendationBox,
+	    .proposal-workspace #headerRecommendationBox,
+	    .proposal-workspace #progressRecommendation,
+	    .proposal-workspace .section-f-result-row> :is(#finalGrandTotal,
+	        #finalRecommendationBox,
+	        .section-f-result-value,
+	        .section-f-phd-box),
+	    .proposal-workspace .chair-declaration-result-row> :is(.section-f-result-value,
+	        .chair-declaration-recommendation,
+	        .section-f-phd-box),
+	    .proposal-workspace .section-f-result-row :is(#progressFinalRecommendation, #progressAcademicStanding).section-f-recommendation {
+	        display: grid;
+	        place-items: center;
+	        width: 100%;
+	        min-width: 0;
+	        min-height: 48px;
+	        padding: 8px 12px;
+	        border-radius: 6px;
+	        text-align: center;
+	        box-sizing: border-box;
+	        white-space: normal;
+	        overflow-wrap: normal;
+	        word-break: normal;
+
+	        &:not(:is(#headerRecommendationBox, #progressRecommendation)) {
+	            min-height: 64px;
+	            font-size: 14px;
+	            font-weight: 600;
+	            line-height: 1.4;
+	        }
+	    }
+
+	    .proposal-workspace #finalRecommendationBox {
+	        background: #f1f3f5;
+	        color: #475467;
+	    }
+	}
+
+	/* Screen typography only. Original shared and print rules above are preserved. */
+
+	@media screen {
+
+	    .proposal-workspace {
+	        font-size: 14px;
+	        font-weight: 400;
+	        line-height: 1.6;
+	    }
+
+	    .proposal-workspace :is(strong, b) {
+	        font-weight: 600;
+	    }
+
+	    .section-f-declaration p,
+	    .chair-declaration-text p {
+	        font-size: 14px;
+	        font-weight: 400;
+	        line-height: 1.6;
+	    }
+
+	    .proposal-title {
+	        font-size: 2rem;
+	        font-weight: 700;
+	    }
+
+	    .proposal-subtitle {
+	        font-weight: 600;
+	    }
+
+	    .section-title {
+	        font-size: 14px;
+	        font-weight: 600;
+	        text-transform: none;
+	        line-height: 1.5;
+	    }
+
+	    .student-select-form label {
+	        font-weight: 600;
+	    }
+
+	    .student-select-form select {
+	        font-weight: 600;
+	    }
+
+	    .info-grid {
+	        font-size: 0.95rem;
+	    }
+
+	    .info-label {
+	        font-weight: 600;
+	    }
+
+	    .info-colon {
+	        font-weight: 600;
+	    }
+
+	    .info-value,
+	    .info-input {
+	        font-weight: 600;
+	    }
+
+	    .info-input {
+	        font-family: inherit;
+	    }
+
+	    .upload-status {
+	        font-weight: 600;
+	    }
+
+	    .proposal-btn {
+	        font-weight: 600;
+	    }
+
+	    .comment-box {
+	        font-family: inherit;
+	        font-size: 14px;
+	        font-weight: 400;
+	        line-height: 1.6;
+	    }
+
+	    .checkbox-row {
+	        font-weight: 400;
+	        font-size: 14px;
+	        line-height: 1.6;
+	    }
+
+	    .criteria-header {
+	        font-weight: 600;
+	        font-size: 14px;
+	        text-transform: none;
+	        line-height: 1.5;
+	    }
+
+	    .rating-option {
+	        font-weight: 600;
+	    }
+
+	    .rating-option small {
+	        font-size: 0.78rem;
+	    }
+
+	    .criteria-bottom textarea {
+	        font-family: inherit;
+	    }
+
+	    .weight-box,
+	    .mark-box {
+	        font-weight: 600;
+	    }
+
+	    .mark-box strong {
+	        font-size: 14px;
+	        font-weight: 600;
+	    }
+
+	    .result-line {
+	        font-weight: 600;
+	    }
+
+	    .recommendation-box {
+	        font-weight: 600;
+	        font-size: 14px;
+	    }
+
+	    .proposal-form-header {
+	        font-weight: 600;
+	        font-size: 14px;
+	        text-transform: none;
+	        line-height: 1.5;
+	    }
+
+	    .proposal-form-header span {
+	        font-style: italic;
+	        font-size: 0.88rem;
+	    }
+
+	    .section-a-label {
+	        font-weight: 600;
+	        font-size: 0.85rem;
+	        text-transform: none;
+	        line-height: 1.25;
+	    }
+
+	    .section-a-label span {
+	        font-style: italic;
+	        font-size: 0.78rem;
+	    }
+
+	    .section-a-value {
+	        font-size: 0.95rem;
+	        font-weight: 600;
+	    }
+
+	    .signature-title {
+	        font-weight: 600;
+	        font-size: 0.82rem;
+	        text-transform: none;
+	    }
+
+	    .signature-box {
+	        font-size: 0.8rem;
+	        font-weight: 600;
+	    }
+
+	    .result-title {
+	        font-weight: 600;
+	        font-size: 0.85rem;
+	    }
+
+	    .section-a-result-row {
+	        font-size: 0.85rem;
+	        font-weight: 600;
+	    }
+
+	    .recommendation-row strong {
+	        font-weight: 600;
+	    }
+
+	    .pd-section-a-header {
+	        font-weight: 600;
+	        font-size: 14px;
+	        text-transform: none;
+	        line-height: 1.5;
+	    }
+
+	    .pd-section-a-header span {
+	        font-size: 0.85rem;
+	        font-style: italic;
+	    }
+
+	    .pd-info-label {
+	        font-size: 0.85rem;
+	        font-weight: 600;
+	        text-transform: none;
+	        line-height: 1.25;
+	    }
+
+	    .pd-info-label span {
+	        font-size: 0.78rem;
+	        font-style: italic;
+	    }
+
+	    .pd-info-value {
+	        font-size: 0.95rem;
+	        font-weight: 600;
+	    }
+
+	    .pd-signature-title {
+	        font-size: 0.82rem;
+	        font-weight: 600;
+	        text-transform: none;
+	    }
+
+	    .pd-signature-box {
+	        font-size: 0.85rem;
+	        font-weight: 600;
+	    }
+
+	    .pd-result-title {
+	        font-weight: 600;
+	        font-size: 0.85rem;
+	    }
+
+	    .pd-result-row {
+	        font-size: 0.85rem;
+	        font-weight: 600;
+	    }
+
+	    .result-summary-item span {
+	        font-weight: 600;
+	        font-size: 0.85rem;
+	    }
+
+	    .result-summary-item strong {
+	        font-size: 14px;
+	        font-weight: 600;
+	    }
+
+	    .info-grid-one {
+	        font-size: 0.95rem;
+	    }
+
+	    .signature-label {
+	        font-weight: 600;
+	    }
+
+	    .signature-label span {
+	        font-size: 0.82rem;
+	        font-weight: 600;
+	    }
+
+	    .small-action-btn {
+	        font-weight: 600;
+	    }
+
+	    .result-summary-title,
+	    .result-side-row {
+	        text-transform: uppercase;
+	    }
+
+	    @media (max-width: 1200px) {
+
+	        .result-side-row {
+	            font-size: 14px;
+	        }
+	    }
+
+	    .result-summary-title {
+	        font-weight: 600 !important;
+	    }
+
+	    .result-side-row {
+	        font-weight: 600 !important;
+	        font-size: 14px !important;
+	    }
+
+	    .stamp-status {
+	        font-weight: 600 !important;
+	    }
+
+	    .rubric-criteria-title {
+	        font-weight: 600;
+	        text-transform: none;
+	        line-height: 1.5;
+	        font-size: 14px;
+	    }
+
+	    .rubric-criteria-title span {
+	        font-style: italic;
+	        font-size: 0.85rem;
+	    }
+
+	    .rubric-cluster-box {
+	        font-size: 14px;
+	        font-weight: 700;
+	        line-height: 1.6;
+	    }
+
+	    .rubric-table th {
+	        font-size: 14px;
+	        font-weight: 600;
+	        text-transform: none;
+	    }
+
+	    .rubric-table td {
+	        font-size: 14px;
+	        font-weight: 400;
+	        line-height: 1.6;
+	    }
+
+	    .basis-text {
+	        font-size: 14px;
+	        line-height: 1.6;
+	        font-weight: 400;
+	    }
+
+	    .rubric-radio-label {
+	        font-size: 14px;
+	        font-weight: 500;
+	        line-height: 1.6;
+	    }
+
+	    .weight-cell,
+	    .mark-cell {
+	        font-weight: 600;
+	        font-size: 14px;
+	    }
+
+	    .mark-cell span {
+	        font-size: 14px;
+	        font-weight: 600;
+	    }
+
+	    .remarks-header {
+	        font-size: 14px;
+	        font-weight: 600;
+	        text-transform: none;
+	        line-height: 1.5;
+	    }
+
+	    .rubric-remarks {
+	        font-family: inherit;
+	        font-size: 14px;
+	        font-weight: 400;
+	        line-height: 1.6;
+	    }
+
+	    .rubric-radio-label input:checked+span {
+	        font-weight: 600;
+	    }
+
+	    @media (max-width: 1200px) {
+
+	        .basis-text {
+	            font-size: 14px;
+	            font-weight: 400;
+	            line-height: 1.6;
+	        }
+
+	        .rubric-radio-label {
+	            font-size: 14px;
+	            font-weight: 500;
+	            line-height: 1.6;
+	        }
+	    }
+
+	    .section-f-header {
+	        font-weight: 600 !important;
+	        font-size: 14px !important;
+	        text-transform: none !important;
+	        line-height: 1.5;
+	    }
+
+	    .section-f-declaration {
+	        line-height: 1.6 !important;
+	        font-size: 14px !important;
+	        font-weight: 400;
+	    }
+
+	    .section-f-declaration .bm-text {
+	        font-style: italic !important;
+	    }
+
+	    .section-f-sign-title {
+	        font-size: 1rem;
+	        font-weight: 600;
+	    }
+
+	    .section-f-sign-subtitle {
+	        font-size: 0.85rem;
+	        line-height: 1.5;
+	    }
+
+	    .section-f-stamp-label {
+	        font-size: 0.9rem;
+	        font-weight: 600;
+	    }
+
+	    .section-f-status {
+	        font-weight: 600;
+	        font-size: 0.9rem;
+	    }
+
+	    .section-f-result-label strong {
+	        font-size: 14px;
+	        font-weight: 500;
+	        text-transform: none;
+	    }
+
+	    .section-f-result-value {
+	        font-variant-numeric: tabular-nums;
+	        font-size: 14px;
+	        font-weight: 600;
+	    }
+
+	    .section-f-recommendation {
+	        font-weight: 600;
+	        font-size: 14px;
+	    }
+
+	    .marked-thesis-status {
+	        font-weight: 600;
+	    }
+
+	    .section-f-phd-box .assessment-phd-value {
+	        font-weight: 600;
+	    }
+
+	    .save-assessment-status,
+	    #saveAssessmentStatus,
+	    .upload-status {
+	        font-weight: 600 !important;
+	    }
+
+	    .examiner-view-select-form label {
+	        font-weight: 600;
+	        font-size: 0.9rem;
+	    }
+
+	    .proposal-combo-control i {
+	        font-size: 0.85rem;
+	    }
+
+	    .proposal-combo-control input {
+	        font-family: inherit;
+	        font-size: 0.9rem;
+	        font-weight: 600;
+	    }
+
+	    .proposal-combo-control input::placeholder {
+	        font-weight: 400;
+	    }
+
+	    .proposal-combo-option {
+	        font-family: inherit;
+	        font-size: 0.88rem;
+	        font-weight: 600;
+	    }
+
+	    .proposal-combo-option[aria-selected="true"] {
+	        font-weight: 600;
+	    }
+
+	    .proposal-combo-empty {
+	        font-size: 0.85rem;
+	    }
+
+	    .viewer-note {
+	        font-weight: 600;
+	    }
+
+	    .save-assessment-status {
+	        font-weight: 600 !important;
+	    }
+
+	    .view-only-message {
+	        font-weight: 600;
+	    }
+
+	    .chair-overall-btn {
+	        font-weight: 600;
+	    }
+
+	    .chair-summary-box {
+	        font-weight: 600;
+	        line-height: 1.5;
+	    }
+
+	    .chair-form-row label {
+	        font-weight: 600;
+	    }
+
+	    .chair-form-row textarea {
+	        font-family: inherit;
+	    }
+
+	    .chair-form-row select {
+	        font-weight: 600;
+	    }
+
+	    .chair-overall-status {
+	        font-weight: 600;
+	    }
+
+	    .prime-toast {
+	        font-size: 14px;
+	        font-weight: 600;
+	    }
+
+	    .proposal-pdf-upload-btn {
+	        font-size: 0.9rem;
+	    }
+
+	    .proposal-pdf-note {
+	        font-size: 0.75rem;
+	        font-weight: 400;
+	        line-height: 1.5;
+	    }
+
+	    .proposal-pdf-icon {
+	        font-size: 1.1rem;
+	    }
+
+	    .proposal-pdf-file-row a {
+	        font-size: 0.85rem;
+	        font-weight: 600;
+	    }
+
+	    .proposal-pdf-delete-btn {
+	        font-size: 1rem;
+	    }
+
+	    .proposal-period-status {
+	        font-size: 0.95rem;
+	    }
+
+	    .proposal-period-status span {
+	        font-weight: 600;
+	    }
+
+	    .proposal-period-info {
+	        font-size: 0.9rem;
+	    }
+
+	    .proposal-period-grid label {
+	        font-weight: 600;
+	        font-size: 0.9rem;
+	    }
+
+	    .proposal-period-grid input {
+	        font: inherit;
+	    }
+
+	    .proposal-period-save-btn {
+	        font-family: inherit;
+	        font-size: 0.92rem;
+	        font-weight: 600;
+	    }
+
+	    .proposal-period-note {
+	        font-size: 0.82rem;
+	    }
+
+	    .proposal-countdown-label {
+	        font-size: 16px;
+	        font-weight: 600;
+	    }
+
+	    .proposal-countdown-clock {
+	        font-size: clamp(22px, 3vw, 36px);
+	        font-weight: 600;
+	        letter-spacing: 1px;
+	        font-variant-numeric: tabular-nums;
+	    }
+
+	    .proposal-countdown-note {
+	        font-size: 13px;
+	        line-height: 1.6;
+	    }
+
+	    .proposal-workspace,
+	    .proposal-workspace button,
+	    .proposal-workspace input,
+	    .proposal-workspace select,
+	    .proposal-workspace textarea,
+	    .proposal-workspace table,
+	    .prime-toast {
+	        font-family: var(--assessment-font);
+	    }
+
+	    .proposal-workspace :is(.proposal-btn, .small-action-btn),
+	    .proposal-workspace .chair-sign-actions label.small-action-btn {
+	        font-size: 0.92rem;
+	        font-weight: 600;
+	        line-height: 1.3;
+	    }
+
+	    .proposal-workspace .assessment-phd-option span {
+	        font-weight: 600;
+	        font-size: 0.92rem;
+	    }
+
+	    .proposal-workspace .proposal-completion-option {
+	        line-height: 1.45;
+	    }
+
+	    .proposal-workspace .rubric-cluster-box,
+	    .proposal-workspace .rubric-cluster-box>div {
+	        font-family: "Segoe UI", Arial, sans-serif !important;
+	        font-size: 14px !important;
+	        font-weight: 600 !important;
+	        line-height: 1.65 !important;
+	        letter-spacing: normal !important;
+	    }
+
+	    .proposal-workspace .section-f-declaration,
+	    .proposal-workspace .section-f-declaration p,
+	    .proposal-workspace .chair-declaration-text,
+	    .proposal-workspace .chair-declaration-text p,
+	    .proposal-workspace .chair-consent-text,
+	    .proposal-workspace .chair-consent-text p,
+	    .proposal-workspace .checkbox-row {
+	        font-family: "Segoe UI", Arial, sans-serif !important;
+	        font-size: 14px !important;
+	        font-weight: 400 !important;
+	        line-height: 1.65 !important;
+	        letter-spacing: normal !important;
+	    }
+
+	    .proposal-workspace .section-f-result-label,
+	    .proposal-workspace .section-f-result-label strong,
+	    .proposal-workspace .chair-declaration-result-label,
+	    .proposal-workspace .chair-declaration-result-label strong {
+	        text-align: left !important;
+	        font-family: "Segoe UI", Arial, sans-serif !important;
+	        font-size: 14px !important;
+	        font-weight: 600 !important;
+	    }
+
+	    .proposal-workspace .info-label {
+	        font-family: "Segoe UI", Arial, sans-serif !important;
+	        font-size: 14px !important;
+	        font-weight: 600 !important;
+	        line-height: 1.5 !important;
+	    }
+
+	    .proposal-workspace .info-value {
+	        font-family: "Segoe UI", Arial, sans-serif !important;
+	        font-size: 14px !important;
+	        font-weight: 500 !important;
+	        line-height: 1.5 !important;
+	    }
+
+	    .proposal-workspace .proposal-countdown-clock {
+	        font-weight: 700 !important;
+	    }
+	}
+
+	/* PROGRESS REPORT: FORM LAYOUT AND SCREEN STYLES */
+	@media screen {
+
+	    .progress-report-workspace>.proposal-card {
+	        min-width: 0;
+	        flex-shrink: 0;
+	        margin-bottom: 26px;
+	    }
+
+	    .progress-report-workspace .info-value {
+	        min-height: 24px;
+	        overflow-wrap: anywhere;
+	    }
+
+	    .progress-report-workspace .progress-empty-stamp {
+	        min-height: 150px;
+	    }
+
+	    .progress-report-workspace .section-a-left-column>.signature-combined-box {
+	        align-self: start;
+	        width: 100%;
+	        margin-block-start: 12px;
+	    }
+
+	    .progress-report-workspace .signature-pad {
+	        touch-action: none;
+	    }
+
+	    .progress-report-workspace .progress-stamp-copy {
+	        display: block;
+	        width: 100%;
+	        height: 150px;
+	        pointer-events: none;
+	    }
+
+	    .progress-report-workspace .comment-box {
+	        width: 100%;
+	        min-height: 110px;
+	        box-sizing: border-box;
+	    }
+
+	    .progress-report-workspace .progress-objective-fields {
+	        padding: 16px;
+	    }
+
+	    .progress-report-workspace .progress-objective-row {
+	        display: grid;
+	        grid-template-columns: 190px minmax(0, 1fr);
+	        align-items: start;
+	        gap: 16px;
+	        margin-bottom: 16px;
+	    }
+
+	    .progress-report-workspace .progress-objective-row:last-child {
+	        margin-bottom: 0;
+	    }
+
+	    .progress-report-workspace .progress-objective-row label {
+	        padding-top: 10px;
+	        font-weight: 600;
+	        line-height: 1.6;
+	    }
+
+	    .progress-report-workspace .progress-objective-row .comment-box {
+	        min-height: 75px;
+	        margin: 0;
+	    }
+
+	    .progress-report-workspace .progress-table-wrap {
+	        width: 100%;
+	        overflow-x: auto;
+	    }
+
+	    .progress-report-workspace .progress-rubric-table {
+	        width: 100%;
+	        min-width: 900px;
+	        table-layout: auto;
+	    }
+
+	    .progress-report-workspace .progress-rubric-table .basis-col {
+	        width: 48%;
+	    }
+
+	    .progress-report-workspace .progress-rubric-table .rating-col {
+	        width: 18%;
+	    }
+
+	    .progress-report-workspace .progress-rubric-table .rubric-radio-label {
+	        min-height: 32px;
+	    }
+
+	    .progress-report-workspace .progress-frequency {
+	        width: 70px;
+	        min-height: 38px;
+	        padding: 6px 8px;
+	        border: 1px solid #cfcfcf;
+	        border-radius: 8px;
+	        color: inherit;
+	        font: inherit;
+	    }
+
+	    .progress-report-workspace .progress-frequency:focus {
+	        outline: 2px solid rgba(0, 0, 128, 0.18);
+	        outline-offset: 1px;
+	    }
+
+	    .progress-report-workspace [hidden] {
+	        display: none !important;
+	    }
+	}
+
+	@media screen and (max-width: 700px) {
+
+	    .progress-report-workspace .progress-objective-row {
+	        grid-template-columns: minmax(0, 1fr);
+	        gap: 8px;
+	    }
+
+	    .progress-report-workspace .progress-objective-row label {
+	        padding-top: 0;
+	    }
+	}
+
+	/* Progress Report layout refinements */
+
+	@media screen {
+
+	    /* Stamp captions in Sections A, C and I */
+
+	    .progress-report-workspace :is(.chair-stamp-caption, .section-f-stamp-label) {
+	        margin: 10px 0 0;
+	        text-align: center;
+	        font-size: 0.85rem;
+	        font-weight: 400;
+	        line-height: 1.5;
+	    }
+
+	    /* Keep empty and filled detail boxes at a consistent height */
+
+	    .progress-report-workspace .info-grid-one .info-value {
+	        display: flex;
+	        align-items: center;
+	        height: 100%;
+	        min-height: 42px;
+	        min-width: 0;
+	        overflow-wrap: anywhere;
+	    }
+
+	    /* Compact consent preview */
+
+	    .progress-report-workspace .progress-consent .section-f-right {
+	        gap: 0 !important;
+	    }
+
+	    .progress-report-workspace .progress-consent .section-f-sign-box {
+	        padding: 10px !important;
+	    }
+
+	    .progress-report-workspace .progress-consent #progressConsentStamp {
+	        display: block;
+	        width: 100%;
+	        min-height: 0;
+	        pointer-events: none;
+	    }
+
+	    .progress-report-workspace .progress-consent .checkbox-row {
+	        align-items: flex-start;
+	        font-weight: 400;
+	    }
+
+	    .progress-report-workspace .progress-consent .checkbox-row input {
+	        flex-shrink: 0;
+	        margin-top: 5px;
+	    }
+
+	    /* Give Total Marks more room */
+
+	    .progress-report-workspace .progress-rubric-table {
+	        table-layout: fixed;
+	    }
+
+	    .progress-report-workspace .progress-rubric-table thead th {
+	        padding: 12px 8px;
+	        overflow-wrap: anywhere;
+	    }
+
+	    .progress-report-workspace .progress-rubric-table .basis-col {
+	        width: 43%;
+	    }
+
+	    .progress-report-workspace .progress-rubric-table .rating-col {
+	        width: 14%;
+	    }
+
+	    .progress-report-workspace .progress-rubric-table thead th:nth-child(3),
+	    .progress-report-workspace .progress-rubric-table thead th:nth-child(4) {
+	        width: 11%;
+	    }
+
+	    .progress-report-workspace .progress-rubric-table .weight-col {
+	        width: 9%;
+	    }
+
+	    .progress-report-workspace .progress-rubric-table .mark-col {
+	        width: 12%;
+	    }
+
+	    .progress-report-workspace .progress-rubric-table .rating-cell {
+	        overflow-wrap: anywhere;
+	    }
+
+	    /* Compact PDF actions at the right edge */
+
+	    .progress-report-workspace .progress-evidence-actions {
+	        display: flex !important;
+	        justify-content: flex-end !important;
+	        align-items: center !important;
+	        flex-wrap: wrap !important;
+	        gap: 8px !important;
+	        margin: 0 !important;
+	        padding: 10px 14px 14px;
+	    }
+
+	    .progress-report-workspace .progress-evidence-actions .small-action-btn {
+	        display: inline-flex;
+	        align-items: center;
+	        justify-content: center;
+	        flex: 0 0 auto;
+	        width: auto;
+	        min-width: 0;
+	        height: auto;
+	        min-height: 34px;
+	        gap: 7px;
+	        margin: 0;
+	        padding: 6px 11px !important;
+	        font-size: 0.8rem !important;
+	        line-height: 1.2;
+	        white-space: nowrap;
+	        text-decoration: none;
+	        cursor: pointer;
+	    }
+
+	    /* Match the assessment file delete action. */
+	    .progress-report-workspace .progress-evidence-actions [data-progress-evidence-delete] {
+	        background: transparent;
+	        border: 0;
+	        box-shadow: none;
+	        color: #dc2626;
+	        padding: 6px !important;
+	        min-height: 32px;
+	    }
+
+	    .progress-report-workspace .progress-evidence-actions [data-progress-evidence-delete]:hover {
+	        background: transparent;
+	        color: #b91c1c;
+	    }
+
+	    /* Section H frequency inputs */
+
+	    .progress-report-workspace .progress-frequency-note {
+	        margin: 0;
+	        padding: 12px 14px;
+	        color: #475467;
+	        font-size: 0.85rem;
+	        font-weight: 400;
+	        line-height: 1.5;
+	    }
+
+	    .progress-report-workspace .progress-frequency {
+	        width: 64px;
+	        max-width: 100%;
+	        min-height: 34px;
+	        box-sizing: border-box;
+	        padding: 5px 8px;
+	        border: 1px solid #d0d5dd;
+	        border-radius: 6px;
+	        background: #fff;
+	        font-variant-numeric: tabular-nums;
+	        text-align: center;
+	        appearance: textfield;
+	    }
+
+	    .progress-report-workspace .progress-frequency::-webkit-inner-spin-button,
+	    .progress-report-workspace .progress-frequency::-webkit-outer-spin-button {
+	        margin: 0;
+	        -webkit-appearance: none;
+	    }
+	}
+
+	/* Align matching rows across both columns in Section A */
+
+	@media screen and (min-width: 1201px) {
+
+	    .progress-report-workspace .section-a-main-layout {
+	        grid-template-rows: auto auto auto auto;
+	        row-gap: 14px;
+	    }
+
+	    .progress-report-workspace .section-a-main-layout> :is(.section-a-left-column, .section-a-right-column) {
+	        display: grid;
+	        grid-row: 1 / span 4;
+	        grid-template-rows: subgrid;
+	        min-width: 0;
+	        row-gap: 14px;
+	    }
+
+	    .progress-report-workspace .section-a-main-layout .info-grid-one {
+	        grid-row: 1 / span 3;
+	        grid-template-rows: subgrid;
+	        row-gap: 14px;
+	    }
+	}
+
+	.progress-report-workspace .progress-semester-selector select {
+	    box-sizing: border-box;
+	    width: 100%;
+	    max-width: 480px;
+	    min-height: 48px;
+	    padding: 0 14px;
+	    border: 1px solid #cfcfcf;
+	    border-radius: 9px;
+	    background: #fff;
+	    color: #333;
+	    font: inherit;
+	}
+
+	.progress-report-workspace .progress-semester-selector select:disabled {
+	    background: #f5f6f8;
+	    color: #667085;
+	}
+
+	.progress-submit-actions {
+	    display: flex;
+	    justify-content: flex-end;
+	    margin-top: 16px;
+	}
+
+	/* Progress Report — summary recommendation */
+
+	[data-assessment-kind="progress"] .result-side-row:has(#progressRecommendation) {
+	    grid-template-columns: minmax(0, 1fr) minmax(0, min(240px, 50%)) !important;
+	    gap: 12px;
+	}
+
+	[data-assessment-kind="progress"] #progressRecommendation {
+	    background: #f1f3f5;
+	    color: #475467;
+	}
+
+	[data-assessment-kind="progress"] .section-f-result-row .section-f-result-value:has(> :is(#progressFinalRecommendation, #progressAcademicStanding).section-f-recommendation) {
+	    display: flex;
+	    justify-content: stretch;
+	    padding: 0;
+	    border: 0;
+	    background: transparent;
+	}
+
+	[data-assessment-kind="progress"] :is(#progressFinalRecommendation,
+	    #progressAcademicStanding).section-f-recommendation {
+	    display: flex;
+	    align-items: center;
+	    justify-content: center;
+	    width: 100%;
+	    box-sizing: border-box;
+	    min-height: 48px;
+	    padding: 8px 12px;
+	    border-radius: 6px;
+	    text-align: center;
+	}
+
+	[data-assessment-kind="progress"] :is(#progressRecommendation,
+	    #progressFinalRecommendation) {
+	    text-transform: uppercase;
+	}
+
+	@media screen {
+
+	    body.prime-shell:has(.sidebar-wrapper) .main-workspace.proposal-workspace {
+	        height: 100dvh !important;
+	        min-height: 0 !important;
+	    }
+
+	    .proposal-workspace .proposal-rubric-scroll {
+	        max-width: 100%;
+	        overflow-x: auto;
+	    }
+
+	    .proposal-workspace .proposal-rubric-scroll:focus-visible {
+	        outline: 2px solid #000080;
+	        outline-offset: -2px;
+	    }
+
+	    .progress-report-workspace .section-f-right .section-f-result-row {
+	        display: grid;
+	        grid-template-columns: minmax(0, 280px) minmax(0, min(240px, 55%));
+	        justify-content: start;
+	    }
+
+	    .progress-report-workspace .section-f-result-row .section-f-result-value {
+	        width: 100%;
+	        min-width: 0;
+	        min-height: 48px;
+	        padding: 8px 12px;
+	        border-radius: 6px;
+	        box-sizing: border-box;
+	    }
+	}
+
+	@media screen and (max-width: 900px) {
+
+	    .proposal-workspace:not(.progress-report-workspace) .section-a-main-layout {
+	        display: flex !important;
+	        flex-direction: column;
+	        gap: 16px;
+	    }
+
+	    .proposal-workspace:not(.progress-report-workspace) .section-a-main-layout .section-a-left-column {
+	        display: contents;
+	    }
+
+	    .proposal-workspace:not(.progress-report-workspace) .section-a-main-layout .section-a-left-column> :is(.signature-combined-box, .chair-consent-signature, .chair-stamp-caption) {
+	        order: 1;
+	        width: 100%;
+	        max-width: 440px;
+	        margin-inline: auto;
+	        min-width: 0;
+	        box-sizing: border-box;
+	    }
+
+	    .section-f-result-row:has(> #finalRecommendationBox) {
+	        grid-template-columns: minmax(0, 1fr) !important;
+	    }
+
+	    .proposal-workspace:not(.progress-report-workspace) .section-a-main-layout .signature-pad {
+	        display: block;
+	        width: 100%;
+	        max-width: 100%;
+	        height: 150px;
+	    }
+
+	    .proposal-workspace:not(.progress-report-workspace) .section-a-right-column {
+	        min-width: 0;
+	        gap: 16px;
+	    }
+
+	    .proposal-workspace:not(.progress-report-workspace) .section-a-result-side {
+	        min-height: 0;
+	    }
+
+	    .proposal-workspace:not(.progress-report-workspace) .proposal-title {
+	        font-size: clamp(1.4rem, 4vw, 2rem);
+	        line-height: 1.25;
+	    }
+
+	    .proposal-workspace:not(.progress-report-workspace) .info-grid-one {
+	        grid-template-columns: minmax(0, 2fr) 8px minmax(0, 3fr);
+	        gap: 8px;
+	    }
+
+	    .proposal-workspace:not(.progress-report-workspace) .info-value {
+	        min-width: 0;
+	        overflow-wrap: anywhere;
+	    }
+	}
+
+	@media screen {
+
+	    .proposal-workspace .proposal-rubric-scroll .rubric-table {
+	        min-width: 640px;
+	    }
+
+	    .proposal-workspace .proposal-rubric-scroll thead th {
+	        line-height: 1.35;
+	        white-space: normal;
+	    }
+
+	    .proposal-workspace .proposal-rubric-scroll :is(th, td) {
+	        padding: 12px 10px;
+	        overflow-wrap: break-word;
+	    }
+	}
+
+	@media screen and (max-width: 600px) {
+
+	    .proposal-workspace:not(.progress-report-workspace) .proposal-card {
+	        padding: 16px;
+	    }
+	}
+
+	@media screen and (max-width: 900px) {
+
+	    .progress-report-workspace .section-a-main-layout .info-grid-one {
+	        grid-template-columns: minmax(0, 2fr) 8px minmax(0, 3fr);
+	        gap: 10px 8px;
+	        align-items: center;
+	    }
+
+	    .progress-report-workspace .section-a-main-layout .info-grid-one> :is(.info-label, .info-value) {
+	        min-width: 0;
+	        white-space: normal;
+	        overflow-wrap: break-word;
+	        word-break: normal;
+	    }
+
+	    .progress-report-workspace .section-a-main-layout .info-grid-one>.info-value {
+	        box-sizing: border-box;
+	        padding-inline: 10px;
+	        height: auto;
+	        align-self: center;
+	    }
+	}
+
+	.progress-report-workspace .progress-remarks-view {
+	    min-width: 0;
+	    min-height: 72px;
+	    padding: 12px 14px;
+	    border: 1px solid #e1e3e8;
+	    border-radius: 8px;
+	    background: #f4f5f7;
+	    color: #343a46;
+	    white-space: pre-wrap;
+	    overflow-wrap: anywhere;
+	}
+
+	a.proposal-pdf-file-row:not([hidden]) {
+	    display: inline-flex;
+	    color: #000080;
+	    font-size: .85rem;
+	    font-weight: 600;
+	    text-decoration: underline;
+	}
+
+	a.proposal-pdf-file-row[hidden] {
+	    display: none;
+	}
+
+	a.proposal-pdf-file-row:hover {
+	    background: #e4ebf7;
+	}
+
+	/* Add once in assets/assessment.css, shared by all rubric views. */
+	body .main-workspace .rubric-translation {
+	    display: block;
+	    margin-top: .25rem;
+	    color: #6b7280;
+	    font-size: .9em;
+	    font-style: italic;
+	    font-weight: 400;
+	    line-height: 1.5;
+	}
+
+	body .main-workspace :is(.section-title, .rubric-criteria-title, .section-f-header) .rubric-translation {
+	    color: inherit;
+	}
+
+	.progress-objective-instruction {
+	    display: block;
+	    margin-top: .25rem;
+	    font-size: .9em;
+	    font-weight: 400;
+	}
+
+	/* Consent is a paragraph, not a checkbox flex row. */
+	.rubric-consent-paragraph {
+	    display: block;
+	    margin: 1rem 0;
+	    line-height: 1.65;
+	}
+
+	.proposal-workspace :is(.section-title,
+	    .rubric-criteria-title,
+	    .section-f-header,
+	    .info-label,
+	    .rubric-cluster-box),
+	.progress-report-workspace :is(.section-title,
+	    .rubric-criteria-title,
+	    .section-f-header,
+	    .info-label,
+	    .rubric-cluster-box) {
+	    text-transform: uppercase;
+	}

@@ -1,0 +1,171 @@
+/* ========================================
+   RESEARCH PERFORMANCE REPORT
+======================================== */
+
+@media screen {
+    .research-performance-workspace {
+        background: #fff;
+        color: #18243b;
+    }
+
+    /* Page title */
+    .research-performance-workspace .report-title {
+        margin: 0 0 26px;
+        color: #000080;
+        font-family: inherit;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1.2;
+        letter-spacing: -0.5px;
+    }
+
+    /* Table container */
+    .research-performance-workspace .performance-table-wrapper {
+        width: 100%;
+        min-width: 0;
+        margin: 24px 0 30px;
+        overflow-x: auto;
+    }
+
+    .research-performance-workspace .performance-table {
+        width: 100%;
+        margin: 0;
+        border: 1px solid #e4e8ef;
+        border-spacing: 0;
+        border-collapse: separate;
+        border-radius: 14px;
+        overflow: hidden;
+
+        background: #fff;
+        color: #18243b;
+        font-family: inherit;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* Table heading */
+    .research-performance-workspace .performance-table-title {
+        padding: 18px 22px;
+        border: 0;
+        border-bottom: 1px solid #e4e8ef;
+        background: #f5f6fc;
+        color: #000080;
+
+        font-size: 1rem;
+        font-weight: 700;
+        text-align: left;
+        letter-spacing: 0.2px;
+    }
+
+    /* Detail rows */
+    .research-performance-workspace .performance-table td {
+        height: auto;
+        padding: 13px 22px;
+        border: 0;
+        border-bottom: 1px solid #eef1f5;
+        background: #fff;
+        color: #18243b;
+        vertical-align: top;
+        overflow-wrap: anywhere;
+    }
+
+    .research-performance-workspace .performance-table .performance-label-cell {
+        width: 240px;
+        color: #667085;
+        font-weight: 400;
+    }
+
+    .research-performance-workspace .performance-table .performance-colon-cell {
+        width: 16px;
+        padding-right: 0;
+        padding-left: 0;
+        color: #c0c6d1;
+        text-align: center;
+        font-weight: 400;
+    }
+
+    .research-performance-workspace .performance-table td:last-child {
+        font-weight: 500;
+    }
+
+    .research-performance-workspace .performance-table td.performance-mark {
+        color: #000080;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Highlight the start of each semester */
+    .research-performance-workspace .performance-table tbody tr:nth-child(5n + 1) td {
+        background: #fafbfe;
+    }
+
+    .research-performance-workspace .performance-table tbody tr:nth-child(5n + 1) .performance-label-cell {
+        color: #344054;
+        font-weight: 600;
+    }
+
+    /* Space between semesters */
+    .research-performance-workspace .performance-table .performance-gap-row td {
+        height: 18px;
+        padding: 0;
+        border-bottom: 1px solid #e4e8ef;
+        background: #f7f9fc;
+    }
+
+    /* No extra gap after the final semester */
+    .research-performance-workspace .performance-table .performance-gap-row:last-child {
+        display: none;
+    }
+
+    .research-performance-workspace .performance-table tbody tr:nth-last-child(2) td {
+        border-bottom: 0;
+    }
+}
+
+/* ========================================
+   SMALLER SCREENS
+======================================== */
+
+@media screen and (max-width: 900px) {
+    .research-performance-workspace .performance-table {
+        font-size: 0.85rem;
+    }
+
+    .research-performance-workspace .performance-table-title {
+        padding: 16px;
+    }
+
+    .research-performance-workspace .performance-table td {
+        padding: 12px 16px;
+    }
+
+    .research-performance-workspace .performance-table .performance-label-cell {
+        width: 180px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .research-performance-workspace .performance-table {
+        min-width: 520px;
+    }
+}
+
+@media screen {
+    body:has(.sidebar-wrapper) .main-workspace.research-performance-workspace {
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .research-performance-workspace .performance-table-wrapper {
+        height: auto;
+        max-height: none;
+        overflow: visible;
+        flex-shrink: 0;
+    }
+
+    .research-performance-workspace .report-table-scroll {
+        height: auto;
+        max-height: none;
+        overflow-x: auto;
+    }
+}

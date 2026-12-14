@@ -1,0 +1,683 @@
+/* ========================================
+   REPORTS & STATISTICS
+======================================== */
+
+.monitor-workspace .monitor-page {
+    width: 100%;
+    max-width: 1600px;
+    min-width: 0;
+}
+
+.monitor-workspace .monitor-heading {
+    margin-bottom: 26px;
+}
+
+.monitor-workspace .monitor-heading h1 {
+    margin: 0 0 10px;
+    color: #000080;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.monitor-workspace .monitor-heading p,
+.monitor-workspace .monitor-muted {
+    color: #667085;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.monitor-workspace .monitor-heading p {
+    margin: 0;
+}
+
+.monitor-workspace .monitor-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+    padding: 22px;
+    border: 1px solid #e4e8ef;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.monitor-workspace .monitor-filters label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    color: #475467;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.monitor-workspace .monitor-filters input,
+.monitor-workspace .monitor-filters select {
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    border: 1px solid #dce1e9;
+    border-radius: 8px;
+    background: #fff;
+    color: #18243b;
+    font: inherit;
+    font-weight: 400;
+}
+
+.monitor-workspace .monitor-filters input:focus,
+.monitor-workspace .monitor-filters select:focus {
+    outline: 2px solid #e4e8ff;
+    border-color: #000080;
+}
+
+.monitor-workspace .monitor-filter-actions {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+.monitor-workspace .monitor-filter-actions button {
+    min-height: 43px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #000080;
+    color: #fff;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.monitor-workspace .monitor-filter-actions a,
+.monitor-workspace .monitor-text-link {
+    color: #000080;
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.monitor-workspace .monitor-filter-actions a {
+    padding-bottom: 12px;
+}
+
+.monitor-workspace .monitor-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.monitor-workspace .monitor-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    border: 1px solid #e4e8ef;
+    border-radius: 14px;
+    background: #fff;
+    color: #475467;
+    text-decoration: none;
+}
+
+.monitor-workspace .monitor-stat:hover {
+    border-color: #bfc8e1;
+    background: #fafbff;
+}
+
+.monitor-workspace .monitor-stat span {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.monitor-workspace .monitor-stat strong {
+    color: #000080;
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.monitor-workspace .monitor-stat small {
+    color: #87909f;
+    font-size: 0.75rem;
+}
+
+.monitor-workspace .monitor-panel {
+    margin-bottom: 24px;
+    padding: 24px;
+    border: 1px solid #e4e8ef;
+    border-radius: 14px;
+    background: #fff;
+}
+
+.monitor-workspace .monitor-panel h2 {
+    margin: 0;
+    color: #18243b;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.monitor-workspace .monitor-section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.monitor-workspace .monitor-section-heading p {
+    margin: 7px 0 0;
+    color: #667085;
+    font-size: 0.85rem;
+}
+
+.monitor-workspace .monitor-percentage {
+    color: #000080;
+    font-size: 1.3rem;
+}
+
+.monitor-workspace progress {
+    display: block;
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    border: 0;
+    border-radius: 8px;
+    background: #eef1f6;
+    accent-color: #000080;
+}
+
+.monitor-workspace progress::-webkit-progress-bar {
+    background: #eef1f6;
+}
+
+.monitor-workspace progress::-webkit-progress-value {
+    background: #000080;
+}
+
+.monitor-workspace progress::-moz-progress-bar {
+    background: #000080;
+}
+
+.monitor-workspace .monitor-notice {
+    margin-bottom: 22px;
+    padding: 14px 18px;
+    border: 1px solid #e4e8ef;
+    border-radius: 10px;
+    background: #f7f9fc;
+    color: #667085;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.monitor-workspace .monitor-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.monitor-workspace .monitor-table {
+    width: 100%;
+    min-width: 960px;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+.monitor-workspace .monitor-table th {
+    padding: 13px 12px;
+    border-bottom: 1px solid #e4e8ef;
+    background: #f8f9fc;
+    color: #667085;
+    font-weight: 600;
+    text-align: left;
+}
+
+.monitor-workspace .monitor-table td {
+    padding: 18px 12px;
+    border-bottom: 1px solid #eef1f5;
+    color: #344054;
+    vertical-align: top;
+}
+
+.monitor-workspace .monitor-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.monitor-workspace .monitor-table td > small {
+    display: block;
+    margin-top: 5px;
+    color: #87909f;
+    font-size: 0.75rem;
+}
+
+.monitor-workspace .monitor-details {
+    min-width: 230px;
+    margin-top: 10px;
+}
+
+.monitor-workspace .monitor-details summary {
+    width: fit-content;
+    color: #000080;
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.monitor-workspace .monitor-assessor {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid #e8ecf3;
+    border-radius: 8px;
+    background: #fafbfe;
+}
+
+.monitor-workspace .monitor-assessor a {
+    color: #000080;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.monitor-workspace .monitor-assessor small {
+    color: #87909f;
+    font-size: 0.75rem;
+}
+
+.monitor-workspace .monitor-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 7px;
+    background: #f2f4f8;
+    color: #667085;
+    font-size: 0.75rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.monitor-workspace .status-needs_approval {
+    background: #eef0ff;
+    color: #000080;
+}
+
+.monitor-workspace .status-approved {
+    background: #edf8f1;
+    color: #21824e;
+}
+
+.monitor-workspace .status-returned,
+.monitor-workspace .status-needs_review {
+    background: #fff4e7;
+    color: #95620d;
+}
+
+.monitor-workspace .monitor-table .monitor-warning {
+    color: #ad3434;
+}
+
+.monitor-workspace .monitor-action {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 11px;
+    border: 1px solid #dce1eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #000080;
+    font-size: 0.8rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.monitor-workspace .monitor-action:hover {
+    background: #f4f6fc;
+}
+
+.monitor-workspace .monitor-pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    color: #667085;
+    font-size: 0.85rem;
+}
+
+.monitor-workspace .monitor-pagination div {
+    display: flex;
+    gap: 10px;
+}
+
+.monitor-workspace .monitor-pagination a {
+    padding: 8px 12px;
+    border: 1px solid #e4e8ef;
+    border-radius: 7px;
+    color: #000080;
+    text-decoration: none;
+}
+
+.monitor-workspace .monitor-availability {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.monitor-workspace .monitor-availability a {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 15px;
+    border: 1px solid #e8ecf3;
+    border-radius: 9px;
+    color: #475467;
+    font-size: 0.85rem;
+    text-decoration: none;
+}
+
+.monitor-workspace .monitor-availability small {
+    color: #87909f;
+    font-size: 0.75rem;
+}
+
+.monitor-workspace .monitor-empty {
+    color: #87909f;
+    line-height: 1.6;
+}
+
+.monitor-workspace a:focus-visible,
+.monitor-workspace button:focus-visible,
+.monitor-workspace summary:focus-visible {
+    outline: 2px solid #000080;
+    outline-offset: 3px;
+}
+
+@media (max-width: 1200px) {
+    .monitor-workspace .monitor-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .monitor-workspace .monitor-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .monitor-workspace .monitor-stats,
+    .monitor-workspace .monitor-filters,
+    .monitor-workspace .monitor-availability {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .monitor-workspace .monitor-panel {
+        padding: 18px;
+    }
+}
+
+/* Result statistics */
+.monitor-workspace .monitor-result-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.monitor-workspace .monitor-result-summary > div,
+.monitor-workspace .monitor-band-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border: 1px solid #e8ecf3;
+    border-radius: 10px;
+    background: #fafbfe;
+}
+
+.monitor-workspace .monitor-result-summary span,
+.monitor-workspace .monitor-band-grid span {
+    color: #667085;
+    font-size: 0.8rem;
+}
+
+.monitor-workspace .monitor-result-summary strong,
+.monitor-workspace .monitor-band-grid strong {
+    color: #000080;
+    font-size: 1.65rem;
+    font-weight: 700;
+}
+
+.monitor-workspace .monitor-panel h3 {
+    margin: 26px 0 14px;
+    color: #344054;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.monitor-workspace .monitor-result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.monitor-workspace .monitor-metric-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 6px 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eef1f5;
+    color: #475467;
+    font-size: 0.8rem;
+    line-height: 1.6;
+}
+
+.monitor-workspace .monitor-metric-row strong {
+    color: #18243b;
+}
+
+.monitor-workspace .monitor-metric-row small {
+    grid-column: 1 / -1;
+    color: #87909f;
+    font-size: 0.75rem;
+}
+
+.monitor-workspace .monitor-band-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.monitor-workspace .monitor-band-grid small {
+    color: #87909f;
+    font-size: 0.75rem;
+}
+
+.monitor-workspace .monitor-criteria-group {
+    margin-top: 14px;
+    padding: 18px;
+    border: 1px solid #e8ecf3;
+    border-radius: 10px;
+}
+
+.monitor-workspace .monitor-criteria-group > summary {
+    color: #18243b;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    line-height: 1.6;
+}
+
+.monitor-workspace .monitor-criteria-group > summary span {
+    color: #87909f;
+    font-weight: 400;
+}
+
+.monitor-workspace .monitor-criteria-table {
+    min-width: 650px;
+}
+
+@media (max-width: 1100px) {
+    .monitor-workspace .monitor-result-summary,
+    .monitor-workspace .monitor-band-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .monitor-workspace .monitor-result-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+    }
+}
+
+/* Report navigation and saved-criterion analysis */
+.monitor-workspace [hidden] { display: none !important; }
+.monitor-workspace .report-main-tabs,
+.monitor-workspace .report-chart-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.monitor-workspace .report-main-tabs a,
+.monitor-workspace .report-chart-tabs button { padding: 10px 16px; border: 1px solid #e4e8ef; border-radius: 9px; background: #fff; color: #475467; font: inherit; font-size: .85rem; text-decoration: none; cursor: pointer; }
+.monitor-workspace .report-main-tabs a[aria-current="page"],
+.monitor-workspace .report-chart-tabs button[aria-selected="true"] { background: #000080; border-color: #000080; color: #fff; }
+.monitor-workspace .report-chart-group { margin-top: 24px; padding-top: 18px; border-top: 1px solid #eef1f5; }
+.monitor-workspace .report-chart-group h3 { color: #18243b; font-size: .95rem; font-weight: 600; overflow-wrap: anywhere; }
+.monitor-workspace .report-bars { display: grid; gap: 17px; margin: 20px 0; }
+.monitor-workspace .report-bar-row { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(120px, 2fr) 66px; align-items: center; gap: 18px; color: #475467; font-size: .85rem; }
+.monitor-workspace .report-bar-row progress { height: 14px; }
+.monitor-workspace .report-bar-row strong { text-align: right; color: #000080; font-weight: 600; }
+.monitor-workspace .report-chart-details { margin-top: 20px; }
+.monitor-workspace .report-chart-details summary { color: #000080; font-size: .85rem; cursor: pointer; margin-bottom: 14px; }
+.monitor-workspace .report-student-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; margin: 22px 0; }
+.monitor-workspace .report-student-filters label { display: flex; flex: 1 1 260px; flex-direction: column; gap: 8px; color: #475467; font-size: .85rem; }
+.monitor-workspace .report-student-filters select { width: 100%; min-height: 43px; padding: 10px 12px; border: 1px solid #dce1e9; border-radius: 8px; background: #fff; color: #18243b; font: inherit; }
+.monitor-workspace .report-student-filters button { min-height: 43px; cursor: pointer; }
+.monitor-workspace .report-remarks { min-width: 200px; max-width: 450px; overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+    .monitor-workspace .report-bar-row { grid-template-columns: minmax(0, 1fr) 66px; gap: 8px; }
+    .monitor-workspace .report-bar-row > span { grid-column: 1 / -1; }
+}
+
+.monitor-workspace .report-radar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    gap: 24px;
+    align-items: center;
+}
+
+.monitor-workspace .report-radar {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    margin-inline: auto;
+}
+
+.monitor-workspace .report-radar-axis {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: #e9edfb;
+    color: #000080;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.monitor-workspace .report-mapping-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.monitor-workspace .monitor-filters[hidden] {
+    display: none;
+}
+
+@media (max-width: 820px) {
+    .monitor-workspace .report-radar-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.monitor-review-actions form {
+    margin: 8px 0 0;
+}
+
+.monitor-review-actions button.monitor-action {
+    background: #080477;
+    border-color: #080477;
+    color: #fff;
+}
+
+.monitor-review-actions button.monitor-action:hover {
+    background: #21199a;
+    border-color: #21199a;
+}
+
+.pending-review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.pending-review-actions form {
+    margin: 0;
+}
+
+.pending-review-actions .monitor-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-height: 40px;
+    margin: 0;
+    padding: 8px 14px;
+    border: 1px solid #d6ddeb;
+    border-radius: 8px;
+    background: #fff;
+    color: #080477;
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.pending-review-actions a.monitor-action:hover {
+    background: #f3f5fc;
+}
+
+.pending-review-actions .pending-review-approve {
+    background: #080477;
+    border-color: #080477;
+    color: #fff;
+    cursor: pointer;
+}
+
+.pending-review-actions .pending-review-approve:hover {
+    background: #21199a;
+    border-color: #21199a;
+}
+
+.pending-review-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.pending-review-actions form {
+    margin: 0;
+}
+
+.report-review-actions > form {
+    margin: 10px 0 0;
+}
+/* Align the mapping print button to the right. */
+.monitor-workspace .report-print-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin: 16px 0 24px;
+}

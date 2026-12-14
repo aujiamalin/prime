@@ -1,0 +1,303 @@
+/* ========================================
+   GRADUATION REQUIREMENTS
+
+   Shared heading, student name and timeline:
+   research_progress.css
+======================================== */
+
+@media screen {
+
+    /* Three requirements instead of four assessments */
+    .graduation-workspace .graduation-timeline {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* No connector after the final requirement */
+    .graduation-workspace .graduation-timeline .stage-item:last-child::after {
+        content: none;
+    }
+
+    /* Preserve navigation spacing without buttons */
+    .graduation-workspace .graduation-navigation-space {
+        pointer-events: none;
+    }
+
+    /* ========================================
+       REQUIREMENT SECTIONS
+    ======================================== */
+
+    .graduation-workspace .graduation-sections {
+        display: grid;
+        gap: 28px;
+        min-width: 0;
+        margin: 0 0 30px;
+    }
+
+    .graduation-workspace .graduation-card {
+        min-width: 0;
+        overflow: hidden;
+        border: 1px solid #e4e8ef;
+        border-radius: 14px;
+        background: #fff;
+        color: #18243b;
+        font-family: inherit;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .graduation-workspace .graduation-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        box-sizing: border-box;
+        min-height: 64px;
+        padding: 18px 22px;
+        border-bottom: 1px solid #e4e8ef;
+        background: #f5f6fc;
+    }
+
+    .graduation-workspace .graduation-card-header h2 {
+        margin: 0;
+        padding: 0;
+        color: #000080;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        line-height: 1.6;
+        letter-spacing: 0.2px;
+        text-transform: none;
+    }
+
+    /* ========================================
+       FILE ACTIONS
+    ======================================== */
+
+    .graduation-workspace .graduation-file-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+    .graduation-workspace .graduation-file-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-sizing: border-box;
+        min-height: 36px;
+        margin: 0;
+        padding: 8px 13px;
+
+        border: 1px solid #d4dbea;
+        border-radius: 8px;
+        background: #fff;
+        color: #000080;
+
+        font-family: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        line-height: 1.4;
+
+        text-decoration: none;
+        text-transform: none;
+        box-shadow: none;
+        cursor: pointer;
+    }
+
+    .graduation-workspace .graduation-file-button:hover:not(:disabled) {
+        border-color: #000080;
+        background: #eef0ff;
+        color: #000080;
+        transform: none;
+    }
+
+    .graduation-workspace .graduation-file-button:disabled {
+        border-color: #e1e5ec;
+        background: #fafbfc;
+        color: #98a2b3;
+        opacity: 1;
+        cursor: default;
+    }
+
+    .graduation-workspace .graduation-file-button:focus-visible {
+        outline: 2px solid #000080;
+        outline-offset: 3px;
+    }
+
+    /* ========================================
+       REQUIREMENT DETAILS
+    ======================================== */
+
+    .graduation-workspace .graduation-details {
+        margin: 0;
+        padding: 0;
+    }
+
+    .graduation-workspace .graduation-detail-row {
+        display: grid;
+        grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+        gap: 24px;
+        margin: 0;
+        padding: 13px 18px;
+        border-bottom: 1px solid #eef1f5;
+        font-family: inherit;
+        font-size: inherit;
+        line-height: inherit;
+    }
+
+    .graduation-workspace .graduation-detail-row:last-child {
+        border-bottom: 0;
+    }
+
+    .graduation-workspace .graduation-detail-row dt {
+        margin: 0;
+        color: #667085;
+        font-weight: 400;
+    }
+
+    .graduation-workspace .graduation-detail-row dd {
+        min-width: 0;
+        margin: 0;
+        color: #18243b;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+    }
+
+    /* ========================================
+       FILE / VERIFICATION STATUS
+    ======================================== */
+
+    .graduation-workspace .graduation-card-footer {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 14px 18px;
+        border-top: 1px solid #eef1f5;
+        background: #fcfcfd;
+    }
+
+    .graduation-workspace .graduation-status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: #fff1f1;
+        color: #b93838;
+        font-family: inherit;
+        font-size: 0.8rem;
+        font-weight: 500;
+        line-height: 1.5;
+    }
+
+    .graduation-workspace .graduation-file-note {
+        color: #98a2b3;
+        font-family: inherit;
+        font-size: 0.8rem;
+        line-height: 1.5;
+    }
+
+    .graduation-workspace .graduation-empty,
+    .graduation-workspace .graduation-action-notice {
+        margin: 0 0 24px;
+        padding: 14px 18px;
+        border: 1px solid #e4e8ef;
+        border-radius: 10px;
+        background: #f7f9fc;
+        color: #667085;
+        font-family: inherit;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .graduation-workspace [hidden] {
+        display: none !important;
+    }
+}
+
+/* ========================================
+   SMALLER SCREENS
+======================================== */
+
+@media screen and (max-width: 900px) {
+    .graduation-workspace .graduation-card {
+        font-size: 0.85rem;
+    }
+
+    .graduation-workspace .graduation-detail-row {
+        padding: 11px 12px;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .graduation-workspace .graduation-card-header {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .graduation-workspace .graduation-detail-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+        padding: 14px 16px;
+    }
+
+    .graduation-workspace .graduation-card-footer {
+        padding: 14px 16px;
+    }
+}
+
+@media screen {
+    body:has(.sidebar-wrapper) .main-workspace.graduation-workspace {
+        padding-top: 60px;
+    }
+}
+
+@media screen {
+    .graduation-workspace .performance-title {
+        margin-bottom: 26px;
+    }
+
+    /* Hide the empty navigation area. */
+    .graduation-workspace .graduation-navigation-space {
+        display: none;
+    }
+
+    .graduation-workspace .graduation-sections {
+        margin-top: 0;
+    }
+}
+
+.graduation-detail-row dd::before {
+    content: ":";
+    display: inline-block;
+    width: 1.25rem;
+    color: #94a3b8;
+}
+
+.graduation-timeline .stage-circle.is-passed {
+    background-color: #eaf7ef;
+    border-color: #b7e0c5;
+    color: #16803c;
+}
+
+.graduation-timeline .stage-circle.is-passed i {
+    color: inherit;
+}
+
+.graduation-workspace .graduation-timeline .stage-item .stage-circle.is-passed {
+    background: #eaf7ef !important;
+    border-color: #b7e0c5 !important;
+    color: #16803c !important;
+}
+
+.graduation-workspace .graduation-timeline .stage-item .stage-circle.is-passed i {
+    color: #16803c !important;
+}
+
+.graduation-workspace .graduation-timeline .stage-item.is-passed:has(+ .stage-item.is-passed)::after {
+    background: #16803c;
+}

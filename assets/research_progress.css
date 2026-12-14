@@ -1,0 +1,533 @@
+/* ========================================
+   RESEARCH PROGRESS
+======================================== */
+
+.performance-workspace {
+    background: #fff;
+}
+
+.performance-workspace .performance-title {
+    margin: 0 0 26px;
+    color: #000080;
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+.performance-workspace .performance-subtitle {
+    margin: 0 0 26px;
+    color: #667085;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* ========================================
+   TIMELINE
+======================================== */
+
+.performance-workspace .assessment-timeline {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: 20px 0 30px;
+    padding: 24px 0;
+}
+
+/* Remove the old continuous line. */
+.performance-workspace .assessment-timeline::before {
+    content: none;
+}
+
+/* Each stage draws a line towards the next stage. */
+.performance-workspace .stage-item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 30px;
+    left: 50%;
+    width: 100%;
+    height: 3px;
+    background: #e60000;
+}
+
+.performance-workspace .stage-item {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    min-width: 0;
+    text-align: center;
+    cursor: default;
+}
+
+.performance-workspace .stage-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    box-sizing: border-box;
+    margin: 0 auto 16px;
+    border: 1px solid #e1e6ef;
+    border-radius: 50%;
+    background: #f4f6fa;
+    color: #929dad;
+    font-size: 21px;
+}
+
+/* Selected stage. */
+.performance-workspace .stage-item.active .stage-circle {
+    border: 2px solid #000080;
+    outline: none;
+    background: #eef0ff;
+    color: #000080;
+    box-shadow: none;
+}
+
+/* Completed stage. */
+.performance-workspace .stage-item.completed .stage-circle {
+    border-color: #b8dfca;
+    background: #edf8f1;
+    color: #21824e;
+}
+
+.performance-workspace .stage-label {
+    padding: 0 6px;
+    color: #344054;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.performance-workspace .stage-item.active .stage-label {
+    color: #000080;
+}
+
+/* Conditional Re-Viva stage. */
+.performance-workspace .stage-item.conditional .stage-circle {
+    border: 1px dashed #bdc5d2;
+    background: #f8f9fb;
+    color: #a0a9b7;
+}
+
+.performance-workspace .stage-item.conditional .stage-label {
+    color: #929baa;
+}
+
+.performance-workspace .stage-condition {
+    margin-top: 5px;
+    color: #929baa;
+    font-size: 0.75rem;
+    font-weight: 400;
+}
+
+/* ========================================
+   PREVIOUS / NEXT
+======================================== */
+
+.performance-workspace .stage-navigation {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.performance-workspace .stage-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #dce1eb;
+    border-radius: 9px;
+    background: #fff;
+    color: #000080;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.performance-workspace .stage-nav-btn:hover:not(:disabled) {
+    border-color: #b7c0d6;
+    background: #f3f5fb;
+    transform: none;
+}
+
+.performance-workspace .stage-nav-btn:disabled {
+    border-color: #e8ebf1;
+    background: #f8f9fb;
+    color: #b9c0cc;
+    opacity: 1;
+    cursor: default;
+}
+
+.performance-workspace .stage-nav-btn:focus-visible {
+    outline: 2px solid #000080;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   ASSESSMENT SUMMARY TABLE
+======================================== */
+
+.performance-workspace .progress-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.performance-workspace .assessment-summary-table {
+    width: 100%;
+    border: 1px solid #e4e8ef;
+    border-spacing: 0;
+    border-collapse: separate;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    color: #18243b;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.performance-workspace .assessment-summary-table th {
+    padding: 18px 22px;
+    border: 0;
+    border-bottom: 1px solid #e4e8ef;
+    background: #f5f6fc;
+    color: #000080;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: left;
+    letter-spacing: 0.2px;
+}
+
+.performance-workspace .assessment-summary-table td {
+    padding: 13px 18px;
+    border: 0;
+    border-bottom: 1px solid #eef1f5;
+    background: #fff;
+    vertical-align: top;
+}
+
+.performance-workspace .assessment-summary-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.performance-workspace .assessment-summary-table .main-label {
+    width: 150px;
+    color: #344054;
+    font-weight: 600;
+}
+
+.performance-workspace .assessment-summary-table .sub-label {
+    width: 210px;
+    color: #667085;
+    font-weight: 400;
+}
+
+.performance-workspace .assessment-summary-table .colon-cell {
+    width: 12px;
+    padding-right: 0;
+    padding-left: 0;
+    color: #c0c6d1;
+    font-weight: 400;
+    text-align: center;
+}
+
+.performance-workspace .assessment-summary-table .value-cell {
+    color: #18243b;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.performance-workspace .assessment-summary-table .empty-row td {
+    height: 10px;
+    padding: 0;
+    background: #f8f9fc;
+}
+
+/* Grade colours. */
+.performance-workspace .assessment-summary-table .grade-pass {
+    color: #21824e;
+    font-weight: 600;
+}
+
+.performance-workspace .assessment-summary-table .grade-correction {
+    color: #94610d;
+    font-weight: 600;
+}
+
+.performance-workspace .assessment-summary-table .grade-fail {
+    color: #bc3434;
+    font-weight: 600;
+}
+
+/* ========================================
+   ADMIN APPROVAL / NOTICES
+======================================== */
+
+.performance-workspace .progress-admin-panel {
+    margin-bottom: 28px;
+    padding: 22px;
+    border: 1px solid #e4e8ef;
+    border-radius: 14px;
+    background: #fafbfe;
+    color: #344054;
+    font-size: 0.95rem;
+}
+
+.performance-workspace .progress-admin-panel h2 {
+    margin: 0 0 12px;
+    color: #000080;
+    font-size: 1.1rem;
+}
+
+.performance-workspace .progress-admin-panel p {
+    margin: 8px 0;
+    line-height: 1.6;
+}
+
+.performance-workspace .progress-admin-panel form {
+    margin-top: 18px;
+}
+
+/* Approval button needs text width, unlike navigation arrows. */
+.performance-workspace .progress-admin-panel .stage-nav-btn {
+    width: auto;
+    height: auto;
+    min-height: 40px;
+    padding: 10px 18px;
+    border-color: #000080;
+    background: #000080;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+}
+
+.performance-workspace .progress-admin-panel .stage-nav-btn:hover {
+    border-color: #17178f;
+    background: #17178f;
+}
+
+.performance-workspace .progress-notice,
+.performance-workspace .progress-status {
+    margin: 0 0 24px;
+    padding: 14px 18px;
+    border: 1px solid #e4e8ef;
+    border-radius: 10px;
+    background: #f7f9fc;
+    color: #475467;
+    line-height: 1.6;
+}
+
+.performance-workspace .progress-notice.error {
+    border-color: #f1cccc;
+    background: #fff5f5;
+    color: #a33131;
+}
+
+/* ========================================
+   SMALLER SCREENS
+======================================== */
+
+@media (max-width: 900px) {
+    .performance-workspace .stage-circle {
+        width: 48px;
+        height: 48px;
+        font-size: 18px;
+    }
+
+    .performance-workspace .stage-label {
+        font-size: 0.8rem;
+    }
+
+    .performance-workspace .stage-condition {
+        font-size: 0.7rem;
+    }
+
+    .performance-workspace .assessment-summary-table {
+        font-size: 0.85rem;
+    }
+
+    .performance-workspace .assessment-summary-table td {
+        padding: 11px 12px;
+    }
+}
+
+/* Green only when the adjacent stages are both complete. */
+.performance-workspace .assessment-timeline
+.stage-item.completed:has(+ .stage-item.completed)::after {
+    background: #21824e;
+}
+
+/* Keep the conditional Re-Viva connector dashed */
+.performance-workspace .assessment-timeline .stage-item:nth-child(3):not(:last-child)::after {
+    height: 0;
+    background: transparent;
+    border-top: 3px dashed #c4cbd6;
+}
+
+.performance-workspace .assessment-timeline
+.stage-item.completed:nth-child(3):has(+ .stage-item.completed)::after {
+    background: transparent;
+    border-top-color: #21824e;
+}
+@media screen {
+    .performance-workspace .stage-item:not(.completed):not(.conditional) .stage-circle {
+        border-color: #efcaca;
+        background: #fff1f1;
+        color: #c43b3b;
+    }
+
+    .performance-workspace .stage-item:not(.completed):not(.conditional) .stage-circle i {
+        color: inherit;
+    }
+}
+/* Shared timeline dimensions */
+@media screen {
+    .performance-workspace .assessment-timeline .stage-item {
+        min-height: 126px;
+    }
+
+    .performance-workspace .stage-navigation {
+        min-height: 38px;
+        flex-shrink: 0;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .performance-workspace .assessment-timeline .stage-item {
+        min-height: 114px;
+    }
+
+    .performance-workspace
+    .stage-item:not(:last-child)::after {
+        top: 24px;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .performance-workspace .assessment-summary-table {
+        display: block;
+    }
+
+    .performance-workspace .assessment-summary-table :is(thead, tbody) {
+        display: block;
+    }
+
+    .performance-workspace .assessment-summary-table tr {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) auto minmax(0, 3fr);
+    }
+
+    .performance-workspace .assessment-summary-table :is(th, .empty-row td) {
+        grid-column: 1 / -1;
+    }
+
+    .performance-workspace .assessment-summary-table :is(.main-label, .sub-label) {
+        width: auto;
+    }
+
+    .performance-workspace .assessment-summary-table .value-cell {
+        min-width: 0;
+        overflow-wrap: break-word;
+    }
+
+    .performance-workspace .assessment-summary-table tr:has(.sub-label) > td:nth-child(-n + 2) {
+        display: none;
+    }
+
+    .performance-workspace .assessment-summary-table .sub-label {
+        padding-inline-start: 18px;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .performance-workspace .stage-label {
+        padding-inline: 2px;
+    }
+
+    .performance-workspace .assessment-summary-table td:not(.colon-cell) {
+        padding-inline: 8px;
+    }
+}
+
+@media screen {
+    .performance-workspace :is(.progress-table-wrap, .assessment-summary-table) {
+        flex-shrink: 0;
+        min-width: 0;
+    }
+
+    .performance-workspace .progress-table-wrap {
+        min-height: max-content;
+    }
+}
+
+@media screen and (max-width: 900px) {
+    .performance-workspace .assessment-timeline {
+        margin-block: 12px 18px;
+        padding-block: 12px;
+    }
+
+    .performance-workspace .assessment-timeline .stage-item {
+        min-height: 0;
+    }
+}
+
+#attemptHistoryNav:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 18px 0 14px auto;
+    padding: 6px;
+    border: 1px solid #dce3ef;
+    border-radius: 12px;
+    background: #f5f7fc;
+}
+
+#attemptHistoryLabel {
+    min-width: 100px;
+    padding: 0 10px;
+    color: #000080;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+#attemptHistoryNav .stage-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #dce3ef;
+    border-radius: 8px;
+    background: #fff;
+    color: #000080;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#attemptHistoryNav .stage-nav-btn:hover:not(:disabled) {
+    border-color: #000080;
+    background: #e4ebf7;
+}
+
+#attemptHistoryNav .stage-nav-btn:disabled {
+    color: #b8c3d5;
+    background: transparent;
+    cursor: default;
+}
+
+#attemptHistoryNav .stage-nav-btn:focus-visible {
+    outline: 2px solid #000080;
+    outline-offset: 2px;
+}

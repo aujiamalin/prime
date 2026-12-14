@@ -1,0 +1,579 @@
+/* EXAMINER CV: PAGE, FORM AND PROFILE CONTROLS */
+.cv-standalone {
+    margin: 0;
+    background: #f2f5f8;
+    color: #162638;
+    font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.cv-page {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: clamp(.75rem, 3vw, 2rem);
+}
+
+.cv-document,
+.cv-document * {
+    box-sizing: border-box;
+}
+
+.cv-document {
+    margin: 1.5rem 0 0;
+    padding: clamp(1rem, 4vw, 2.5rem);
+    background: #fff;
+    border: 1px solid #d7e0e9;
+    border-radius: .75rem;
+    scroll-margin-top: 1.5rem;
+}
+
+.cv-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #a32332;
+}
+
+.cv-header h1 {
+    margin: 0;
+    font-size: clamp(1.15rem, 2.4vw, 1.75rem);
+    line-height: 1.2;
+    text-align: center;
+}
+
+.cv-logo {
+    display: block;
+    width: min(100%, 10rem);
+    height: auto;
+}
+
+.cv-document :is(.cv-header, section, input[type="text"], input[type="tel"]) {
+    text-transform: uppercase;
+}
+
+.cv-document .cv-email-value,
+.cv-document #cv-email,
+.examiner-profile-details dd.examiner-profile-email {
+    text-transform: lowercase;
+}
+
+/* Profile details: labels and values. */
+.examiner-profile-details dt {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .5rem;
+}
+
+.examiner-profile-details dt::after {
+    content: ":";
+    color: #a1acc0;
+    font-weight: 400;
+}
+
+.examiner-profile-details dd.examiner-profile-value {
+    text-transform: uppercase;
+}
+
+/* CV photo upload and preview. */
+.cv-photo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: .35rem;
+    min-width: 0;
+}
+
+.cv-photo-frame {
+    position: relative;
+    display: grid;
+    place-items: center;
+    justify-self: end;
+    width: min(100%, 35mm);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid #c3ceda;
+    border-radius: .3rem;
+    background: #f8fafc;
+}
+
+.cv-photo-frame img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.cv-photo-frame span {
+    padding: .35rem;
+    color: #475569;
+    font-size: .75rem;
+    text-align: center;
+}
+
+.cv-photo input[type="file"] {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+.cv-photo small {
+    font-size: .85rem;
+}
+
+.cv-document h2 {
+    margin: 1.5rem 0 .5rem;
+    color: #14366a;
+    font-size: 1.05rem;
+}
+
+.cv-section-note {
+    margin: -.25rem 0 .75rem;
+    color: #666;
+    font-size: .875em;
+    font-style: italic;
+}
+
+/* CV navigation and form buttons. */
+.cv-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.cv-actions .cv-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .45rem;
+    padding: .65rem .95rem;
+    border: 1px solid #c7d2e8;
+    border-radius: .55rem;
+    background: #f5f7fb;
+    color: #101d67;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+
+.cv-actions .cv-button:hover {
+    border-color: #aab9d5;
+    background: #e4ebf7;
+}
+
+.cv-actions .cv-button:focus-visible {
+    outline: 2px solid #14366a;
+    outline-offset: 2px;
+}
+
+.cv-actions .cv-back-button,
+.examiner-cv-actions .examiner-cv-link.cv-edit-link {
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: .45rem;
+    border: 0;
+    background: transparent;
+    color: #172c52;
+    text-decoration: none;
+}
+
+.cv-actions .cv-back-button {
+    font-size: 1.5rem;
+    line-height: 1;
+}
+
+.cv-actions .cv-back-button:hover,
+.examiner-cv-actions .examiner-cv-link.cv-edit-link:hover {
+    background: transparent;
+    color: #345687;
+}
+
+/* Form feedback and validation messages. */
+.cv-toast {
+    position: fixed;
+    top: 25px;
+    right: 30px;
+    z-index: 9999;
+    max-width: min(380px, calc(100vw - 60px));
+    padding: 16px 22px;
+    background: #fff;
+    color: #222;
+    border: 1px solid #e5e7eb;
+    border-left: 5px solid #16a34a;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(-15px);
+    pointer-events: none;
+    transition: opacity .25s, transform .25s;
+}
+
+.cv-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cv-toast.warning {
+    border-left-color: #eab308;
+}
+
+.cv-toast.info {
+    border-left-color: #2563eb;
+}
+
+.cv-document input[aria-invalid] {
+    border-color: #b91c1c;
+}
+
+.cv-field-error {
+    text-transform: none;
+    color: #b91c1c;
+}
+
+.cv-field-error:not([hidden]) {
+    display: block;
+    margin-top: .25rem;
+}
+
+.cv-actions .cv-primary-button {
+    min-width: 5.5rem;
+    min-height: 2.75rem;
+    padding: 10px 16px;
+    border: 1px solid var(--navy-blue, #000080);
+    border-radius: 8px;
+    background: var(--navy-blue, #000080);
+    color: #fff;
+    font-size: .85rem;
+    font-weight: 600;
+    transition: background-color .15s ease, border-color .15s ease;
+    outline: 1px solid #8a98db;
+    outline-offset: 3px;
+}
+
+.cv-actions .cv-primary-button:hover {
+    border-color: #000066;
+    background: #000066;
+    color: #fff;
+}
+
+.cv-actions .cv-primary-button:active {
+    border-color: #000052;
+    background: #000052;
+}
+
+.cv-actions .cv-print-button {
+    margin-inline-start: auto;
+}
+
+.examiner-cv-actions .cv-document-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 100%;
+    padding: 10px 13px;
+    border: 1px solid #dde2ea;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #000080;
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.examiner-cv-actions :is(.cv-document-link, .view-file-link) .fa-file-lines,
+.examiner-cv-actions .cv-edit-link .fa-pen-to-square {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.examiner-cv-actions :is(.cv-document-link, .view-file-link),
+.examiner-cv-actions :is(.cv-document-link, .view-file-link) span {
+    text-decoration: none;
+}
+
+.examiner-cv-actions .cv-document-link:hover {
+    background: #e4ebf7;
+    color: #000080;
+    text-decoration: none;
+}
+
+.cv-form-actions {
+    justify-content: flex-end;
+    margin: 1.5rem 0 0;
+}
+
+/* CV details, tables and form fields. */
+.cv-details {
+    display: grid;
+    grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr);
+    gap: .4rem 1rem;
+    margin: 0;
+    align-items: baseline;
+}
+
+.cv-detail-label {
+    display: flex;
+    justify-content: space-between;
+    gap: .5rem;
+}
+
+.cv-details dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.cv-table-wrap {
+    overflow-x: auto;
+}
+
+.cv-document table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.cv-document th,
+.cv-document td {
+    border: 1px solid #b8c4d2;
+    padding: .4rem;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.cv-document thead th {
+    background: #edf2f8;
+}
+
+.cv-document th:first-child {
+    width: 3rem;
+}
+
+.cv-document :is(input[type="text"], input[type="tel"]) {
+    width: 100%;
+    padding: .4rem;
+    border: 1px solid #aab9cb;
+    border-radius: .25rem;
+    font: inherit;
+}
+
+.cv-document form table {
+    min-width: 34rem;
+}
+
+.cv-instructions {
+    margin: 0 0 1.25rem;
+    padding: .85rem 1rem;
+    border-left: 4px solid #14366a;
+    background: #edf3fa;
+    color: #162638;
+}
+
+.cv-instructions p {
+    margin: 0 0 .35rem;
+}
+
+.cv-instructions ul {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.cv-error,
+.cv-required {
+    color: #9b1c24;
+}
+
+/* Adjust the CV layout for narrow screens. */
+@media screen and (max-width: 560px) {
+    .cv-header {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    .cv-photo {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .cv-header h1 {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .cv-details {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .cv-document .cv-table-wrap table {
+        min-width: 34rem;
+    }
+
+}
+
+@page examiner-cv {
+    size: A4;
+    margin: 14mm;
+}
+
+@media print {
+    .cv-standalone {
+        background: #fff;
+        color: #000;
+        page: examiner-cv;
+        font-size: 10pt;
+    }
+
+    .cv-page,
+    .cv-document {
+        max-width: none;
+        padding: 0;
+        margin: 0;
+        border: 0;
+    }
+
+    .cv-section-note,
+    .cv-toast,
+    .cv-actions {
+        display: none;
+    }
+
+    .cv-table-wrap {
+        overflow: visible;
+    }
+
+    .cv-header {
+        break-inside: avoid;
+    }
+
+    .cv-header h1 {
+        font-size: 14pt;
+    }
+
+    .cv-document h2 {
+        break-after: avoid;
+    }
+
+    .cv-document tr {
+        break-inside: avoid;
+    }
+
+}
+
+.examiner-designation-editor summary,
+.examiner-designation-editor form {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+.examiner-designation-editor summary {
+    width: fit-content;
+    color: inherit;
+    cursor: pointer;
+    list-style: none;
+}
+
+.examiner-designation-editor summary::-webkit-details-marker {
+    display: none;
+}
+
+.examiner-designation-editor[open] summary {
+    display: none;
+}
+
+.designation-edit-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+}
+
+.examiner-designation-editor form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 5rem 5rem;
+    gap: .6rem;
+    align-items: stretch;
+}
+
+.examiner-designation-input {
+    flex: 1 1 11rem;
+    min-width: 0;
+    padding: .5rem .7rem;
+    border: 1px solid #aab9cb;
+    border-radius: .4rem;
+    font: inherit;
+}
+
+.examiner-designation-save,
+.examiner-designation-cancel {
+    padding: .45rem .7rem;
+    border: 1px solid #172c52;
+    border-radius: .4rem;
+    background: #172c52;
+    color: #fff;
+    font: inherit;
+    cursor: pointer;
+}
+
+.examiner-designation-cancel {
+    background: #fff;
+    color: #172c52;
+}
+
+:root body .examiner-designation-editor .prime-action-button {
+    width: auto;
+    min-height: 2.75rem;
+}
+
+:root body .examiner-designation-editor .examiner-designation-cancel {
+    border-color: var(--navy-blue, #000080);
+    background: #fff;
+    color: var(--navy-blue, #000080);
+    outline: none;
+}
+
+:root body .examiner-designation-editor .examiner-designation-cancel:not(:disabled):hover {
+    background: #f0f4fc;
+    color: var(--navy-blue, #000080);
+}
+
+:root body .examiner-designation-editor .examiner-designation-cancel:focus-visible {
+    outline: 2px solid var(--navy-blue, #000080);
+    outline-offset: 3px;
+}
+
+@media screen and (max-width: 600px) {
+    .examiner-designation-editor form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .examiner-designation-editor .examiner-designation-input {
+        grid-column: 1 / -1;
+    }
+}
+
+.examiner-cv-actions {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.examiner-cv-actions>.examiner-cv-link.cv-edit-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    margin-inline: 0;
+    padding-inline: 4px 0;
+}
