@@ -250,7 +250,7 @@ if (
     $matched_user = ['found' => false];
 
     // 1. Check Student
-    $sql = "SELECT * FROM `Student` 
+    $sql = "SELECT * FROM `student`
             WHERE `student_id` = '$username' 
             LIMIT 1";
 

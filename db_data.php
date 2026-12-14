@@ -209,18 +209,18 @@ function getStudentsByRole($user_role, $user_id, $assessment_type = null)
     $students = [];
 
     if ($user_role == 'student') {
-        $sql = "SELECT * FROM Student WHERE student_id = ?";
+        $sql = "SELECT * FROM student WHERE student_id = ?";
         $stmt = mysqli_prepare($conn, $sql);
         mysqli_stmt_bind_param($stmt, "s", $user_id);
 
     } else if ($user_role == 'supervisor') {
-        $sql = "SELECT * FROM Student WHERE supervisor_id = ?";
+        $sql = "SELECT * FROM student WHERE supervisor_id = ?";
         $stmt = mysqli_prepare($conn, $sql);
         mysqli_stmt_bind_param($stmt, "s", $user_id);
 
     } else if ($user_role == 'chair' || $user_role == 'chairperson') {
         $sql = "SELECT s.*
-                FROM Student s
+                FROM student s
                 WHERE s.chairperson_id = ?
                    OR EXISTS (
                        SELECT 1
@@ -256,7 +256,7 @@ function getStudentsByRole($user_role, $user_id, $assessment_type = null)
 
     } else if ($user_role == 'examiner') {
         $sql = "SELECT DISTINCT s.*
-                FROM Student s
+                FROM student s
                 INNER JOIN examiner_assignment ea
                     ON s.student_id = ea.student_id
                 WHERE ea.examiner_id = ?";
@@ -279,7 +279,7 @@ function getStudentsByRole($user_role, $user_id, $assessment_type = null)
         }
 
     } else if ($user_role == 'admin') {
-        $sql = "SELECT * FROM Student";
+        $sql = "SELECT * FROM student";
         $stmt = mysqli_prepare($conn, $sql);
 
     } else {
@@ -303,7 +303,7 @@ function getStudentById($student_id)
 {
     global $conn;
 
-    $sql = "SELECT * FROM Student WHERE student_id = ? LIMIT 1";
+    $sql = "SELECT * FROM student WHERE student_id = ? LIMIT 1";
     $stmt = mysqli_prepare($conn, $sql);
     mysqli_stmt_bind_param($stmt, "s", $student_id);
     mysqli_stmt_execute($stmt);
@@ -837,7 +837,7 @@ function assertAssessmentAttemptEditable(mysqli $conn, string $studentId, string
     if (isset($GLOBALS['assessmentFrozenRead']))
         throw new DomainException('This assessment is read-only.', 409);
     if (!$alreadyLocked)
-        assessmentRows($conn, 'SELECT student_id FROM Student WHERE student_id = ? FOR UPDATE', [$studentId]);
+        assessmentRows($conn, 'SELECT student_id FROM student WHERE student_id = ? FOR UPDATE', [$studentId]);
     $attempt = getAssessmentAttemptNo($studentId, $type);
     if ((!is_int($postedAttempt) && !is_string($postedAttempt)) || (string) $postedAttempt !== (string) $attempt) {
         throw new DomainException('The assessment attempt changed. Refresh the page before saving.', 409);
@@ -870,7 +870,7 @@ function freezeAssessmentAttempt(mysqli $conn, string $studentId, string $type, 
     $details = json_decode($row['chair_details'] ?? '', true) ?: [];
     if (isset($details['_frozen']))
         return $details['_frozen'];
-    $student = assessmentRows($conn, 'SELECT * FROM Student WHERE student_id = ?', [$studentId])[0] ?? null;
+    $student = assessmentRows($conn, 'SELECT * FROM student WHERE student_id = ?', [$studentId])[0] ?? null;
     if (!$student)
         throw new DomainException('Student not found.', 404);
     if (!empty($row['chairperson_id']))
@@ -927,7 +927,7 @@ function freezeAssessmentAttempt(mysqli $conn, string $studentId, string $type, 
 }
 function beginNextAssessmentAttempt(mysqli $conn, string $studentId, string $type, $postedAttempt): int
 {
-    assessmentRows($conn, 'SELECT student_id FROM Student WHERE student_id = ? FOR UPDATE', [$studentId]);
+    assessmentRows($conn, 'SELECT student_id FROM student WHERE student_id = ? FOR UPDATE', [$studentId]);
     $attempt = getAssessmentAttemptNo($studentId, $type);
     if ((!is_int($postedAttempt) && !is_string($postedAttempt)) || (string) $postedAttempt !== (string) $attempt) {
         throw new DomainException('This page is outdated. Refresh before changing the assessment.', 409);
@@ -1086,7 +1086,7 @@ function bootAssessmentHistory(mysqli $conn): void
     );
     $student = $details['_frozen']['identities']['Student'][0] ?? (assessmentRows(
         $conn,
-        'SELECT * FROM Student WHERE student_id = ?',
+        'SELECT * FROM student WHERE student_id = ?',
         [$studentId]
     )[0] ?? []);
     if (!isset($details['_frozen']) && !empty($approval['chairperson_id']))
@@ -1099,7 +1099,7 @@ function bootAssessmentHistory(mysqli $conn): void
     if (!isset($details['_frozen'])) {
         $conn->begin_transaction();
         try {
-            assessmentRows($conn, 'SELECT student_id FROM Student WHERE student_id = ? FOR UPDATE', [$studentId]);
+            assessmentRows($conn, 'SELECT student_id FROM student WHERE student_id = ? FOR UPDATE', [$studentId]);
             freezeAssessmentAttempt($conn, $studentId, $type, $attempt);
             $conn->commit();
         } catch (Throwable $e) {
@@ -1264,7 +1264,7 @@ function getReviewedAssessmentDisplays(mysqli $conn, string $studentId, string $
         if (!isset($details['_frozen'])) {
             $conn->begin_transaction();
             try {
-                assessmentRows($conn, 'SELECT student_id FROM Student WHERE student_id = ? FOR UPDATE', [$studentId]);
+                assessmentRows($conn, 'SELECT student_id FROM student WHERE student_id = ? FOR UPDATE', [$studentId]);
                 $details['_frozen'] = freezeAssessmentAttempt($conn, $studentId, $type, (int) $review['attempt_no']);
                 $conn->commit();
             } catch (Throwable $e) {

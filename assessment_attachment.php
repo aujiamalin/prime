@@ -350,7 +350,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
  FROM `{$assessmentTable}` p
  JOIN examiner_assignment ea
      ON ea.assignment_id = p.assignment_id
- JOIN Student s
+ JOIN student s
      ON s.student_id = ea.student_id
  LEFT JOIN `{$approvalTable}` pa
     ON pa.attempt_no = ea.attempt_no AND pa.student_id = ea.student_id

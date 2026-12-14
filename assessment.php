@@ -1353,7 +1353,7 @@ if (
         // Coordinate approval with individual reopening.
         $lockStudent = $conn->prepare(
             'SELECT *
-             FROM Student
+             FROM student
              WHERE student_id = ?
              FOR UPDATE'
         );

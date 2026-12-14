@@ -465,7 +465,7 @@ try {
     // Load approved Progress Reports for registered semesters with a closed supervisor period.
     if ($tab === 'student' && $mappingAssessment === 'progress') {
         $students = reportFetch($conn, 'SELECT DISTINCT s.student_id, s.student_name
-            FROM Student s JOIN progress_reports r ON r.student_id = s.student_id
+            FROM student s JOIN progress_reports r ON r.student_id = s.student_id
             WHERE r.approved_at IS NOT NULL
             ORDER BY s.student_name, s.student_id');
 
@@ -520,7 +520,7 @@ try {
         $students = reportFetch(
             $conn,
             "SELECT DISTINCT s.student_id, s.student_name
-             FROM Student s
+             FROM student s
              JOIN assessment_approvals pa
                ON pa.student_id = s.student_id
              WHERE pa.assessment_type = ?
@@ -560,7 +560,7 @@ try {
                         m.criterion_code, m.rating, m.weightage,
                         m.component_mark, m.remarks, m.criterion_snapshot
                  FROM examiner_assignment ea
-                 JOIN Student s
+                 JOIN student s
                    ON s.student_id = ea.student_id
                  LEFT JOIN Examiner e
                    ON e.examiner_id = ea.examiner_id
@@ -604,7 +604,7 @@ try {
             // Load Proposal Defense records that still need admin review.
             $proposals = reportFetch($conn, "SELECT s.student_id, s.student_name, s.chairperson_id,
                   pa.chair_status, pa.admin_status, pa.chair_recommendation
-                FROM Student s
+                FROM student s
                 LEFT JOIN assessment_approvals pa ON pa.approval_id = (
                     SELECT MAX(p.approval_id) FROM assessment_approvals p
                     WHERE p.student_id = s.student_id AND p.assessment_type = 'Proposal Defense'
@@ -699,7 +699,7 @@ try {
             }
             $reports = reportFetch($conn, "SELECT r.report_id, r.student_id, r.academic_session, r.semester_number,
                     r.student_submitted_at, s.student_name, $hasMarks AS has_marks
-                FROM progress_reports r JOIN Student s ON s.student_id = r.student_id
+                FROM progress_reports r JOIN student s ON s.student_id = r.student_id
                 WHERE r.approved_at IS NULL
                 ORDER BY s.student_name, r.academic_session DESC, r.semester_number DESC");
             foreach ($reports as $report) {

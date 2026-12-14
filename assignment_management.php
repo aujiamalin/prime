@@ -233,7 +233,7 @@ if (!$isPost && !isset($students[$selectedStudentId])) {
 if (isset($students[$selectedStudentId])) {
     $roleStmt = $conn->prepare(
         'SELECT supervisor_id, chairperson_id
-         FROM Student
+         FROM student
          WHERE student_id = ?'
     );
     $roleStmt->bind_param('s', $selectedStudentId);
@@ -542,7 +542,7 @@ if ($canSetAssessmentDate && !$isProgressSchedule) {
                 $assessmentDateError = 'Presentation date must be tomorrow or later.';
             } else {
                 $conn->begin_transaction();
-                assessmentRows($conn, 'SELECT student_id FROM Student WHERE student_id = ? FOR UPDATE', [$selectedStudentId]);
+                assessmentRows($conn, 'SELECT student_id FROM student WHERE student_id = ? FOR UPDATE', [$selectedStudentId]);
                 $attemptKey = assessmentAttemptKey($scheduleAssessmentType);
                 if ($attemptKey !== null)
                     beginNextAssessmentAttempt($conn, $selectedStudentId, $attemptKey, $_POST['attempt_no'] ?? null);
@@ -711,7 +711,7 @@ if ($isPost && $managementView === 'assignments') {
             // Lock selected student
             $stmt = $conn->prepare(
                 "SELECT supervisor_id, chairperson_id
-                 FROM Student
+                 FROM student
                  WHERE student_id = ?
                  FOR UPDATE"
             );
@@ -823,7 +823,7 @@ if (
 }
                 // Update Student relationship
                 $stmt = $conn->prepare(
-                    "UPDATE Student
+                    "UPDATE student
                      SET {$column} = ?
                      WHERE student_id = ?"
                 );

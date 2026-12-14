@@ -273,7 +273,7 @@ function primeChairCanEdit(
     }
     $config = primeChairAssessmentConfig($assessmentType);
     $stmt = $conn->prepare(
-        'SELECT chairperson_id FROM Student
+        'SELECT chairperson_id FROM student
          WHERE student_id = ? LIMIT 1'
     );
     $stmt->bind_param('s', $studentId);
@@ -587,7 +587,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
         // Use the same student lock as Admin Approval.
         $studentLock = $conn->prepare(
             'SELECT *
-     FROM Student
+     FROM student
      WHERE student_id = ?
      FOR UPDATE'
         );
