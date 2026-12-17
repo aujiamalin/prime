@@ -52,5 +52,17 @@ jobs:
             --exclude='/.git/' \
             --exclude='/.github/' \
             --exclude='/_backup/' \
+            --exclude='/CLAUDE.md' \
             -e "ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
             ./ root@72.60.208.141:/srv/apps/auji/
+
+      # The site runs in the prime-app container, whose image copies the code
+      # at build time (Dockerfile: COPY . .). Rebuild it so new files go live.
+      # Only the app service is rebuilt; the MySQL container is left alone.
+      - name: Rebuild and restart app container
+        shell: bash
+        run: |
+          set -euo pipefail
+          ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            root@72.60.208.141 \
+            "cd /srv/apps/auji && docker compose up -d --build app"
