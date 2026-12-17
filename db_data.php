@@ -1136,27 +1136,37 @@ function bootAssessmentHistory(mysqli $conn): void
         'assessment_periods' => $frozen['periods'],
     ];
     $allowed = array_merge(['Student', 'Examiner', 'chairperson', 'supervisor', 'examiner_assignment', 'assessment_periods'], array_values($config['storage']));
-    foreach ($tables as $table => $rows) {
-        if (!in_array($table, $allowed, true))
-            throw new RuntimeException('Invalid historical table.');
-        $conn->query(
-            "CREATE TEMPORARY TABLE `{$table}` AS
+    // Stored rows can hold zero dates ('0000-00-00 00:00:00'). Servers whose sql_mode
+    // has NO_ZERO_DATE reject copying them, so allow zero dates only while the
+    // read-only temporary copies are filled, then restore the session mode.
+    $sqlMode = (string) $conn->query('SELECT @@SESSION.sql_mode')->fetch_row()[0];
+    $copyMode = implode(',', array_diff(explode(',', $sqlMode), ['NO_ZERO_DATE', 'NO_ZERO_IN_DATE']));
+    $conn->query("SET SESSION sql_mode = '" . $conn->real_escape_string($copyMode) . "'");
+    try {
+        foreach ($tables as $table => $rows) {
+            if (!in_array($table, $allowed, true))
+                throw new RuntimeException('Invalid historical table.');
+            $conn->query(
+                "CREATE TEMPORARY TABLE `{$table}` AS
      SELECT history_source.*
      FROM `{$table}` AS history_source
      WHERE 1 = 0"
-        );
-        foreach ($rows as $row)
-            assessmentInsertTemporaryRow($conn, $table, $row);
-    }
-    if ((int) $conn->query('SELECT @@lower_case_table_names')->fetch_row()[0] === 0) {
-        $conn->query(
-            'CREATE TEMPORARY TABLE examiner AS
+            );
+            foreach ($rows as $row)
+                assessmentInsertTemporaryRow($conn, $table, $row);
+        }
+        if ((int) $conn->query('SELECT @@lower_case_table_names')->fetch_row()[0] === 0) {
+            $conn->query(
+                'CREATE TEMPORARY TABLE examiner AS
      SELECT history_source.*
      FROM Examiner AS history_source
      WHERE 1 = 0'
-        );
-        foreach ($frozen['identities']['Examiner'] as $row)
-            assessmentInsertTemporaryRow($conn, 'examiner', $row);
+            );
+            foreach ($frozen['identities']['Examiner'] as $row)
+                assessmentInsertTemporaryRow($conn, 'examiner', $row);
+        }
+    } finally {
+        $conn->query("SET SESSION sql_mode = '" . $conn->real_escape_string($sqlMode) . "'");
     }
     if ($script === 'assessment.php')
         ob_start(static function (string $html) use ($attempt, $studentId, $approval): string {
