@@ -158,10 +158,37 @@ if ($student_data && $selectedSemester !== null) {
 }
 
 $progress_is_approved = false;
+$progress_approved_at = '';
+$progress_approved_by = '';
+
+// Name and ID of the admin who approved the report, under either account layout.
+function progressApproverLabel(mysqli $conn, string $adminId): string
+{
+    if ($adminId === '') {
+        return '—';
+    }
+
+    $name = '';
+    try {
+        $sql = primeStaffMigrationIsActive()
+            ? 'SELECT staff_name FROM staff WHERE staff_id = ? LIMIT 1'
+            : 'SELECT admin_name FROM admin WHERE staff_id = ? LIMIT 1';
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param('s', $adminId);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_row();
+        $stmt->close();
+        $name = trim((string) ($row[0] ?? ''));
+    } catch (mysqli_sql_exception $e) {
+        error_log('Progress approver lookup: ' . $e->getMessage());
+    }
+
+    return $name !== '' ? "{$name} ({$adminId})" : $adminId;
+}
 
 if ($student_data && $selectedSemester !== null) {
     $stmt = $conn->prepare(
-        'SELECT approved_at FROM progress_reports
+        'SELECT approved_at, approved_by FROM progress_reports
          WHERE student_id = ? AND academic_session = ? AND semester_number = ?
          LIMIT 1'
     );
@@ -171,6 +198,10 @@ if ($student_data && $selectedSemester !== null) {
     $stmt->close();
 
     $progress_is_approved = !empty($approvedReport['approved_at']);
+    if ($progress_is_approved) {
+        $progress_approved_at = (string) $approvedReport['approved_at'];
+        $progress_approved_by = progressApproverLabel($conn, (string) ($approvedReport['approved_by'] ?? ''));
+    }
     if ($progress_is_approved && $is_student_progress) {
         $progress_results_released = getProposalPeriodStatus($supervisorPeriod) === 'closed';
     }
@@ -1165,6 +1196,30 @@ $criteria = $progress_rubric['criteria'];
                     </div>
 
                 </section>
+
+                <?php if ($progress_is_approved && $can_view_supervisor): ?>
+                    <!-- Same layout as the Admin Approval panel on the Proposal Defense report. -->
+                    <section class="admin-approval-panel progress-approval-panel">
+                        <div class="admin-approval-heading">
+                            <h2>Admin Approval</h2>
+                            <span class="admin-approval-badge is-approved">Approved</span>
+                        </div>
+
+                        <dl class="admin-approval-details">
+                            <dt>Student</dt>
+                            <dd><?= progressEscape((string) ($student_data['student_name'] ?? '—')) ?></dd>
+
+                            <dt>Semester</dt>
+                            <dd><?= progressEscape((string) ($selectedSemester['label'] ?? '—')) ?></dd>
+
+                            <dt>Approved By</dt>
+                            <dd><?= progressEscape($progress_approved_by ?: '—') ?></dd>
+
+                            <dt>Approved At</dt>
+                            <dd><?= progressEscape(date('d M Y, h:i A', strtotime($progress_approved_at))) ?></dd>
+                        </dl>
+                    </section>
+                <?php endif; ?>
 
             <?php endif; // End Progress Report form ?>
 

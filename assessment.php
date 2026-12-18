@@ -2346,11 +2346,18 @@ if (!empty($student_data['chairperson_id'])) {
                 <?php if ($countdownPeriod): ?>
                     <p class="proposal-period-info">
                         <strong>Opening:</strong>
-                        <?= date('d M Y, h:i A', strtotime($countdownPeriod['opens_at'])) ?>
+                        <?= date('d M Y', strtotime($countdownPeriod['opens_at'])) ?>
                     </p>
                     <p class="proposal-period-info">
                         <strong>Closing:</strong>
-                        <?= date('d M Y, h:i A', strtotime($countdownPeriod['closes_at'])) ?>
+                        <?php
+                        // A date-only closing is stored as midnight of the next day; show the last open day.
+                        $countdownCloseTs = strtotime($countdownPeriod['closes_at']);
+                        if (date('H:i:s', $countdownCloseTs) === '00:00:00') {
+                            $countdownCloseTs -= 1;
+                        }
+                        ?>
+                        <?= date('d M Y', $countdownCloseTs) ?>
                     </p>
                 <?php endif; ?>
 

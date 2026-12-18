@@ -178,13 +178,13 @@ if ($selectedStudent) {
     foreach ($selectedResults as $section => $result) {
         $requirements[$section]['passed'] = $result['passed'];
 
-        if ($section === 'english') {
-            $requirements[$section]['fields']['Verdict'] =
-                $result['passed'] ? 'PASS' : 'FAIL';
-        }
-
+        // Like Publication, English details appear only for a passing result; otherwise every field stays "—".
         if (!$result['passed']) {
             continue;
+        }
+
+        if ($section === 'english') {
+            $requirements[$section]['fields']['Verdict'] = 'PASS';
         }
 
         $details = $graduationDetails[$result['semester_key']] ?? [];
