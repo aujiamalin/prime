@@ -243,8 +243,8 @@ if (
                     $reminderName = htmlspecialchars($reminder['student'], ENT_QUOTES, 'UTF-8');
                     $reminderAssessment = htmlspecialchars($reminder['assessment'], ENT_QUOTES, 'UTF-8');
                     $reminderDays = $reminder['days'] === 0
-                        ? 'Less than 1 day'
-                        : $reminder['days'] . ($reminder['days'] === 1 ? ' day' : ' days');
+                        ? 'Less than 1 day remaining'
+                        : $reminder['days'] . ($reminder['days'] === 1 ? ' day remaining' : ' days remaining');
                     ?>
                     <li class="reminder-item">
                         <?php if (!$reminderIsStudent): ?>
@@ -264,11 +264,12 @@ if (
 
                         <div class="reminder-countdown">
                             <strong><?= $reminderDays ?></strong>
-                            <span>remaining · Due <?= htmlspecialchars($reminder['due'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <span>Due <?= htmlspecialchars($reminder['due'], ENT_QUOTES, 'UTF-8') ?></span>
                         </div>
 
-                        <a class="reminder-action" href="<?= htmlspecialchars($reminder['url'], ENT_QUOTES, 'UTF-8') ?>">
-                            <?= $reminderIsStudent ? 'Open ' . $reminderAssessment : 'Assess ' . $reminderName ?>
+                        <a class="reminder-action" href="<?= htmlspecialchars($reminder['url'], ENT_QUOTES, 'UTF-8') ?>"
+                            aria-label="<?= $reminderIsStudent ? 'Open ' . $reminderAssessment : 'Assess ' . $reminderName ?>">
+                            <?= $reminderIsStudent ? 'Open' : 'Assess' ?>
                             <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </a>
                     </li>

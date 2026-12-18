@@ -2340,8 +2340,8 @@ body:has(.sidebar-wrapper) .student-info-workspace .details-table-grid {
 
 #assessmentReminder .reminder-countdown strong {
     color: #b42332;
-    font-size: clamp(1.5rem, 5vw, 1.9rem);
-    line-height: 1.15;
+    font-size: clamp(1.3rem, 4.5vw, 1.6rem);
+    line-height: 1.2;
 }
 
 #assessmentReminder .reminder-countdown span {
