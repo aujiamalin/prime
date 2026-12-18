@@ -168,22 +168,30 @@ function progressApproverLabel(mysqli $conn, string $adminId): string
         return '—';
     }
 
-    $name = '';
-    try {
-        $sql = primeStaffMigrationIsActive()
-            ? 'SELECT staff_name FROM staff WHERE staff_id = ? LIMIT 1'
-            : 'SELECT admin_name FROM admin WHERE staff_id = ? LIMIT 1';
-        $stmt = $conn->prepare($sql);
-        $stmt->bind_param('s', $adminId);
-        $stmt->execute();
-        $row = $stmt->get_result()->fetch_row();
-        $stmt->close();
-        $name = trim((string) ($row[0] ?? ''));
-    } catch (mysqli_sql_exception $e) {
-        error_log('Progress approver lookup: ' . $e->getMessage());
+    // Admin accounts stay in the admin table under both layouts; staff accounts may also hold the admin role.
+    $lookups = ['SELECT admin_name FROM admin WHERE staff_id = ? LIMIT 1'];
+    if (primeStaffMigrationIsActive()) {
+        $lookups[] = 'SELECT staff_name FROM staff WHERE staff_id = ? LIMIT 1';
     }
 
-    return $name !== '' ? $name : $adminId;
+    $name = '';
+    foreach ($lookups as $sql) {
+        try {
+            $stmt = $conn->prepare($sql);
+            $stmt->bind_param('s', $adminId);
+            $stmt->execute();
+            $row = $stmt->get_result()->fetch_row();
+            $stmt->close();
+            $name = trim((string) ($row[0] ?? ''));
+        } catch (mysqli_sql_exception $e) {
+            error_log('Progress approver lookup: ' . $e->getMessage());
+        }
+        if ($name !== '') {
+            break;
+        }
+    }
+
+    return $name !== '' ? "{$name} ({$adminId})" : $adminId;
 }
 
 /**
