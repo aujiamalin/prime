@@ -100,6 +100,17 @@ function primeNormalizeChairOpening(string $assessmentKey, ?array $period): ?arr
 
     return $period;
 }
+/** True once the Examiner's marking period before the presentation date has closed (Malaysia time). */
+function primeExaminerEarlyDeadlinePassed(mysqli $conn, string $examinerSchedule, string $studentId): bool
+{
+    if ($examinerSchedule === '' || $studentId === '') {
+        return false;
+    }
+
+    return getProposalPeriodStatus(
+        getAssignedAssessmentPeriod($conn, $examinerSchedule, $studentId)
+    ) === 'closed';
+}
 // Load the period used by the form for this student or semester.
 function getAssignedAssessmentPeriod(
     mysqli $conn,

@@ -123,9 +123,6 @@ if (($_GET['assessment'] ?? '') === 'progress') {
             if (($isStudentSignatureRead || $isChair) && empty($report['approved_at'])) {
                 progressAttachmentError(403, 'The Progress Report has not been approved.');
             }
-            if ($role === 'supervisor' && empty($report['student_submitted_at'])) {
-                progressAttachmentError(403, 'The Student must submit first.');
-            }
         }
         $storage = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR
             . 'prime_private_uploads' . DIRECTORY_SEPARATOR . 'progress';

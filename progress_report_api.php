@@ -276,10 +276,6 @@ try {
         throw new DomainException('This Progress Report has been approved and is read-only.', 409);
     }
 
-    if ($role === 'supervisor' && empty($report['student_submitted_at'])) {
-        throw new DomainException('The student must submit their report before you can save your assessment.', 409);
-    }
-
     $now = primeNowString();
 
     if ($role === 'student') {

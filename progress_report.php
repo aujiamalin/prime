@@ -259,18 +259,10 @@ if (
     }
 
     if ($is_supervisor_progress && in_array($progress_period_status, ['open', 'closed'], true)) {
-        $stmt = $conn->prepare(
-            'SELECT student_submitted_at FROM progress_reports
-             WHERE student_id = ? AND academic_session = ? AND semester_number = ?'
-        );
-        $stmt->bind_param('ssi', $selected_student_id, $selectedSemester['session'], $selectedSemester['number']);
-        $stmt->execute();
-        $report = $stmt->get_result()->fetch_assoc();
-        $stmt->close();
-
-        $can_read_supervisor_report = !empty($report['student_submitted_at']);
-        $can_edit_supervisor = $can_read_supervisor_report &&
-            $is_current_progress_semester && $progress_period_status === 'open';
+        // Once the supervisor period opens, the supervisor can read the student's auto-saved
+        // work and fill in the supervisor section, even before the student submits.
+        $can_read_supervisor_report = true;
+        $can_edit_supervisor = $is_current_progress_semester && $progress_period_status === 'open';
     }
 }
 
@@ -391,13 +383,6 @@ $criteria = $progress_rubric['criteria'];
                     <div id="proposalCountdownTime" class="proposal-countdown-clock"></div>
                     <div id="proposalCountdownNote" class="proposal-countdown-note"></div>
                 </div>
-
-                <?php if (
-                    $is_supervisor_progress &&
-                    $progress_period_status === 'open' && !$can_edit_supervisor
-                ): ?>
-                    <p class="viewer-note">Menunggu Student submit Progress Report. Refresh selepas Student submit.</p>
-                <?php endif; ?>
 
             <?php endif; ?>
             <?php

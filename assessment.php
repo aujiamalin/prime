@@ -910,10 +910,12 @@ if (
             $assessmentType
         );
 
-        // Admin receives assessment content only after finalization.
+        // Admin sees finalized content, or any saved draft once the Examiner's
+        // pre-presentation deadline has passed.
         if (
             $isProposalAdmin &&
-            ($proposalDraft['submission_status'] ?? '') !== 'finalized'
+            ($proposalDraft['submission_status'] ?? '') !== 'finalized' &&
+            !primeExaminerEarlyDeadlinePassed($conn, $examinerSchedule, $selected_student_id)
         ) {
             $proposalDraft = null;
         }
@@ -2398,12 +2400,17 @@ if (!empty($student_data['chairperson_id'])) {
                 $countdownStage === 'chairperson'
             );
         // Admin may view saved assessment data only after the relevant deadline.
+        // For Examiners, that is the deadline before the presentation date.
         $adminAssessmentHidden = (
             $isProposalAdmin
             && $countdownStatus !== 'closed'
             && !(
                 $countdownPeriod === null
                 && $isAssessmentApproved
+            )
+            && !(
+                $countdownStage === 'examiner'
+                && primeExaminerEarlyDeadlinePassed($conn, $examinerSchedule, $selected_student_id)
             )
         );
         ?>
