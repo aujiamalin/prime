@@ -78,7 +78,27 @@ function getGlobalAssessmentPeriod(
     $period = $stmt->get_result()->fetch_assoc();
     $stmt->close();
 
-    return $period ?: null;
+    return primeNormalizeChairOpening($assessmentKey, $period ?: null);
+}
+/**
+ * Chairperson periods open on the presentation day. Presentation dates saved before
+ * schedules became date-only can still carry a time of day (e.g. 14:39), which made
+ * the countdown run to that time. Treat the opening as 00:00 Malaysia time of that day.
+ */
+function primeNormalizeChairOpening(string $assessmentKey, ?array $period): ?array
+{
+    if (
+        $period === null
+        || !str_ends_with($assessmentKey, ' - Chairperson')
+        || empty($period['opens_at'])
+        || !preg_match('/^([0-9]{4}-[0-9]{2}-[0-9]{2})/', (string) $period['opens_at'], $day)
+    ) {
+        return $period;
+    }
+
+    $period['opens_at'] = $day[1] . ' 00:00:00';
+
+    return $period;
 }
 // Load the period used by the form for this student or semester.
 function getAssignedAssessmentPeriod(
@@ -123,7 +143,7 @@ function getAssignedAssessmentPeriod(
     $period = $stmt->get_result()->fetch_assoc();
     $stmt->close();
 
-    return $period ?: null;
+    return primeNormalizeChairOpening($assessmentType, $period ?: null);
 }
 
 /* ========================================

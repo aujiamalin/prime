@@ -118,7 +118,8 @@ try {
     }
     $readPeriod->close();
     if ($isProposal && $stage === 'chairperson')
-        $openDate = new DateTimeImmutable($assessmentAt, $timezone);
+        // The chairperson opens at 00:00 (Malaysia time) on the presentation day.
+        $openDate = (new DateTimeImmutable($assessmentAt, $timezone))->setTime(0, 0);
     $openDb = $openDate->format('Y-m-d H:i:s');
     $closeDb = $closeDate->format('Y-m-d H:i:s');
     if ($closeDate <= $openDate) {
