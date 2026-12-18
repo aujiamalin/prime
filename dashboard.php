@@ -126,16 +126,10 @@ if (
                         'student_id' => $candidateId,
                     ]);
 
-                // Date-only schedules close at 00:00 of the next day; show the last open day.
-                $dueDay = $deadline->format('H:i:s') === '00:00:00'
-                    ? $deadline->modify('-1 day')
-                    : $deadline;
-
                 $assessmentReminders[] = [
                     'assessment' => $assessmentName,
                     'student' => (string) ($candidate['student_name'] ?? $candidateId),
                     'student_id' => $candidateId,
-                    'due' => $dueDay->format('d M Y'),
                     'seconds' => $seconds,
                     'days' => (int) floor($seconds / 86400),
                     'url' => $url,
@@ -250,21 +244,20 @@ if (
                         <?php if (!$reminderIsStudent): ?>
                             <div class="reminder-student">
                                 <span class="reminder-student-label">Student</span>
-                                <span class="reminder-student-name"><?= $reminderName ?></span>
-                                <span class="reminder-meta">
-                                    <?= htmlspecialchars($reminder['student_id'], ENT_QUOTES, 'UTF-8') ?>
-                                    · <?= $reminderAssessment ?>
+                                <span class="reminder-student-name">
+                                    <?= $reminderName ?>
+                                    <span class="reminder-student-id">(<?= htmlspecialchars($reminder['student_id'], ENT_QUOTES, 'UTF-8') ?>)</span>
                                 </span>
+                                <span class="reminder-student-label"><?= $reminderAssessment ?></span>
                             </div>
                         <?php else: ?>
                             <div class="reminder-student">
-                                <span class="reminder-student-name"><?= $reminderAssessment ?></span>
+                                <span class="reminder-student-label"><?= $reminderAssessment ?></span>
                             </div>
                         <?php endif; ?>
 
                         <div class="reminder-countdown">
                             <strong><?= $reminderDays ?></strong>
-                            <span>Due <?= htmlspecialchars($reminder['due'], ENT_QUOTES, 'UTF-8') ?></span>
                         </div>
 
                         <a class="reminder-action" href="<?= htmlspecialchars($reminder['url'], ENT_QUOTES, 'UTF-8') ?>"

@@ -2306,47 +2306,45 @@ body:has(.sidebar-wrapper) .student-info-workspace .details-table-grid {
 
 #assessmentReminder .reminder-student {
     display: grid;
-    gap: 2px;
+    gap: 4px;
 }
 
+/* "STUDENT" and the assessment name share one label style. */
 #assessmentReminder .reminder-student-label {
-    color: #7a879c;
-    font-size: .72rem;
-    font-weight: 700;
+    color: #6b7891;
+    font-size: .75rem;
+    font-weight: 600;
     letter-spacing: .08em;
+    line-height: 1.4;
     text-transform: uppercase;
 }
 
 #assessmentReminder .reminder-student-name {
     color: #000080;
-    font-size: 1.1rem;
-    font-weight: 700;
-    line-height: 1.35;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.4;
     overflow-wrap: anywhere;
 }
 
-#assessmentReminder .reminder-meta {
-    color: #5a6880;
-    font-size: .88rem;
+#assessmentReminder .reminder-student-id {
+    color: #6b7891;
+    font-weight: 400;
+    white-space: nowrap;
 }
 
 #assessmentReminder .reminder-countdown {
-    display: grid;
-    gap: 2px;
-    padding: 14px 12px;
-    border-radius: 12px;
+    padding: 12px;
+    border-radius: 10px;
     background: #fdf2f3;
 }
 
 #assessmentReminder .reminder-countdown strong {
+    display: block;
     color: #b42332;
-    font-size: clamp(1.3rem, 4.5vw, 1.6rem);
-    line-height: 1.2;
-}
-
-#assessmentReminder .reminder-countdown span {
-    color: #8a3b44;
-    font-size: .88rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
 }
 
 #assessmentReminder .reminder-action {
