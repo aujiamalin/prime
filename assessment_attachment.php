@@ -395,8 +395,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
         && $userId === $record['student_id']
         && $approved && $finalized
         && (int) $record['consent_disclose'] === 1;
+    // Admin may also open saved files once the Examiner's pre-presentation deadline has passed,
+    // matching the marks and comments shown on the page.
+    $facultyAfterDeadline = $faculty
+        && $attachmentAssessmentType === 'proposal'
+        && primeExaminerEarlyDeadlinePassed($conn, $examinerSchedule, (string) $record['student_id']);
     $allowed =
         $owner ||
+        $facultyAfterDeadline ||
         ($finalized && (($faculty && ($attachmentAssessmentType !== 'proposal' || $examinerClosed)) || $chair)) ||
         (
             $type === 'pdf' &&

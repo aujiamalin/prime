@@ -1006,7 +1006,8 @@ if ($selected_student_id !== '' && $viewer_examiner_id !== '') {
 
         $canViewSignature =
             $isOwner ||
-            ($isFinalized && ($isFaculty || $isChair));
+            ($isFinalized && ($isFaculty || $isChair)) ||
+            ($isFaculty && primeExaminerEarlyDeadlinePassed($conn, $examinerSchedule, $selected_student_id));
 
         $canViewPdf =
             $canViewSignature ||
