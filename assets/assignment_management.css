@@ -112,6 +112,7 @@
 
     .assignment-workspace .assignment-page select,
     .assignment-workspace .assignment-page input[type="datetime-local"],
+    .assignment-workspace .assignment-page #assessmentDate,
     .assignment-workspace .assignment-page #scheduleOpening,
     .assignment-workspace .assignment-page #scheduleClosing {
         width: 100%;
@@ -128,6 +129,7 @@
 
     .assignment-workspace .assignment-page select:focus-visible,
     .assignment-workspace .assignment-page input[type="datetime-local"]:focus-visible,
+    .assignment-workspace .assignment-page #assessmentDate:focus-visible,
     .assignment-workspace .assignment-page #scheduleOpening:focus-visible,
     .assignment-workspace .assignment-page #scheduleClosing:focus-visible {
         border-color: #000080;

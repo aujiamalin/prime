@@ -126,13 +126,24 @@ if (
                         'student_id' => $candidateId,
                     ]);
 
+                // Date-only schedules close at 00:00 of the next day; show the last open day.
+                $dueDay = $deadline->format('H:i:s') === '00:00:00'
+                    ? $deadline->modify('-1 day')
+                    : $deadline;
+
                 $assessmentReminders[] = [
                     'assessment' => $assessmentName,
-                    'student' => $candidate['student_name'] ?? $candidateId,
+                    'student' => (string) ($candidate['student_name'] ?? $candidateId),
+                    'student_id' => $candidateId,
+                    'due' => $dueDay->format('d M Y'),
+                    'seconds' => $seconds,
                     'days' => (int) floor($seconds / 86400),
                     'url' => $url,
                 ];
             }
+
+            // Most urgent first.
+            usort($assessmentReminders, static fn($a, $b) => $a['seconds'] <=> $b['seconds']);
         }
     } catch (Throwable $error) {
         error_log('PRIME assessment reminder: ' . $error->getMessage());
@@ -207,29 +218,61 @@ if (
         </div>
     </main>
     <?php if ($assessmentReminders): ?>
+        <?php
+        $reminderCount = count($assessmentReminders);
+        $reminderIsStudent = $user_role === 'student';
+        ?>
         <dialog id="assessmentReminder" aria-labelledby="assessmentReminderTitle">
-            <form method="dialog" class="reminder-close-form">
-                <button type="submit" class="reminder-close-icon" aria-label="Close reminder" autofocus>
-                    &times;
-                </button>
-            </form>
+            <div class="reminder-header">
+                <span class="reminder-header-icon" aria-hidden="true">
+                    <i class="fa-solid fa-bell"></i>
+                </span>
+                <div>
+                    <h2 id="assessmentReminderTitle">Assessment Reminder</h2>
+                    <p class="reminder-subtitle">
+                        <?= $reminderIsStudent
+                            ? 'Please complete and submit your assessment before the deadline.'
+                            : $reminderCount . ($reminderCount === 1 ? ' student needs' : ' students need')
+                            . ' your assessment before the deadline.' ?>
+                    </p>
+                </div>
 
-            <h2 id="assessmentReminderTitle">Assessment Reminder</h2>
-            <p>Please complete and submit the following assessments before their deadlines.</p>
+                <form method="dialog" class="reminder-close-form">
+                    <button type="submit" class="reminder-close-icon" aria-label="Close reminder" autofocus>
+                        &times;
+                    </button>
+                </form>
+            </div>
 
-            <ul>
+            <ul class="reminder-list">
                 <?php foreach ($assessmentReminders as $reminder): ?>
-                    <li class="reminder-item">
-                        <strong class="reminder-countdown">
-                            <?= $reminder['days'] === 0
-                                ? 'Less than 1 day remaining'
-                                : $reminder['days'] . ($reminder['days'] === 1
-                                    ? ' day remaining'
-                                    : ' days remaining') ?>
-                        </strong>
+                    <?php
+                    $reminderName = htmlspecialchars($reminder['student'], ENT_QUOTES, 'UTF-8');
+                    $reminderAssessment = htmlspecialchars($reminder['assessment'], ENT_QUOTES, 'UTF-8');
+                    $reminderLeft = $reminder['days'] === 0
+                        ? 'Due today'
+                        : $reminder['days'] . ($reminder['days'] === 1 ? ' day left' : ' days left');
+                    ?>
+                    <li class="reminder-item<?= $reminder['days'] <= 2 ? ' is-urgent' : '' ?>">
+                        <div class="reminder-item-top">
+                            <div class="reminder-student">
+                                <span class="reminder-student-name"><?= $reminderName ?></span>
+                                <span class="reminder-meta">
+                                    <?= htmlspecialchars($reminder['student_id'], ENT_QUOTES, 'UTF-8') ?>
+                                    · <?= $reminderAssessment ?>
+                                    · Due <?= htmlspecialchars($reminder['due'], ENT_QUOTES, 'UTF-8') ?>
+                                </span>
+                            </div>
+                            <span class="reminder-badge"><?= $reminderLeft ?></span>
+                        </div>
 
-                        <a href="<?= htmlspecialchars($reminder['url'], ENT_QUOTES, 'UTF-8') ?>">
-                            <?= htmlspecialchars($reminder['assessment'], ENT_QUOTES, 'UTF-8') ?>
+                        <a class="reminder-action" href="<?= htmlspecialchars($reminder['url'], ENT_QUOTES, 'UTF-8') ?>">
+                            <?php if ($reminderIsStudent): ?>
+                                Open <?= $reminderAssessment ?>
+                            <?php else: ?>
+                                Assess <?= $reminderName ?>
+                            <?php endif; ?>
+                            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                         </a>
                     </li>
                 <?php endforeach; ?>
