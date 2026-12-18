@@ -450,9 +450,68 @@
     font: inherit;
 }
 
-.assignment-calendar-form .assignment-save {
+.assignment-calendar-actions {
+    display: flex;
     grid-column: 1 / -1;
-    justify-self: end;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .75rem;
+}
+
+.assignment-workspace .assignment-calendar-actions .assignment-save {
+    margin: 0;
+}
+
+.assignment-calendar-cancel {
+    padding: 10px 16px;
+    border: 1px solid #dbe4f1;
+    border-radius: 8px;
+    color: #192752;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.assignment-calendar-cancel:hover,
+.assignment-calendar-cancel:focus-visible {
+    border-color: #000080;
+    color: #000080;
+}
+
+.assignment-workspace .assignment-calendar-form .assignment-field input[readonly] {
+    background: #f4f6fa;
+    color: #4b5c79;
+    cursor: not-allowed;
+}
+
+.assignment-calendar-heading.assignment-calendar-editing {
+    margin-top: 0;
+    color: #000080;
+}
+
+.assignment-calendar-tools {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+.assignment-calendar-edit {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    padding: .3rem .7rem;
+    border: 1px solid #dbe4f1;
+    border-radius: 8px;
+    color: #000080;
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.assignment-calendar-edit:hover,
+.assignment-calendar-edit:focus-visible {
+    border-color: #000080;
+    background: #000080;
+    color: #fff;
 }
 
 .assignment-calendar-heading {

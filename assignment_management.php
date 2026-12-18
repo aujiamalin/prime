@@ -263,6 +263,7 @@ $academicSession = '';
 $semesterNumber = '1';
 $semesterStart = '';
 $semesterEnd = '';
+$editingSemester = null;
 
 // Load the academic calendar and process semester changes.
 if ($managementView === 'semesters') {
@@ -337,7 +338,8 @@ if ($managementView === 'semesters') {
                     $stmt->execute();
                     $stmt->close();
 
-                    header('Location: assignment_management.php?view=semesters&saved=semester', true, 303);
+                    $savedFlag = ($_POST['editing_key'] ?? '') === $semesterKeyToSave ? 'semester_updated' : 'semester';
+                    header('Location: assignment_management.php?view=semesters&saved=' . $savedFlag, true, 303);
                     exit;
                 }
             } catch (mysqli_sql_exception $e) {
@@ -353,6 +355,18 @@ if ($managementView === 'semesters') {
         error_log('Load academic calendar: ' . $e->getMessage());
         if ($semesterError === '') {
             $semesterError = 'Unable to load the academic calendar.';
+        }
+    }
+
+    // Edit an existing semester: keep its session and number, change only the dates.
+    $editKey = $isPost ? ($_POST['editing_key'] ?? '') : ($_GET['edit'] ?? '');
+    if (is_string($editKey) && isset($academicCalendar[$editKey])) {
+        $editingSemester = $academicCalendar[$editKey];
+        if (!$isPost) {
+            $academicSession = $editingSemester['session'];
+            $semesterNumber = (string) $editingSemester['number'];
+            $semesterStart = substr((string) $editingSemester['start'], 0, 10);
+            $semesterEnd = substr((string) $editingSemester['end'], 0, 10);
         }
     }
 }
@@ -1392,29 +1406,53 @@ $attemptNo = $student && $attemptKey !== null ? getAssessmentAttemptNo($selected
                         <p class="assignment-alert" role="alert">
                             <?= assignmentEscape($semesterError) ?>
                         </p>
-                    <?php elseif (($_GET['saved'] ?? '') === 'semester'): ?>
+                    <?php elseif (in_array($_GET['saved'] ?? '', ['semester', 'semester_updated'], true)): ?>
                         <p class="assignment-success" role="status">
-                            Academic semester saved.
+                            <?= ($_GET['saved'] === 'semester_updated') ? 'Academic semester updated.' : 'Academic semester saved.' ?>
                         </p>
+                    <?php endif; ?>
+
+                    <?php if ($editingSemester): ?>
+                        <h3 class="assignment-calendar-heading assignment-calendar-editing">
+                            Editing <?= assignmentEscape($editingSemester['label']) ?>
+                        </h3>
                     <?php endif; ?>
 
                     <form method="post" action="assignment_management.php?view=semesters" class="assignment-calendar-form">
                         <input type="hidden" name="csrf_token"
                             value="<?= assignmentEscape($_SESSION['assignment_csrf']) ?>">
 
-                        <div class="assignment-field">
-                            <label for="academicSession">Academic Session</label>
-                            <input type="text" name="academic_session" id="academicSession" placeholder="2026/2027"
-                                maxlength="9" required value="<?= assignmentEscape($academicSession) ?>">
-                        </div>
+                        <?php if ($editingSemester): ?>
+                            <input type="hidden" name="editing_key" value="<?= assignmentEscape($editingSemester['key']) ?>">
+                            <input type="hidden" name="academic_session" value="<?= assignmentEscape($editingSemester['session']) ?>">
+                            <input type="hidden" name="semester_number" value="<?= assignmentEscape((string) $editingSemester['number']) ?>">
 
-                        <div class="assignment-field">
-                            <label for="semesterNumber">Semester</label>
-                            <select name="semester_number" id="semesterNumber" required>
-                                <option value="1" <?= $semesterNumber === '1' ? 'selected' : '' ?>>Semester 1</option>
-                                <option value="2" <?= $semesterNumber === '2' ? 'selected' : '' ?>>Semester 2</option>
-                            </select>
-                        </div>
+                            <div class="assignment-field">
+                                <label for="academicSession">Academic Session</label>
+                                <input type="text" id="academicSession" readonly
+                                    value="<?= assignmentEscape($editingSemester['session']) ?>">
+                            </div>
+
+                            <div class="assignment-field">
+                                <label for="semesterNumber">Semester</label>
+                                <input type="text" id="semesterNumber" readonly
+                                    value="Semester <?= assignmentEscape((string) $editingSemester['number']) ?>">
+                            </div>
+                        <?php else: ?>
+                            <div class="assignment-field">
+                                <label for="academicSession">Academic Session</label>
+                                <input type="text" name="academic_session" id="academicSession" placeholder="2026/2027"
+                                    maxlength="9" required value="<?= assignmentEscape($academicSession) ?>">
+                            </div>
+
+                            <div class="assignment-field">
+                                <label for="semesterNumber">Semester</label>
+                                <select name="semester_number" id="semesterNumber" required>
+                                    <option value="1" <?= $semesterNumber === '1' ? 'selected' : '' ?>>Semester 1</option>
+                                    <option value="2" <?= $semesterNumber === '2' ? 'selected' : '' ?>>Semester 2</option>
+                                </select>
+                            </div>
+                        <?php endif; ?>
 
                         <div class="assignment-field">
                             <label for="semesterStart">Start Date</label>
@@ -1428,9 +1466,14 @@ $attemptNo = $student && $attemptKey !== null ? getAssessmentAttemptNo($selected
                                 required value="<?= assignmentEscape($semesterEnd) ?>">
                         </div>
 
-                        <button type="submit" class="assignment-save">
-                            Save Semester
-                        </button>
+                        <div class="assignment-calendar-actions">
+                            <?php if ($editingSemester): ?>
+                                <a class="assignment-calendar-cancel" href="assignment_management.php?view=semesters">Cancel</a>
+                            <?php endif; ?>
+                            <button type="submit" class="assignment-save">
+                                <?= $editingSemester ? 'Update Semester' : 'Save Semester' ?>
+                            </button>
+                        </div>
                     </form>
 
                     <h3 class="assignment-calendar-heading">Semesters</h3>
@@ -1446,9 +1489,16 @@ $attemptNo = $student && $attemptKey !== null ? getAssessmentAttemptNo($selected
                                             – <?= assignmentEscape(date('d M Y', strtotime($semester['end']))) ?>
                                         </span>
                                     </div>
-                                    <?php if ($semester['key'] === $calendarCurrentKey): ?>
-                                        <span class="assignment-calendar-current">Current</span>
-                                    <?php endif; ?>
+                                    <div class="assignment-calendar-tools">
+                                        <?php if ($semester['key'] === $calendarCurrentKey): ?>
+                                            <span class="assignment-calendar-current">Current</span>
+                                        <?php endif; ?>
+                                        <a class="assignment-calendar-edit"
+                                            href="assignment_management.php?view=semesters&amp;edit=<?= rawurlencode($semester['key']) ?>"
+                                            aria-label="Edit <?= assignmentEscape($semester['label']) ?>">
+                                            <i class="fa-solid fa-pen" aria-hidden="true"></i> Edit
+                                        </a>
+                                    </div>
                                 </li>
                             <?php endforeach; ?>
                         </ul>
