@@ -48,9 +48,10 @@ if ($isProgress) {
 if ($isProgress && (!is_string($semesterKey) || $semesterKey === '')) {
     periodResponse(422, 'The student has no current semester.');
 }
-// Parse the dates submitted by the schedule form.
+// Parse the dates submitted by the schedule form. All schedules are date-only,
+// and past dates are allowed.
 $timezone = new DateTimeZone('Asia/Kuala_Lumpur');
-$format = $isProgress ? 'Y-m-d\TH:i' : 'Y-m-d';
+$format = 'Y-m-d';
 $parseDate = static function ($value) use ($format, $timezone): ?DateTimeImmutable {
     if (!is_string($value))
         return null;
@@ -62,9 +63,9 @@ $closeDate = $parseDate($input['closes_at'] ?? null);
 if (!$closeDate || (!$openDate && !($isProposal && $stage === 'chairperson'))) {
     periodResponse(422, 'Select a valid opening and closing date.');
 }
-if (!$isProgress)
-    // Keep the selected closing date open through the end of that day.
-    $closeDate = $closeDate->modify('+1 day');
+$closeDay = $closeDate->format('Y-m-d');
+// Keep the selected closing date open through the end of that day.
+$closeDate = $closeDate->modify('+1 day');
 $adminId = (string) ($_SESSION['user_id'] ?? '');
 $transactionStarted = false;
 try {
@@ -118,24 +119,17 @@ try {
     $readPeriod->close();
     if ($isProposal && $stage === 'chairperson')
         $openDate = new DateTimeImmutable($assessmentAt, $timezone);
-    $now = new DateTimeImmutable('now', $timezone);
     $openDb = $openDate->format('Y-m-d H:i:s');
     $closeDb = $closeDate->format('Y-m-d H:i:s');
-    if ($closeDate <= $openDate || $closeDate <= $now) {
-        throw new DomainException('Closing must be after opening and in the future.', 422);
-    }
-    $earliestOpening = $isProgress ? $now->modify('+1 minute')->format('Y-m-d H:i:00') : $now->format('Y-m-d 00:00:00');
-    $savedOpening = $existing[$stage]['opens_at'] ?? null;
-    $automaticOpening = $isProposal && $stage === 'chairperson';
-    if ($openDb < $earliestOpening && $openDb !== $savedOpening && !$automaticOpening) {
-        throw new DomainException('Opening date cannot be in the past.', 422);
+    if ($closeDate <= $openDate) {
+        throw new DomainException('Closing date must be on or after the opening date.', 422);
     }
     if ($isProposal) {
         if ($stage === 'examiner' && $closeDb > $assessmentAt) {
             throw new DomainException('The Examiner early period must close before the presentation. Select an earlier closing date.', 422);
         }
     } elseif ($isProgress) {
-        if ($closeDb > $semester['end'])
+        if ($closeDay > substr((string) $semester['end'], 0, 10))
             throw new DomainException('Closing cannot be after the semester ends.', 422);
         if ($stage === 'supervisor' && $existing['student'] === null)
             throw new DomainException('Save the Student schedule first.', 409);

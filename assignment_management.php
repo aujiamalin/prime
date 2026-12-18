@@ -21,10 +21,6 @@ require_once __DIR__ . '/assessment_period.php';
 require_once __DIR__ . '/student_selector.php';
 date_default_timezone_set('Asia/Kuala_Lumpur');
 
-$calendarToday = new DateTimeImmutable('today');
-$calendarNow = new DateTimeImmutable('now');
-$calendarNextMinute = $calendarNow->modify('+1 minute');
-
 function assignmentEscape($value): string
 {
     return htmlspecialchars(
@@ -301,8 +297,6 @@ if ($managementView === 'semesters') {
             $semesterError = 'Please select Semester 1 or Semester 2.';
         } elseif (!$datesValid) {
             $semesterError = 'Select a valid start date and end date.';
-        } elseif ($startDate < $calendarToday || $endDate < $calendarToday) {
-            $semesterError = 'Semester dates cannot be in the past.';
         } elseif ($endDate < $startDate) {
             $semesterError = 'End date must be on or after the start date.';
         } else {
@@ -466,7 +460,8 @@ if ($isRecurringSchedule) {
 } elseif (!empty($isUpgradingSelected)) {
     $scheduleAssessmentType = 'Upgrading';
 }
-$scheduleDateOnly = !$isRecurringSchedule;
+// Every schedule is picked by date only; closing stays open through that whole day.
+$scheduleDateOnly = true;
 if (
     $isPost && $managementView === 'schedule' && isset($_POST['save_assessment_date']) &&
     ($_POST['scheduled_assessment_type'] ?? '') !== $scheduleAssessmentType
@@ -512,10 +507,6 @@ $canSetAssessmentDate = $managementView === 'schedule'
     && (!$isProgressSchedule || $dateSemesterKey !== '');
 
 $assessmentDateValue = '';
-$earliestPresentation = new DateTimeImmutable(
-    'tomorrow',
-    new DateTimeZone('Asia/Kuala_Lumpur')
-);
 $assessmentDateError = '';
 
 if ($canSetAssessmentDate && !$isProgressSchedule) {
@@ -528,7 +519,7 @@ if ($canSetAssessmentDate && !$isProgressSchedule) {
 
             $date = is_string($rawDate)
                 ? DateTimeImmutable::createFromFormat(
-                    '!Y-m-d\TH:i',
+                    '!Y-m-d',
                     $rawDate,
                     new DateTimeZone('Asia/Kuala_Lumpur')
                 )
@@ -536,10 +527,8 @@ if ($canSetAssessmentDate && !$isProgressSchedule) {
 
             if (!is_string($token) || !hash_equals($_SESSION['assignment_csrf'], $token)) {
                 $assessmentDateError = 'Please refresh the page and try again.';
-            } elseif (!$date || $date->format('Y-m-d\TH:i') !== $rawDate) {
-                $assessmentDateError = 'Please select a valid date and time.';
-            } elseif ($date < $earliestPresentation) {
-                $assessmentDateError = 'Presentation date must be tomorrow or later.';
+            } elseif (!$date || $date->format('Y-m-d') !== $rawDate) {
+                $assessmentDateError = 'Please select a valid date.';
             } else {
                 $conn->begin_transaction();
                 assessmentRows($conn, 'SELECT student_id FROM student WHERE student_id = ? FOR UPDATE', [$selectedStudentId]);
@@ -594,7 +583,7 @@ if ($canSetAssessmentDate && !$isProgressSchedule) {
         $stmt->close();
 
         if (!empty($savedDate['assessment_at'])) {
-            $assessmentDateValue = date('Y-m-d\TH:i', strtotime($savedDate['assessment_at']));
+            $assessmentDateValue = date('Y-m-d', strtotime($savedDate['assessment_at']));
         }
     } catch (Throwable $e) {
         $conn->rollback();
@@ -604,7 +593,7 @@ if ($canSetAssessmentDate && !$isProgressSchedule) {
 }
 
 $progressSemesterLimit = $progressSemesterEnd === '' ? ''
-    : date('Y-m-d\TH:i', strtotime($progressSemesterEnd));
+    : date('Y-m-d', strtotime($progressSemesterEnd));
 
 $globalSchedules = [];
 if ($managementView === 'schedule') {
@@ -1319,10 +1308,9 @@ $attemptNo = $student && $attemptKey !== null ? getAssessmentAttemptNo($selected
                                 value="<?= assignmentEscape($_SESSION['assignment_csrf']) ?>">
 
                             <div class="assignment-field">
-                                <label for="assessmentDate">Presentation Date &amp; Time</label>
-                                <input type="datetime-local" id="assessmentDate" name="assessment_at"
-                                    value="<?= assignmentEscape($assessmentDateValue) ?>"
-                                    min="<?= $earliestPresentation->format('Y-m-d\TH:i') ?>" required>
+                                <label for="assessmentDate">Presentation Date</label>
+                                <input type="date" id="assessmentDate" name="assessment_at"
+                                    value="<?= assignmentEscape($assessmentDateValue) ?>" required>
                             </div>
 
                             <button type="submit" class="assignment-save" name="save_assessment_date" value="1">
@@ -1365,17 +1353,15 @@ $attemptNo = $student && $attemptKey !== null ? getAssessmentAttemptNo($selected
 
                         <div class=" assignment-date-grid">
                             <div class="assignment-field">
-                                <label for="scheduleOpening">Opening Date<?= $scheduleDateOnly ? '' : ' &amp; Time' ?></label>
-                                <input type="<?= $scheduleDateOnly ? 'date' : 'datetime-local' ?>" id="scheduleOpening"
+                                <label for="scheduleOpening">Opening Date</label>
+                                <input type="date" id="scheduleOpening"
                                     oninput="updateScheduleClosingMinimum()"
-                                    min="<?= $scheduleDateOnly ? $calendarToday->format('Y-m-d') : $calendarNextMinute->format('Y-m-d\TH:i') ?>"
                                     <?php if ($isProgressSchedule): ?>max="<?= assignmentEscape($progressSemesterLimit) ?>"
                                     <?php endif; ?> required>
                             </div>
                             <div class="assignment-field">
-                                <label for="scheduleClosing">Closing Date<?= $scheduleDateOnly ? '' : ' &amp; Time' ?></label>
-                                <input type="<?= $scheduleDateOnly ? 'date' : 'datetime-local' ?>" id="scheduleClosing"
-                                    min="<?= $scheduleDateOnly ? $calendarToday->format('Y-m-d') : $calendarNextMinute->format('Y-m-d\TH:i') ?>"
+                                <label for="scheduleClosing">Closing Date</label>
+                                <input type="date" id="scheduleClosing"
                                     <?php if ($isProgressSchedule): ?>max="<?= assignmentEscape($progressSemesterLimit) ?>"
                                     <?php endif; ?> required>
                             </div>
@@ -1432,14 +1418,13 @@ $attemptNo = $student && $attemptKey !== null ? getAssessmentAttemptNo($selected
 
                         <div class="assignment-field">
                             <label for="semesterStart">Start Date</label>
-                            <input type="date" name="start_date" id="semesterStart"
-                                min="<?= $calendarToday->format('Y-m-d') ?>" required
+                            <input type="date" name="start_date" id="semesterStart" required
                                 value="<?= assignmentEscape($semesterStart) ?>">
                         </div>
 
                         <div class="assignment-field">
                             <label for="semesterEnd">End Date</label>
-                            <input type="date" name="end_date" id="semesterEnd" min="<?= $calendarToday->format('Y-m-d') ?>"
+                            <input type="date" name="end_date" id="semesterEnd"
                                 required value="<?= assignmentEscape($semesterEnd) ?>">
                         </div>
 
@@ -1901,12 +1886,12 @@ $attemptNo = $student && $attemptKey !== null ? getAssessmentAttemptNo($selected
 
             const primeScheduleStudentId = <?= json_encode($selectedStudentId, JSON_HEX_TAG) ?>;
             const primeScheduleSemester = <?= json_encode($dateSemesterKey, JSON_HEX_TAG) ?>;
-            const primeDateOnly = <?= $scheduleDateOnly ? 'true' : 'false' ?>;
 
             function updateScheduleClosingMinimum() {
                 const opening = document.getElementById('scheduleOpening');
                 const closing = document.getElementById('scheduleClosing');
-                closing.min = opening.value > opening.min ? opening.value : opening.min;
+                // Past dates are allowed; closing only has to be on or after opening.
+                closing.min = opening.value;
             }
 
             function fillGlobalSchedule() {
@@ -1934,16 +1919,8 @@ $attemptNo = $student && $attemptKey !== null ? getAssessmentAttemptNo($selected
                 const status = document.getElementById('scheduleSaveStatus');
                 const button = document.getElementById('saveScheduleButton');
 
-                if (!opening || !closing || (primeDateOnly ? closing < opening : closing <= opening)) {
+                if (!opening || !closing || closing < opening) {
                     status.textContent = 'Select a valid opening and closing date.';
-                    return;
-                }
-
-                const savedOpening = primeGlobalSchedules[stage]?.opening_display;
-                const keepsOpening = openingInput.readOnly || opening === savedOpening;
-
-                if ((!keepsOpening && opening < openingInput.min) || closing < closingInput.min) {
-                    status.textContent = 'Select opening and closing dates that are not in the past.';
                     return;
                 }
 
