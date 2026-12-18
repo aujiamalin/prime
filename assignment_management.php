@@ -501,6 +501,7 @@ if (
 $currentSemesterLabel = '';
 $currentSemesterKey = '';
 $progressSemesterEnd = '';
+$currentSemester = null;
 
 if (
     $managementView === 'schedule'
@@ -1302,6 +1303,12 @@ $attemptNo = $student && $attemptKey !== null ? getAssessmentAttemptNo($selected
                                 ? $currentSemesterLabel
                                 : 'No current semester registered.'
                             ) ?>
+                            <?php if (!empty($currentSemester['start']) && !empty($currentSemester['end'])): ?>
+                                <br><span class="assignment-semester-dates">
+                                    <?= assignmentEscape(date('d M Y', strtotime($currentSemester['start']))) ?>
+                                    – <?= assignmentEscape(date('d M Y', strtotime($currentSemester['end']))) ?>
+                                </span>
+                            <?php endif; ?>
                         </p>
                     <?php endif; ?>
                     <?php if ($needsReschedule && !$isRecurringSchedule): ?>

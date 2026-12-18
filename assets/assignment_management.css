@@ -604,3 +604,7 @@
     min-width: 0;
     box-sizing: border-box;
 }
+.assignment-semester-dates {
+    color: #4b5c79;
+    font-size: .875rem;
+}
