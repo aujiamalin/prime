@@ -183,7 +183,34 @@ function progressApproverLabel(mysqli $conn, string $adminId): string
         error_log('Progress approver lookup: ' . $e->getMessage());
     }
 
-    return $name !== '' ? "{$name} ({$adminId})" : $adminId;
+    return $name !== '' ? $name : $adminId;
+}
+
+/**
+ * Reviewed At for display only: the later of the form date and the approval date,
+ * always with the original approval time. The stored approved_at is not changed.
+ */
+function progressReviewedAtLabel(string $approvedAt, string $formDate): string
+{
+    $tz = new DateTimeZone('Asia/Kuala_Lumpur');
+
+    try {
+        $approved = new DateTimeImmutable($approvedAt, $tz);
+    } catch (Exception $e) {
+        return '—';
+    }
+
+    $form = DateTimeImmutable::createFromFormat('!d/m/Y', trim($formDate), $tz);
+    if ($form && $form->format('d/m/Y') === trim($formDate)
+        && $form->format('Y-m-d') > $approved->format('Y-m-d')) {
+        $approved = $form->setTime(
+            (int) $approved->format('H'),
+            (int) $approved->format('i'),
+            (int) $approved->format('s')
+        );
+    }
+
+    return $approved->format('d M Y, h:i A');
 }
 
 if ($student_data && $selectedSemester !== null) {
@@ -1212,11 +1239,11 @@ $criteria = $progress_rubric['criteria'];
                             <dt>Semester</dt>
                             <dd><?= progressEscape((string) ($selectedSemester['label'] ?? '—')) ?></dd>
 
-                            <dt>Approved By</dt>
+                            <dt>Reviewed By</dt>
                             <dd><?= progressEscape($progress_approved_by ?: '—') ?></dd>
 
-                            <dt>Approved At</dt>
-                            <dd><?= progressEscape(date('d M Y, h:i A', strtotime($progress_approved_at))) ?></dd>
+                            <dt>Reviewed At</dt>
+                            <dd><?= progressEscape(progressReviewedAtLabel($progress_approved_at, $progress_report_date)) ?></dd>
                         </dl>
                     </section>
                 <?php endif; ?>
