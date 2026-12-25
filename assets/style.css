@@ -3495,3 +3495,290 @@ html {
         max-width: 100%;
     }
 }
+
+/* ========================================
+   PAGES BEFORE LOGIN (home, login, forgot password, create account, account created)
+   One pattern for tablets and phones: logo and PRIME title on top, then a white
+   rounded card. Laptops (above 1200px) keep their current layout, because
+   .auth-card only groups elements there.
+======================================== */
+.auth-card {
+    display: contents;
+}
+
+@media screen and (max-width: 1200px) {
+    html body .outer-border.landing-page {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        height: auto;
+        min-height: calc(100vh - 32px);
+        min-height: calc(100dvh - 32px);
+        padding: clamp(64px, 9vh, 110px) clamp(16px, 5vw, 48px) clamp(28px, 5vh, 56px);
+        background-color: #F6F7FC;
+        background-image:
+            radial-gradient(circle at 1px 1px, rgba(0, 0, 128, 0.07) 1px, transparent 0),
+            linear-gradient(180deg, #EEF1FC 0%, #F8F9FE 45%, #FFFFFF 100%);
+        background-size: 22px 22px, 100% 100%;
+        overflow-x: hidden;
+    }
+
+    html body .outer-border.landing-page .landing-container {
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    html body .outer-border.landing-page .landing-container.landing-create {
+        max-width: 640px;
+    }
+
+    /* Brand: logo and title */
+    html body .outer-border.landing-page .logo {
+        width: auto;
+        max-width: min(72%, 300px);
+        max-height: 120px;
+        margin: 0 auto;
+        object-fit: contain;
+    }
+
+    html body .outer-border.landing-page .system-title {
+        margin: 14px auto 22px;
+        max-width: 30ch;
+        font-size: clamp(1.15rem, 0.9rem + 1vw, 1.5rem);
+        font-weight: 800;
+        line-height: 1.3;
+        color: #000080;
+        text-shadow: none;
+    }
+
+    html body .outer-border.forgot-page.landing-page .forgot-brand {
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    /* Back button: same round button on every page */
+    html body .outer-border.landing-page .back-btn {
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        border: 1px solid #E1E5F5;
+        border-radius: 50%;
+        background: #FFFFFF;
+        box-shadow: 0 4px 14px rgba(25, 35, 80, 0.08);
+        color: #000080;
+        font-size: 1rem;
+        z-index: 2;
+    }
+
+    /* The card */
+    html body .outer-border.landing-page :is(.login-form-wrapper, .register-form-wrapper, .forgot-wrapper, .auth-card) {
+        display: block;
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+        padding: clamp(22px, 4vw, 34px) clamp(18px, 4vw, 34px);
+        border: 1px solid #E6E9F4;
+        border-radius: 18px;
+        background: #FFFFFF;
+        box-shadow: 0 14px 40px rgba(25, 35, 80, 0.08);
+        text-align: left;
+        box-sizing: border-box;
+    }
+
+    html body .outer-border.landing-page .register-form-wrapper {
+        max-width: 640px;
+    }
+
+    html body .outer-border.landing-page .auth-card {
+        text-align: center;
+    }
+
+    /* Headings and subtitles */
+    html body .outer-border.landing-page :is(.login-header, .register-header, .forgot-title, .success-title, .welcome-section h2) {
+        margin: 0 0 8px;
+        color: #000080;
+        font-size: 1.5rem;
+        font-weight: 800;
+        line-height: 1.3;
+        text-align: center;
+        text-shadow: none;
+    }
+
+    html body .outer-border.landing-page .login-header {
+        margin-bottom: 20px;
+    }
+
+    html body .outer-border.landing-page :is(.register-subheader, .forgot-subtitle, .success-subtitle, .welcome-section p) {
+        max-width: 60ch;
+        margin: 0 auto 22px;
+        color: #667085;
+        font-size: 0.95rem;
+        font-weight: 400;
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    html body .outer-border.landing-page .register-header-group {
+        margin: 0 0 6px;
+        text-align: center;
+    }
+
+    /* Buttons: full width */
+    html body .outer-border.landing-page :is(.account-submit-button, .submit-btn-register, .forgot-submit) {
+        width: 100%;
+        min-height: 48px;
+        border-radius: 12px;
+        font-size: 1rem;
+    }
+
+    html body .outer-border.landing-page .register-actions {
+        width: 100%;
+        margin-top: 18px;
+    }
+
+    html body .outer-border.landing-page .create-account-container {
+        margin-top: 18px;
+        text-align: center;
+    }
+
+    /* Home page card: welcome text first, then the Login button */
+    html body .outer-border.landing-page .home-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    html body .outer-border.landing-page .home-card .welcome-section {
+        order: 0;
+        max-width: none;
+        margin: 0;
+    }
+
+    html body .outer-border.landing-page .home-card .welcome-section p {
+        margin-bottom: 0;
+    }
+
+    html body .outer-border.landing-page .home-card .login-box {
+        order: 1;
+        width: 100%;
+        margin: 22px 0 4px;
+    }
+
+    html body .outer-border.landing-page .home-card .login-btn {
+        width: min(100%, 280px);
+        height: 52px;
+        font-size: 15px;
+    }
+
+    /* Account created card */
+    html body .outer-border.landing-page .success-card .success-icon-wrapper {
+        width: 76px;
+        height: 76px;
+        margin: 0 auto 16px;
+        font-size: 2.4rem;
+    }
+
+    html body .outer-border.landing-page .success-card .success-icon-wrapper i {
+        font-size: inherit;
+    }
+
+    html body .outer-border.landing-page .success-card .redirect-text-only {
+        margin: 0;
+        color: #000080;
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    html body .outer-border.landing-page {
+        padding: 70px 14px 24px;
+        background-size: 18px 18px, 100% 100%;
+    }
+
+    html body .outer-border.landing-page .logo {
+        max-width: min(62%, 210px);
+        max-height: 84px;
+    }
+
+    html body .outer-border.landing-page .system-title {
+        margin: 10px auto 16px;
+        font-size: 1.02rem;
+    }
+
+    html body .outer-border.landing-page .back-btn {
+        top: 14px;
+        left: 14px;
+        width: 38px;
+        height: 38px;
+    }
+
+    html body .outer-border.landing-page :is(.login-form-wrapper, .register-form-wrapper, .forgot-wrapper, .auth-card) {
+        padding: 22px 16px;
+        border-radius: 16px;
+    }
+
+    html body .outer-border.landing-page :is(.login-header, .register-header, .forgot-title, .success-title, .welcome-section h2) {
+        font-size: 1.25rem;
+    }
+
+    html body .outer-border.landing-page :is(.register-subheader, .forgot-subtitle, .success-subtitle, .welcome-section p) {
+        margin-bottom: 18px;
+        font-size: 0.88rem;
+    }
+
+    html body .outer-border.landing-page .home-card .welcome-section p {
+        margin-bottom: 0;
+    }
+
+    html body .outer-border.landing-page .success-card .success-icon-wrapper {
+        width: 64px;
+        height: 64px;
+        font-size: 2rem;
+    }
+}
+
+@media screen and (max-width: 1200px) {
+    html body .outer-border.landing-page .home-card .login-box a {
+        display: block;
+        width: 100%;
+        max-width: 280px;
+    }
+
+    html body .outer-border.landing-page .home-card .login-box .login-btn {
+        width: 100%;
+    }
+
+    html body .outer-border.landing-page .home-card .welcome-section h2 {
+        font-size: 1.25rem;
+    }
+
+    html body .outer-border.forgot-page.landing-page .forgot-brand .logo {
+        max-width: min(72%, 300px);
+        max-height: 120px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    html body .outer-border.landing-page .home-card .welcome-section h2 {
+        font-size: 1.08rem;
+    }
+
+    html body .outer-border.forgot-page.landing-page .forgot-brand .logo {
+        max-width: min(62%, 210px);
+        max-height: 84px;
+    }
+}

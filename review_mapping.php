@@ -1025,13 +1025,167 @@ try {
             });
         });
     </script>
+    <style>
+        /* Student Outcome Mapping print view. It is built inside this page (no pop-up window),
+           so it also prints on iPhone and iPad, where pop-ups are blocked. */
+        #mappingPrintArea {
+            display: none;
+        }
+
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 10mm;
+            }
+
+            html,
+            body.printing-mapping {
+                display: block !important;
+                width: auto !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                background: #fff !important;
+            }
+
+            body.printing-mapping> :not(#mappingPrintArea) {
+                display: none !important;
+            }
+
+            body.printing-mapping #mappingPrintArea {
+                display: block !important;
+                color: #172033;
+                font-family: Arial, sans-serif;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            #mappingPrintArea * {
+                box-sizing: border-box;
+            }
+
+            #mappingPrintArea .mapping-page {
+                break-after: page;
+            }
+
+            #mappingPrintArea .mapping-page:last-child {
+                break-after: auto;
+            }
+
+            #mappingPrintArea .mapping-semester+.mapping-semester {
+                margin-top: 5mm;
+            }
+
+            #mappingPrintArea .print-semester-heading {
+                break-after: avoid;
+            }
+
+            #mappingPrintArea .print-header {
+                margin-bottom: 4mm;
+                padding-bottom: 3mm;
+                border-bottom: 2px solid #000080;
+            }
+
+            #mappingPrintArea h1 {
+                margin: 0 0 3mm;
+                color: #000080;
+                font-size: 16pt;
+            }
+
+            #mappingPrintArea .student-details {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 2mm 8mm;
+                font-size: 10pt;
+                line-height: 1.35;
+            }
+
+            #mappingPrintArea .student-details p {
+                margin: 0;
+                overflow-wrap: anywhere;
+            }
+
+            #mappingPrintArea .mapping-grid {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr);
+                gap: 4mm;
+            }
+
+            #mappingPrintArea .mapping-card {
+                min-width: 0;
+                padding: 3mm;
+                border: 1px solid #cbd2df;
+                border-radius: 2mm;
+                break-inside: avoid;
+            }
+
+            #mappingPrintArea h2 {
+                margin: 0 0 2mm;
+                padding-bottom: 2mm;
+                border-bottom: 1px solid #e2e6ee;
+                color: #000080;
+                font-size: 11pt;
+            }
+
+            #mappingPrintArea .report-radar-layout {
+                display: grid;
+                grid-template-columns: 42mm minmax(0, 1fr);
+                align-items: center;
+                gap: 3mm;
+            }
+
+            #mappingPrintArea .print-radar {
+                display: block;
+                width: 42mm;
+                height: 42mm;
+            }
+
+            #mappingPrintArea .report-bars {
+                display: grid;
+                gap: 2mm;
+                margin: 0;
+            }
+
+            #mappingPrintArea .report-bar-row {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) 13mm;
+                align-items: start;
+                gap: 1mm 2mm;
+                font-size: 8pt;
+                line-height: 1.25;
+            }
+
+            #mappingPrintArea .report-bar-row>span {
+                overflow-wrap: anywhere;
+            }
+
+            #mappingPrintArea .report-bar-row strong {
+                text-align: right;
+                white-space: nowrap;
+            }
+
+            #mappingPrintArea .report-bar-row progress {
+                display: none;
+            }
+
+            #mappingPrintArea .report-radar-axis {
+                font-weight: bold;
+                color: #000080;
+            }
+
+            #mappingPrintArea .monitor-empty {
+                font-size: 9pt;
+                color: #596579;
+            }
+        }
+    </style>
     <script>
         // Build a print view from the selected student's mapping results.
-        function printStudentMapping() {
+        function buildStudentMappingPrint() {
             const source = document.getElementById('studentMappingPrintSource');
             const filters = document.querySelector('.report-student-filters');
 
-            if (!source || !filters) return;
+            if (!source || !filters) return false;
 
             const selectedText = name => {
                 const select = filters.querySelector(`[name="${name}"]`);
@@ -1044,157 +1198,10 @@ try {
             const studentId = studentMatch ? studentMatch[2] : '';
             const assessment = selectedText('mapping_assessment');
             const isProgress = filters.querySelector('[name="mapping_assessment"]').value === 'progress';
-            const printWindow = window.open('', '_blank', 'width=1200,height=850');
 
-            if (!printWindow) {
-                alert('Please allow pop-ups to print the mapping.');
-                return;
-            }
-
-            const doc = printWindow.document;
-
-            doc.open();
-            doc.write(`<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<title>Student Outcome Mapping</title>
-<style>
-    @page {
-        size: A4 landscape;
-        margin: 10mm;
-    }
-
-    * {
-        box-sizing: border-box;
-    }
-
-    body {
-        margin: 0;
-        color: #172033;
-        background: #fff;
-        font-family: Arial, sans-serif;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
-
-    .mapping-page {
-        break-after: page;
-    }
-
-    .mapping-page:last-child {
-        break-after: auto;
-    }
-        .mapping-semester + .mapping-semester {
-    margin-top: 5mm;
-}
-    .print-semester-heading {
-    break-after: avoid;
-}
-        
-
-    .print-header {
-        margin-bottom: 4mm;
-        padding-bottom: 3mm;
-        border-bottom: 2px solid #000080;
-    }
-
-    h1 {
-        margin: 0 0 3mm;
-        color: #000080;
-        font-size: 16pt;
-    }
-
-    .student-details {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 2mm 8mm;
-        font-size: 10pt;
-        line-height: 1.35;
-    }
-
-    .student-details p {
-        margin: 0;
-        overflow-wrap: anywhere;
-    }
-
-    .mapping-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 4mm;
-    }
-
-    .mapping-card {
-        min-width: 0;
-        padding: 3mm;
-        border: 1px solid #cbd2df;
-        border-radius: 2mm;
-        break-inside: avoid;
-    }
-
-    h2 {
-        margin: 0 0 2mm;
-        padding-bottom: 2mm;
-        border-bottom: 1px solid #e2e6ee;
-        color: #000080;
-        font-size: 11pt;
-    }
-
-    .report-radar-layout {
-        display: grid;
-        grid-template-columns: 42mm minmax(0, 1fr);
-        align-items: center;
-        gap: 3mm;
-    }
-
-    .print-radar {
-        display: block;
-        width: 42mm;
-        height: 42mm;
-    }
-
-    .report-bars {
-        display: grid;
-        gap: 2mm;
-        margin: 0;
-    }
-
-    .report-bar-row {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 13mm;
-        align-items: start;
-        gap: 1mm 2mm;
-        font-size: 8pt;
-        line-height: 1.25;
-    }
-
-    .report-bar-row > span {
-        overflow-wrap: anywhere;
-    }
-
-    .report-bar-row strong {
-        text-align: right;
-        white-space: nowrap;
-    }
-
-    .report-bar-row progress {
-        display: none;
-    }
-
-    .report-radar-axis {
-        font-weight: bold;
-        color: #000080;
-    }
-
-    .monitor-empty {
-        font-size: 9pt;
-        color: #596579;
-    }
-</style>
-</head>
-<body></body>
-</html>`);
-            doc.close();
+            document.getElementById('mappingPrintArea')?.remove();
+            const area = document.createElement('div');
+            area.id = 'mappingPrintArea';
 
             const titles = {
                 CLO: 'CLO — Clusters of Learning Outcomes',
@@ -1203,32 +1210,29 @@ try {
                 VBE: 'VBE — Value Based Education'
             };
 
-            const images = [];
-
             source.querySelectorAll('[data-report-chart]').forEach((group, index) => {
-                const page = doc.createElement('section');
+                const page = document.createElement('section');
                 page.className = isProgress ? 'mapping-semester' : 'mapping-page';
 
-                const header = doc.createElement('header');
+                const header = document.createElement('header');
                 header.className = 'print-header';
 
-                const heading = doc.createElement('h1');
+                const heading = document.createElement('h1');
                 heading.textContent = 'STUDENT OUTCOME MAPPING';
                 header.append(heading);
 
-                const details = doc.createElement('div');
+                const details = document.createElement('div');
                 details.className = 'student-details';
 
                 [
                     ['Student Name', studentName],
                     ['Student ID', studentId],
                     ['Assessment', assessment],
-
                 ].forEach(([label, value]) => {
-                    const row = doc.createElement('p');
-                    const title = doc.createElement('strong');
+                    const row = document.createElement('p');
+                    const title = document.createElement('strong');
                     title.textContent = label + ': ';
-                    row.append(title, doc.createTextNode(value || '—'));
+                    row.append(title, document.createTextNode(value || '—'));
                     details.append(row);
                 });
 
@@ -1238,7 +1242,7 @@ try {
                 }
 
                 if (isProgress) {
-                    const semesterHeading = doc.createElement('h2');
+                    const semesterHeading = document.createElement('h2');
                     semesterHeading.className = 'print-semester-heading';
 
                     const semesterLabel = group.querySelector('h3')?.textContent.trim() || '—';
@@ -1247,7 +1251,7 @@ try {
                     page.append(semesterHeading);
                 }
 
-                const grid = doc.createElement('div');
+                const grid = document.createElement('div');
                 grid.className = 'mapping-grid';
 
                 ['LOD', 'VBE']
@@ -1262,10 +1266,10 @@ try {
                             ? document.getElementById(panelId)
                             : null;
 
-                        const card = doc.createElement('section');
+                        const card = document.createElement('section');
                         card.className = 'mapping-card';
 
-                        const title = doc.createElement('h2');
+                        const title = document.createElement('h2');
                         title.textContent = titles[category];
                         card.append(title);
 
@@ -1273,15 +1277,18 @@ try {
                             const copy = originalPanel.cloneNode(true);
                             copy.removeAttribute('hidden');
 
-                            // Copy each canvas as an image for reliable printing.
+                            // Copy each chart canvas as an image for reliable printing.
                             const originals = originalPanel.querySelectorAll('canvas');
 
-                            copy.querySelectorAll('canvas').forEach((canvas, index) => {
-                                const image = doc.createElement('img');
+                            copy.querySelectorAll('canvas').forEach((canvas, canvasIndex) => {
+                                const image = document.createElement('img');
                                 image.className = 'print-radar';
                                 image.alt = category + ' outcome chart';
-                                image.src = originals[index].toDataURL('image/png');
-                                images.push(image);
+                                try {
+                                    image.src = originals[canvasIndex].toDataURL('image/png');
+                                } catch (error) {
+                                    console.warn('Unable to copy chart.', error);
+                                }
                                 canvas.replaceWith(image);
                             });
 
@@ -1289,9 +1296,9 @@ try {
                                 element.removeAttribute('id');
                             });
 
-                            card.append(doc.importNode(copy, true));
+                            card.append(copy);
                         } else {
-                            const empty = doc.createElement('p');
+                            const empty = document.createElement('p');
                             empty.className = 'monitor-empty';
                             empty.textContent = 'No saved mapping for this category.';
                             card.append(empty);
@@ -1301,20 +1308,40 @@ try {
                     });
 
                 page.append(grid);
-
-                doc.body.append(page);
+                area.append(page);
             });
 
-            // Wait for the copied chart images before opening print preview.
-            Promise.all(
-                Array.from(doc.images).map(image =>
-                    image.decode().catch(() => { })
-                )
-            ).then(() => {
-                printWindow.focus();
-                printWindow.print();
-            });
+            document.body.append(area);
+            document.body.classList.add('printing-mapping');
+            return true;
         }
+
+        function finishStudentMappingPrint() {
+            document.body.classList.remove('printing-mapping');
+            document.getElementById('mappingPrintArea')?.remove();
+        }
+
+        let mappingPrintStarted = false;
+
+        // Runs synchronously inside the tap, which iPhone/iPad Safari requires for printing.
+        function printStudentMapping() {
+            if (!buildStudentMappingPrint()) return;
+
+            mappingPrintStarted = false;
+            window.print();
+
+            // Browsers inside other apps and home-screen shortcuts ignore print without any error.
+            setTimeout(() => {
+                if (mappingPrintStarted) return;
+                finishStudentMappingPrint();
+                alert('Printing is not available in this browser. Open this page in Safari or Chrome and tap Print again, or use the browser\'s Share > Print.');
+            }, 1500);
+        }
+
+        window.addEventListener('beforeprint', () => {
+            mappingPrintStarted = true;
+        });
+        window.addEventListener('afterprint', finishStudentMappingPrint);
     </script>
 
 </body>

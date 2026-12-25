@@ -173,13 +173,16 @@ if ($showResetForm && $email === '') {
 </head>
 
 <body>
-    <main class="outer-border forgot-page">
+    <main class="outer-border forgot-page landing-page">
         <a href="login.php" class="back-btn" aria-label="Back to Login">
             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
         </a>
 
         <div class="forgot-brand">
             <img src="images/logouthm.png" class="logo" alt="UTHM Logo">
+            <p class="system-title">
+                Postgraduate Research Integrated Monitoring and Evaluation System (PRIME)
+            </p>
         </div>
 
         <section class="forgot-wrapper" aria-labelledby="forgotTitle">

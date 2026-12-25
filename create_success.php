@@ -14,9 +14,9 @@
 
 <body>
 
-    <div class="outer-border">
+    <div class="outer-border landing-page">
 
-        <div class="landing-container">
+        <div class="landing-container landing-success">
 
             <img src="images/logouthm.png" class="logo" alt="UTHM Logo">
 
@@ -24,16 +24,18 @@
                 Postgraduate Research Integrated Monitoring and Evaluation System (PRIME)
             </h1>
 
-            <div class="success-icon-wrapper">
-                <i class="fa-solid fa-check"></i>
-            </div>
+            <div class="auth-card success-card">
+                <div class="success-icon-wrapper">
+                    <i class="fa-solid fa-check"></i>
+                </div>
 
-            <h2 class="success-title">Account Created Successfully!</h2>
-            <p class="success-subtitle">Thank You for registering, your account is now ready to use.</p>
+                <h2 class="success-title">Account Created Successfully!</h2>
+                <p class="success-subtitle">Thank You for registering, your account is now ready to use.</p>
 
-            <div class="redirect-text-only">
-                <i class="fa-solid fa-circle-notch fa-spin" style="color: #000080;"></i>
-                <span id="countdown-text">Redirecting to login page in 5 seconds...</span>
+                <div class="redirect-text-only">
+                    <i class="fa-solid fa-circle-notch fa-spin" style="color: #000080;"></i>
+                    <span id="countdown-text">Redirecting to login page in 5 seconds...</span>
+                </div>
             </div>
 
         </div>

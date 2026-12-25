@@ -105,12 +105,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 </head>
 
 <body>
-    <div class="outer-border">
+    <div class="outer-border landing-page">
         <a href="login.php" class="back-btn" aria-label="Back to Login">
             <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
         </a>
 
-        <div class="landing-container">
+        <div class="landing-container landing-create">
             <img src="images/logouthm.png" class="logo" alt="UTHM Logo">
 
             <h1 class="system-title">
