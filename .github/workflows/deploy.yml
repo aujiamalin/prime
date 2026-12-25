@@ -42,19 +42,32 @@ jobs:
             exit 1
           }
 
+      # The connection from GitHub's runner to the server sometimes drops for a
+      # moment, so try the copy up to 4 times. rsync only sends what is missing,
+      # so a retry is quick and safe.
       - name: Copy files to server
         shell: bash
+        timeout-minutes: 10
         run: |
-          set -euo pipefail
-          ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
-            root@72.60.208.141 "mkdir -p /srv/apps/auji"
-          rsync -az --no-owner --no-group \
-            --exclude='/.git/' \
-            --exclude='/.github/' \
-            --exclude='/_backup/' \
-            --exclude='/CLAUDE.md' \
-            -e "ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" \
-            ./ root@72.60.208.141:/srv/apps/auji/
+          set -uo pipefail
+          SSH_OPTS="-i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=4"
+          for attempt in 1 2 3 4; do
+            if ssh $SSH_OPTS root@72.60.208.141 "mkdir -p /srv/apps/auji" &&
+              rsync -az --no-owner --no-group \
+                --exclude='/.git/' \
+                --exclude='/.github/' \
+                --exclude='/_backup/' \
+                --exclude='/CLAUDE.md' \
+                -e "ssh $SSH_OPTS" \
+                ./ root@72.60.208.141:/srv/apps/auji/; then
+              echo "Copy succeeded on attempt $attempt"
+              exit 0
+            fi
+            echo "Copy attempt $attempt failed" >&2
+            [ "$attempt" -lt 4 ] && sleep 15
+          done
+          echo "Copy failed after 4 attempts" >&2
+          exit 1
 
       # The site runs in the prime-app container, whose image copies the code
       # at build time (Dockerfile: COPY . .). Rebuild it so new files go live.
@@ -64,5 +77,6 @@ jobs:
         run: |
           set -euo pipefail
           ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+            -o ConnectTimeout=20 -o ServerAliveInterval=15 -o ServerAliveCountMax=8 \
             root@72.60.208.141 \
             "cd /srv/apps/auji && docker compose up -d --build app"
