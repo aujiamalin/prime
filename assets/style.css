@@ -2328,7 +2328,7 @@ body:has(.sidebar-wrapper) .student-info-workspace .details-table-grid {
 }
 
 #assessmentReminder .reminder-student-id {
-    color: #6b7891;
+    color: inherit;
     font-weight: 400;
     white-space: nowrap;
 }
