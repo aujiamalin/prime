@@ -3498,15 +3498,15 @@ html {
 
 /* ========================================
    PAGES BEFORE LOGIN (home, login, forgot password, create account, account created)
-   One pattern for tablets and phones: logo and PRIME title on top, then a white
-   rounded card. Laptops (above 1200px) keep their current layout, because
-   .auth-card only groups elements there.
+   One pattern for every screen size: logo and PRIME title on top, then a white
+   rounded card. Phones get smaller sizes below.
+   (.auth-card wraps the content that has no card of its own.)
 ======================================== */
 .auth-card {
     display: contents;
 }
 
-@media screen and (max-width: 1200px) {
+@media screen {
     html body .outer-border.landing-page {
         display: flex;
         flex-direction: column;
@@ -3751,7 +3751,7 @@ html {
     }
 }
 
-@media screen and (max-width: 1200px) {
+@media screen {
     html body .outer-border.landing-page .home-card .login-box a {
         display: block;
         width: 100%;
@@ -3780,5 +3780,85 @@ html {
     html body .outer-border.forgot-page.landing-page .forgot-brand .logo {
         max-width: min(62%, 210px);
         max-height: 84px;
+    }
+}
+
+/* Pre-login pages on laptops and PCs: a little more room than on tablets. */
+@media screen and (min-width: 1201px) {
+    html body .outer-border.landing-page {
+        padding-top: clamp(56px, 8vh, 96px);
+    }
+
+    html body .outer-border.landing-page .logo,
+    html body .outer-border.forgot-page.landing-page .forgot-brand .logo {
+        max-width: 300px;
+        max-height: 120px;
+    }
+
+    html body .outer-border.landing-page .system-title {
+        max-width: 34ch;
+        font-size: 1.6rem;
+    }
+
+    html body .outer-border.landing-page :is(.login-form-wrapper, .forgot-wrapper, .auth-card) {
+        max-width: 520px;
+        padding: 34px 38px;
+    }
+
+    html body .outer-border.landing-page .landing-container.landing-create,
+    html body .outer-border.landing-page .register-form-wrapper {
+        max-width: 640px;
+    }
+
+    /* The home page has a long welcome text, so its card is wider. */
+    html body .outer-border.landing-page .landing-container.landing-home {
+        max-width: 820px;
+    }
+
+    html body .outer-border.landing-page .home-card {
+        max-width: 820px;
+        padding: 34px 48px;
+    }
+
+    html body .outer-border.landing-page .home-card .welcome-section h2 {
+        font-size: 1.35rem;
+    }
+
+    html body .outer-border.landing-page .home-card .welcome-section p {
+        max-width: 70ch;
+    }
+}
+
+/* Same spacing on every pre-login page, and small finishing details. */
+@media screen {
+    html body .outer-border.landing-page .landing-container {
+        gap: 0;
+    }
+
+    html body .outer-border.landing-page .system-title {
+        margin-top: 22px;
+    }
+
+    html body .outer-border.landing-page .form-options .forgot-link {
+        font-size: 0.9rem;
+        font-weight: 600;
+    }
+
+    html body .outer-border.landing-page .success-card .redirect-text-only {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    html body .outer-border.landing-page .system-title {
+        margin-top: 14px;
+    }
+
+    html body .outer-border.landing-page .success-card .redirect-text-only {
+        font-size: 0.82rem;
     }
 }
