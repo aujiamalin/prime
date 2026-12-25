@@ -3704,6 +3704,11 @@ html {
         max-width: 1000px;
         padding: 34px 48px;
     }
+
+    /* Same logo size on every page (Create Account used to have a smaller one). */
+    html body .outer-border.landing-page .landing-container.landing-create .logo {
+        max-width: min(100%, 350px);
+    }
 }
 
 /* ---------- Tablets and phones: smaller fonts and sizes ---------- */
