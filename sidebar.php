@@ -545,6 +545,28 @@ function renderPrimeSidebarToolbar(): void
             }
         });
 
+        // Choosing a menu page tucks the sidebar away; the › button brings it back.
+        sidebar.addEventListener('click', event => {
+            const link = event.target.closest('.submenu-item a[href]');
+            if (
+                !link || event.defaultPrevented || event.button !== 0 ||
+                event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+                link.target === '_blank'
+            ) return;
+
+            if (mobile.matches) {
+                mobileExpanded = false;
+            } else {
+                desktopExpanded = false;
+                try {
+                    sessionStorage.setItem(sidebarStorageKey, 'true');
+                } catch {
+                    // The page still opens; the sidebar just stays as it was.
+                }
+            }
+            updateLayout();
+        });
+
         backdrop.addEventListener('click', closeMobileMenu);
         document.addEventListener('keydown', event => {
             if (event.key === 'Escape') closeMobileMenu();
