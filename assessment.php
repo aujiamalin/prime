@@ -4290,33 +4290,11 @@ if (!empty($student_data['chairperson_id'])) {
             function finishPrint() {
                 document.body.classList.remove('printing-chair-report');
                 clearPrintCopies();
-                button.disabled = false;
             }
 
-            async function waitForImage(image) {
-                if (image.complete) return;
-
-                await new Promise(resolve => {
-                    const finish = () => {
-                        clearTimeout(timeout);
-                        image.removeEventListener('load', finish);
-                        image.removeEventListener('error', finish);
-                        resolve();
-                    };
-
-                    const timeout = setTimeout(finish, 5000);
-
-                    image.addEventListener('load', finish, { once: true });
-                    image.addEventListener('error', finish, { once: true });
-
-                    if (image.complete) finish();
-                });
-            }
-
-            button.addEventListener('click', async () => {
-                if (button.disabled) return;
-
-                button.disabled = true;
+            // Everything runs synchronously inside the click: iPhone/iPad Safari only opens
+            // the print dialog when window.print() is called directly from the tap.
+            button.addEventListener('click', () => {
                 clearPrintCopies();
 
                 try {
@@ -4347,18 +4325,7 @@ if (!empty($student_data['chairperson_id'])) {
                         }
                     });
 
-                    await Promise.all(
-                        Array.from(report.querySelectorAll('img'))
-                            .map(waitForImage)
-                    );
-
                     document.body.classList.add('printing-chair-report');
-
-                    await new Promise(resolve => {
-                        requestAnimationFrame(() => {
-                            requestAnimationFrame(resolve);
-                        });
-                    });
 
                     window.print();
 
