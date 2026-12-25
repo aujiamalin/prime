@@ -24,9 +24,9 @@ if (isset($_GET['logout'])) {
 </head>
 
 <body>
-    <div class="outer-border">
+    <div class="outer-border landing-page">
         <!-- Landing page content: UTHM logo, login link, and PRIME introduction. -->
-        <div class="landing-container">
+        <div class="landing-container landing-home">
             <img src="images/logouthm.png" class="logo" alt="UTHM Logo">
             <h1 class="system-title">
                 Postgraduate Research Integrated Monitoring and Evaluation System (PRIME)

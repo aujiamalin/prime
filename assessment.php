@@ -4292,47 +4292,80 @@ if (!empty($student_data['chairperson_id'])) {
                 clearPrintCopies();
             }
 
+            // Turn the on-screen report into its print layout (comments as text, signatures as images).
+            function preparePrint() {
+                clearPrintCopies();
+
+                report.querySelectorAll('textarea').forEach(field => {
+                    const text = document.createElement('div');
+
+                    text.className =
+                        'chair-print-copy chair-print-comment';
+
+                    text.textContent = field.value.trim() || '—';
+
+                    field.insertAdjacentElement('afterend', text);
+                });
+
+                report.querySelectorAll('canvas').forEach(canvas => {
+                    try {
+                        const image = document.createElement('img');
+
+                        image.className =
+                            'chair-print-copy chair-print-signature';
+
+                        image.alt = 'Chairperson signature or stamp';
+                        image.src = canvas.toDataURL('image/png');
+
+                        canvas.insertAdjacentElement('afterend', image);
+                    } catch (error) {
+                        console.warn('Unable to prepare stamp.', error);
+                    }
+                });
+
+                document.body.classList.add('printing-chair-report');
+            }
+
+            let printStarted = false;
+
             // Everything runs synchronously inside the click: iPhone/iPad Safari only opens
             // the print dialog when window.print() is called directly from the tap.
             button.addEventListener('click', () => {
-                clearPrintCopies();
-
                 try {
-                    report.querySelectorAll('textarea').forEach(field => {
-                        const text = document.createElement('div');
-
-                        text.className =
-                            'chair-print-copy chair-print-comment';
-
-                        text.textContent = field.value.trim() || '—';
-
-                        field.insertAdjacentElement('afterend', text);
-                    });
-
-                    report.querySelectorAll('canvas').forEach(canvas => {
-                        try {
-                            const image = document.createElement('img');
-
-                            image.className =
-                                'chair-print-copy chair-print-signature';
-
-                            image.alt = 'Chairperson signature or stamp';
-                            image.src = canvas.toDataURL('image/png');
-
-                            canvas.insertAdjacentElement('afterend', image);
-                        } catch (error) {
-                            console.warn('Unable to prepare stamp.', error);
-                        }
-                    });
-
-                    document.body.classList.add('printing-chair-report');
-
-                    window.print();
-
+                    preparePrint();
                 } catch (error) {
                     finishPrint();
                     console.error('Unable to prepare report.', error);
                     alert('Unable to prepare the report. Please try again.');
+                    return;
+                }
+
+                printStarted = false;
+                window.print();
+
+                // Browsers inside other apps (e.g. a link opened from WhatsApp) and home-screen
+                // shortcuts ignore print requests without any error. Explain what to do instead.
+                setTimeout(() => {
+                    if (printStarted) return;
+                    finishPrint();
+                    const message = 'Printing is not available in this browser. Open this page in Safari or Chrome and tap Print again, or use the browser\'s Share > Print.';
+                    if (typeof showPrimeToast === 'function' && document.getElementById('primeToast')) {
+                        showPrimeToast(message, 'warning');
+                    } else {
+                        alert(message);
+                    }
+                }, 1500);
+            });
+
+            // Printing from the browser menu (Share > Print, Ctrl+P) also prints just the report.
+            window.addEventListener('beforeprint', () => {
+                printStarted = true;
+                if (!document.body.classList.contains('printing-chair-report')) {
+                    try {
+                        preparePrint();
+                    } catch (error) {
+                        finishPrint();
+                    }
                 }
             });
 

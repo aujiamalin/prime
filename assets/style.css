@@ -3321,50 +3321,152 @@ body :is(#recommendationBox, #headerRecommendationBox, #finalRecommendationBox, 
     cursor: pointer;
 }
 /* ========================================
-   LANDING AND LOGIN ON TABLETS
-   Keep the laptop proportions on iPad-sized screens instead of the
-   phone-sized logo, title and narrow welcome text.
+   LANDING AND LOGIN ON TABLETS AND PHONES
+   Uses page classes (.landing-page, .landing-home, .landing-login) rather than
+   :has(), so older iPad and iPhone Safari apply them too.
 ======================================== */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 .outer-border .form-options .forgot-link {
     inline-size: auto;
     white-space: nowrap;
 }
 
+/* Tablets: laptop proportions. */
 @media screen and (min-width: 601px) and (max-width: 1200px) {
-    .outer-border .landing-container:has(:is(.login-box, .login-form-wrapper)) {
+    .outer-border .landing-home,
+    .outer-border .landing-login {
         gap: 20px;
     }
 
-    .outer-border .landing-container:has(:is(.login-box, .login-form-wrapper)) .logo {
-        max-width: min(80%, 340px);
-        max-height: 150px;
+    .outer-border .landing-home .logo,
+    .outer-border .landing-login .logo {
+        max-width: min(80%, 360px);
+        max-height: 160px;
     }
 
-    .outer-border .landing-container:has(:is(.login-box, .login-form-wrapper)) .system-title {
+    .outer-border .landing-home .system-title,
+    .outer-border .landing-login .system-title {
         margin: 8px 0;
-        font-size: clamp(1.6rem, 1rem + 1.6vw, 2rem);
+        font-size: clamp(1.6rem, 1rem + 1.6vw, 2.1rem);
     }
 
-    .outer-border .landing-container:has(.login-box) .login-btn {
-        width: 230px;
-        height: 58px;
-        font-size: 14px;
+    .outer-border .landing-home .login-btn {
+        width: 240px;
+        height: 60px;
+        font-size: 15px;
     }
 
-    .outer-border .landing-container:has(.login-box) .welcome-section h2 {
+    .outer-border .landing-home .welcome-section h2 {
         margin: 8px 0 12px;
-        font-size: 1.2rem;
+        font-size: 1.25rem;
         font-weight: 700;
     }
 
-    .outer-border .landing-container:has(.login-box) .welcome-section p {
+    .outer-border .landing-home .welcome-section p {
         max-width: min(100%, 80ch);
         font-size: 1rem;
-        line-height: 1.6;
+        line-height: 1.65;
     }
 
-    .outer-border .landing-container .login-form-wrapper {
+    .outer-border .landing-login .login-form-wrapper {
         max-width: 620px;
+    }
+}
+
+/* Upright tablets and phones: start near the top instead of centring the
+   content in a very tall screen, which left large empty gaps. */
+@media screen and (max-width: 1200px) and (orientation: portrait) {
+    body .outer-border.landing-page {
+        align-items: flex-start;
+        height: auto;
+        min-height: calc(100vh - 32px);
+        padding-top: clamp(32px, 9vh, 120px);
+    }
+}
+
+/* Phones: smaller text sized for the screen. */
+@media screen and (max-width: 600px) {
+    .outer-border .landing-home,
+    .outer-border .landing-login {
+        gap: 12px;
+    }
+
+    .outer-border .landing-home .logo,
+    .outer-border .landing-login .logo {
+        max-width: min(70%, 220px);
+        max-height: 90px;
+    }
+
+    .outer-border .landing-home .system-title,
+    .outer-border .landing-login .system-title {
+        margin: 4px 0;
+        font-size: 1.1rem;
+        line-height: 1.35;
+    }
+
+    .outer-border .landing-home .login-btn {
+        width: 180px;
+        height: 48px;
+        font-size: 13px;
+    }
+
+    .outer-border .landing-home .welcome-section h2 {
+        margin: 6px 0 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    .outer-border .landing-home .welcome-section p {
+        max-width: none;
+        font-size: 0.85rem;
+        line-height: 1.55;
+    }
+
+    .outer-border .landing-login .login-header {
+        font-size: 1.35rem;
+    }
+
+    .outer-border .landing-login .forgot-link,
+    .outer-border .landing-login .create-account {
+        font-size: 0.95rem;
+    }
+}
+
+/* ========================================
+   iPHONE AND iPAD (Safari) ONLY
+======================================== */
+@supports (-webkit-touch-callout: none) {
+    /* Safari gives date fields a fixed minimum width unless their native look is
+       turned off, so side-by-side Opening/Closing dates overflowed their boxes. */
+    input[type="date"],
+    input[type="datetime-local"],
+    input[type="time"] {
+        -webkit-appearance: none;
+        appearance: none;
+        display: block;
+        min-width: 0;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    input[type="date"]::-webkit-date-and-time-value,
+    input[type="datetime-local"]::-webkit-date-and-time-value {
+        margin: 0;
+        min-width: 0;
+        text-align: left;
+    }
+
+    /* Safari zooms the whole page when a field with text under 16px is tapped
+       (e.g. Additional Comments / Remarks), making everything look too big. */
+    input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+    textarea,
+    select {
+        font-size: 16px !important;
     }
 }
 
