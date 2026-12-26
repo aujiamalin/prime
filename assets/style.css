@@ -3735,3 +3735,61 @@ html body .outer-border {
         margin-top: 16px;
     }
 }
+
+/* ========================================
+   PAGES BEFORE LOGIN ON TABLETS (iPad): CENTRED
+   Content sits in the middle of the screen, with the space shared evenly above
+   and below, instead of leaving a large empty area at the bottom.
+   Phones and laptops are not affected.
+======================================== */
+@media screen and (min-width: 601px) and (max-width: 1200px) {
+    /* Auto margins centre the content but, unlike align-items: center, never
+       cut off the top of a page that is taller than the screen. */
+    html body .outer-border {
+        padding-top: 72px !important;
+        padding-bottom: 56px !important;
+    }
+
+    html body .outer-border .landing-container {
+        margin-top: auto !important;
+        margin-bottom: auto !important;
+    }
+
+    html body .outer-border.forgot-page .forgot-brand {
+        margin-top: auto !important;
+    }
+
+    html body .outer-border.forgot-page .forgot-wrapper {
+        margin-bottom: auto !important;
+    }
+
+    /* A little more room between items on taller iPads */
+    html body .outer-border .landing-container {
+        gap: clamp(12px, 1.6vh, 20px) !important;
+    }
+
+    html body .outer-border .landing-container .login-form-wrapper {
+        margin-top: clamp(6px, 1.6vh, 20px);
+    }
+
+    html body .outer-border .login-form-wrapper .login-header {
+        margin-bottom: 14px;
+    }
+
+    html body .outer-border .login-form-wrapper .input-group,
+    html body .outer-border.forgot-page .forgot-wrapper .input-group {
+        min-height: 52px;
+    }
+
+    html body .outer-border .login-form-wrapper .input-group {
+        margin-bottom: 16px;
+    }
+
+    html body .outer-border .login-form-wrapper .account-submit-button {
+        min-height: 52px;
+    }
+
+    html body .outer-border .login-form-wrapper .create-account-container {
+        margin-top: 18px;
+    }
+}
