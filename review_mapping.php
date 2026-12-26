@@ -1036,6 +1036,19 @@ try {
             @page {
                 size: A4 landscape;
                 margin: 10mm;
+
+                /* Page number only. Empty boxes stop Chrome adding its own date, title and link. */
+                @top-left { content: ""; }
+                @top-center { content: ""; }
+                @top-right { content: ""; }
+                @bottom-left { content: ""; }
+                @bottom-right { content: ""; }
+                @bottom-center {
+                    content: "Page " counter(page) " of " counter(pages);
+                    font-family: Arial, sans-serif;
+                    font-size: 8pt;
+                    color: #444;
+                }
             }
 
             html,
