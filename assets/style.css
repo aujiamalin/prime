@@ -3617,35 +3617,38 @@ html body .outer-border {
 }
 
 /* ========================================
-   PAGES BEFORE LOGIN ON PHONES: TEXT SIZE AND FILLING THE SCREEN
+   PAGES BEFORE LOGIN ON PHONES: TEXT SIZE AND SPACING
    - Slightly smaller title, links and headings.
-   - Spacing grows with the screen height (vh): taller phones get more room
-     between the text, fields and buttons, so the page is not left with a
-     large empty area. The logo stays in the same place on every page.
+   - Bigger logo, starting just below the back arrow.
+   - Even, moderate gaps that grow a little on taller phones.
+   The logo stays in the same place on every page.
 ======================================== */
 @media screen and (max-width: 600px) {
     html body .outer-border {
-        --auth-top: clamp(56px, 12.5vh, 124px);
-        --auth-logo-h: clamp(60px, 9vh, 88px);
+        --auth-top: clamp(58px, 8vh, 72px);
+        --auth-logo-w: min(80%, 290px);
+        --auth-logo-h: clamp(76px, 11vh, 100px);
     }
 
     html body .outer-border .landing-container {
-        gap: clamp(10px, 2.4vh, 24px) !important;
+        gap: clamp(12px, 1.8vh, 16px) !important;
     }
 
     /* Text sizes */
     html body .outer-border .landing-container .system-title {
+        margin: 4px auto 0 !important;
         font-size: 0.95rem !important;
         line-height: 1.45;
         text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.18);
     }
 
     html body .outer-border .landing-container .welcome-section h2 {
+        margin: 0 0 8px;
         font-size: 0.95rem;
     }
 
     html body .outer-border .landing-container .welcome-section p {
-        line-height: 1.75;
+        line-height: 1.7;
     }
 
     html body .outer-border .form-options .forgot-link,
@@ -3657,77 +3660,78 @@ html body .outer-border {
         font-size: 1.25rem;
     }
 
-    /* Room between the title and the main content */
+    /* Gap between the title and the main content */
     html body .outer-border .landing-container .login-form-wrapper {
-        margin-top: clamp(8px, 4.5vh, 48px) !important;
+        margin-top: clamp(10px, 2.4vh, 22px) !important;
     }
 
     html body .outer-border.forgot-page .forgot-brand {
-        margin-bottom: clamp(16px, 5vh, 52px) !important;
+        width: 100%;
+        margin-bottom: clamp(18px, 3vh, 28px) !important;
     }
 
     html body .outer-border .landing-container .login-box {
-        margin: clamp(8px, 4vh, 40px) auto clamp(8px, 3vh, 30px) !important;
+        margin: clamp(10px, 2.4vh, 22px) auto clamp(6px, 1.6vh, 14px) !important;
     }
 
     html body .outer-border .landing-container .success-icon-wrapper {
-        margin-top: clamp(12px, 6vh, 60px) !important;
+        margin-top: clamp(12px, 3vh, 28px) !important;
     }
 
     html body .outer-border .landing-container .register-form-wrapper {
-        margin-top: clamp(4px, 2.4vh, 24px);
+        margin-top: clamp(6px, 1.6vh, 14px);
     }
 
     /* Login form */
     html body .outer-border .login-form-wrapper .login-header {
-        margin-bottom: clamp(8px, 2vh, 20px);
+        margin-bottom: 10px;
     }
 
     html body .outer-border .login-form-wrapper .input-group {
-        min-height: clamp(46px, 6.6vh, 56px);
-        margin-bottom: clamp(12px, 2.6vh, 24px);
+        min-height: 50px;
+        margin-bottom: 14px;
     }
 
     html body .outer-border .login-form-wrapper .form-options {
-        margin: clamp(4px, 1vh, 10px) 0 clamp(16px, 3.4vh, 32px);
+        margin: 2px 0 18px;
     }
 
     html body .outer-border .login-form-wrapper .account-submit-button {
-        min-height: clamp(46px, 6.6vh, 56px);
+        min-height: 50px;
     }
 
     html body .outer-border .login-form-wrapper .create-account-container {
-        margin-top: clamp(16px, 3.6vh, 34px);
+        margin-top: 18px;
     }
 
     /* Home */
     html body .outer-border .landing-container .login-btn {
-        height: clamp(48px, 6.6vh, 56px);
+        height: 50px;
     }
 
     /* Account created */
     html body .outer-border .landing-container .success-title {
-        margin: clamp(8px, 2vh, 20px) 0 clamp(8px, 1.6vh, 16px);
+        margin: 12px 0 8px;
     }
 
     html body .outer-border .landing-container .success-subtitle {
-        margin-bottom: clamp(16px, 4vh, 40px);
+        margin-bottom: 20px;
     }
 
     /* Forgot password card */
     html body .outer-border.forgot-page .forgot-wrapper {
-        padding: clamp(22px, 4vh, 38px) 16px !important;
+        padding: 26px 16px !important;
     }
 
     html body .outer-border.forgot-page .forgot-wrapper .forgot-subtitle {
-        margin-bottom: clamp(16px, 3.4vh, 32px);
+        margin-bottom: 18px;
     }
 
     html body .outer-border.forgot-page .forgot-wrapper .input-group {
-        min-height: clamp(46px, 6.6vh, 56px);
+        min-height: 50px;
     }
 
     html body .outer-border.forgot-page .forgot-wrapper .register-actions {
-        margin-top: clamp(14px, 3vh, 28px);
+        margin-top: 16px;
     }
 }
