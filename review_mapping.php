@@ -751,6 +751,7 @@ try {
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/style.css?v=<?= filemtime(__DIR__ . '/assets/style.css') ?>">
     <link rel="stylesheet" href="assets/review_mapping.css?v=<?= filemtime(__DIR__ . '/assets/review_mapping.css') ?>">
+    <script src="assets/print_touch.js?v=<?= filemtime(__DIR__ . '/assets/print_touch.js') ?>"></script>
 </head>
 
 <body>

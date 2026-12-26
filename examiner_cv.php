@@ -463,6 +463,7 @@ $photoUrl = $photoSrc($photo);
         <title>Examiner CV</title>
         <link rel="stylesheet" href="assets/examiner_cv.css?v=<?= filemtime(__DIR__ . '/assets/examiner_cv.css') ?>">
         <link rel="stylesheet" href="assets/style.css?v=<?= filemtime(__DIR__ . '/assets/style.css') ?>">
+        <script src="assets/print_touch.js?v=<?= filemtime(__DIR__ . '/assets/print_touch.js') ?>"></script>
     </head>
 
     <body class="cv-standalone">

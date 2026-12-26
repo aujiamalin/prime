@@ -1788,6 +1788,7 @@ if (!empty($student_data['chairperson_id'])) {
 
     <?= renderAssessmentAttemptClient($attemptNo) ?>
 
+    <script src="assets/print_touch.js?v=<?= filemtime(__DIR__ . '/assets/print_touch.js') ?>"></script>
 </head>
 
 <body>
