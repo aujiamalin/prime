@@ -395,11 +395,11 @@ if (
 
 <body>
 
-    <div class="outer-border landing-page">
+    <div class="outer-border">
         <a href="index.php" class="back-btn">
             <i class="fa-solid fa-arrow-left"></i>
         </a>
-        <div class="landing-container landing-login">
+        <div class="landing-container">
 
             <img src="images/logouthm.png" class="logo" alt="UTHM Logo">
 

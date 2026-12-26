@@ -24,31 +24,29 @@ if (isset($_GET['logout'])) {
 </head>
 
 <body>
-    <div class="outer-border landing-page">
+    <div class="outer-border">
         <!-- Landing page content: UTHM logo, login link, and PRIME introduction. -->
-        <div class="landing-container landing-home">
+        <div class="landing-container">
             <img src="images/logouthm.png" class="logo" alt="UTHM Logo">
             <h1 class="system-title">
                 Postgraduate Research Integrated Monitoring and Evaluation System (PRIME)
             </h1>
 
-            <div class="auth-card home-card">
-                <div class="login-box">
-                    <a href="login.php">
-                        <button class="login-btn">LOGIN</button>
-                    </a>
-                </div>
+            <div class="login-box">
+                <a href="login.php">
+                    <button class="login-btn">LOGIN</button>
+                </a>
+            </div>
 
-                <div class="welcome-section">
-                    <h2>Welcome to the Postgraduate Research Integrated Monitoring and Evaluation System (PRIME)</h2>
-                    <p>
-                        PRIME is a centralized one-stop portal for Universiti Tun Hussein Onn Malaysia (UTHM) postgraduate
-                        candidates in research mode, designed to support continuous assessment, structured monitoring, and
-                        systematic evaluation of research progress. The system enables transparent tracking of milestones,
-                        supervisory feedback, and performance records throughout the candidature period, ensuring effective
-                        governance, academic accountability, and timely completion of postgraduate research.
-                    </p>
-                </div>
+            <div class="welcome-section">
+                <h2>Welcome to the Postgraduate Research Integrated Monitoring and Evaluation System (PRIME)</h2>
+                <p>
+                    PRIME is a centralized one-stop portal for Universiti Tun Hussein Onn Malaysia (UTHM) postgraduate
+                    candidates in research mode, designed to support continuous assessment, structured monitoring, and
+                    systematic evaluation of research progress. The system enables transparent tracking of milestones,
+                    supervisory feedback, and performance records throughout the candidature period, ensuring effective
+                    governance, academic accountability, and timely completion of postgraduate research.
+                </p>
             </div>
         </div>
     </div>
