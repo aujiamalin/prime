@@ -1321,27 +1321,13 @@ try {
             document.getElementById('mappingPrintArea')?.remove();
         }
 
-        let mappingPrintStarted = false;
-
         // Runs synchronously inside the tap, which iPhone/iPad Safari requires for printing.
+        // No timer clean-up: iOS Safari does not fire beforeprint and Android prints later,
+        // so clearing early printed a blank page. The print area is hidden on screen.
         function printStudentMapping() {
             if (!buildStudentMappingPrint()) return;
-
-            mappingPrintStarted = false;
             window.print();
-
-            // Browsers inside other apps and home-screen shortcuts ignore print without any error.
-            setTimeout(() => {
-                if (mappingPrintStarted) return;
-                finishStudentMappingPrint();
-                alert('Printing is not available in this browser. Open this page in Safari or Chrome and tap Print again, or use the browser\'s Share > Print.');
-            }, 1500);
         }
-
-        window.addEventListener('beforeprint', () => {
-            mappingPrintStarted = true;
-        });
-        window.addEventListener('afterprint', finishStudentMappingPrint);
     </script>
 
 </body>

@@ -4326,8 +4326,6 @@ if (!empty($student_data['chairperson_id'])) {
                 document.body.classList.add('printing-chair-report');
             }
 
-            let printStarted = false;
-
             // Everything runs synchronously inside the click: iPhone/iPad Safari only opens
             // the print dialog when window.print() is called directly from the tap.
             button.addEventListener('click', () => {
@@ -4340,26 +4338,14 @@ if (!empty($student_data['chairperson_id'])) {
                     return;
                 }
 
-                printStarted = false;
+                // No timer clean-up: iPhone/iPad Safari opens the print sheet without firing
+                // beforeprint, and Android prints later, so clearing early printed a blank page.
+                // The print layout is hidden on screen and rebuilt before each print.
                 window.print();
-
-                // Browsers inside other apps (e.g. a link opened from WhatsApp) and home-screen
-                // shortcuts ignore print requests without any error. Explain what to do instead.
-                setTimeout(() => {
-                    if (printStarted) return;
-                    finishPrint();
-                    const message = 'Printing is not available in this browser. Open this page in Safari or Chrome and tap Print again, or use the browser\'s Share > Print.';
-                    if (typeof showPrimeToast === 'function' && document.getElementById('primeToast')) {
-                        showPrimeToast(message, 'warning');
-                    } else {
-                        alert(message);
-                    }
-                }, 1500);
             });
 
             // Printing from the browser menu (Share > Print, Ctrl+P) also prints just the report.
             window.addEventListener('beforeprint', () => {
-                printStarted = true;
                 if (!document.body.classList.contains('printing-chair-report')) {
                     try {
                         preparePrint();
@@ -4369,7 +4355,8 @@ if (!empty($student_data['chairperson_id'])) {
                 }
             });
 
-            window.addEventListener('afterprint', finishPrint);
+            // Not cleared on afterprint: iOS can fire it while the print sheet is still open.
+            // The print copies are hidden on screen and rebuilt before each print.
         })();
     </script>
 
