@@ -3427,6 +3427,7 @@ html body .outer-border {
     }
 
     html body .outer-border.forgot-page .forgot-brand {
+        width: 100%;
         margin: 0 auto 20px;
     }
 }
@@ -3434,13 +3435,13 @@ html body .outer-border {
 /* ---------- Tablets (iPad) ---------- */
 @media screen and (min-width: 601px) and (max-width: 1200px) {
     html body .outer-border {
-        --auth-top: clamp(56px, 8vh, 96px);
-        --auth-logo-w: 280px;
-        --auth-logo-h: 96px;
+        --auth-top: clamp(64px, 6.5vh, 84px);
+        --auth-logo-w: min(60%, 380px);
+        --auth-logo-h: clamp(104px, 11vh, 132px);
     }
 
     html body .outer-border .landing-container {
-        gap: 14px !important;
+        gap: 12px !important;
     }
 
     html body .outer-border .landing-container .system-title {
@@ -3608,11 +3609,10 @@ html body .outer-border {
     }
 }
 
-/* Upright iPad: start lower so the content sits nearer the middle of the screen
-   (the same offset on every page, so the logo stays in the same place). */
+/* Upright iPad: same top space as landscape, just below the back arrow. */
 @media screen and (min-width: 601px) and (max-width: 1200px) and (orientation: portrait) {
     html body .outer-border {
-        --auth-top: clamp(64px, 14vh, 190px);
+        --auth-top: clamp(64px, 6.5vh, 84px);
     }
 }
 
