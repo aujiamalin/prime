@@ -1328,10 +1328,6 @@
 	        grid-template-columns: 1fr !important;
 	    }
 
-	    .section-f-result-row:not(:has(> #finalRecommendationBox)) {
-	        grid-template-columns: 1fr !important;
-	    }
-
 	    .section-f-upload-area {
 	        align-items: flex-start;
 	    }
@@ -3432,10 +3428,6 @@
 	        box-sizing: border-box;
 	    }
 
-	    .section-f-result-row:has(> #finalRecommendationBox) {
-	        grid-template-columns: minmax(0, 1fr) !important;
-	    }
-
 	    .proposal-workspace:not(.progress-report-workspace) .section-a-main-layout .signature-pad {
 	        display: block;
 	        width: 100%;
@@ -3583,4 +3575,28 @@
 	    .info-label,
 	    .rubric-cluster-box) {
 	    text-transform: uppercase;
+	}
+
+	/* Printed forms keep their existing result rows. */
+	@media print and (max-width: 1200px) {
+
+	    .section-f-result-row:not(:has(> #finalRecommendationBox)) {
+	        grid-template-columns: 1fr !important;
+	    }
+	}
+
+	/* One result layout for every form and role: label on the left, result box on the right. */
+	@media screen and (max-width: 1200px) {
+
+	    .proposal-workspace .chair-declaration-layout {
+	        grid-template-columns: 1fr;
+	        gap: 22px;
+	    }
+
+	    .main-workspace .section-f-result-row,
+	    .main-workspace .chair-declaration-result-row {
+	        grid-template-columns: minmax(0, 280px) minmax(0, 240px);
+	        justify-content: start;
+	        gap: 16px;
+	    }
 	}
