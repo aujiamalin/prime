@@ -3584,3 +3584,21 @@
 	    .rubric-cluster-box) {
 	    text-transform: uppercase;
 	}
+
+	/* Small windows (601-1200px): Examiner and Progress Report results match the Chairperson
+	   form, label on the left and box on the right. Phones (600px and below) stay stacked. */
+	@media screen and (min-width: 601px) and (max-width: 1200px) {
+
+	    .proposal-workspace .section-f-right .section-f-result-row:not(#prime-no-id) {
+	        display: grid !important;
+	        grid-template-columns: minmax(0, 280px) minmax(0, min(240px, 55%)) !important;
+	        justify-content: start !important;
+	        gap: 16px !important;
+	        align-items: center !important;
+	    }
+
+	    .proposal-workspace .section-f-right .section-f-result-row> :not(.section-f-result-label) {
+	        width: 100%;
+	        min-width: 0;
+	    }
+	}
