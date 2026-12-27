@@ -3602,3 +3602,42 @@
 	        min-width: 0;
 	    }
 	}
+
+
+	/* Small windows: the rubric tables are wider than the screen and scroll sideways. Keep the
+	   Counted Marks and Additional Comments / Remarks rows the width of the visible area. */
+	@media screen and (max-width: 1200px) {
+
+	    .proposal-workspace :is(.proposal-rubric-scroll, .progress-table-wrap) {
+	        container-type: inline-size;
+	    }
+
+	    .proposal-workspace :is(.proposal-rubric-scroll, .progress-table-wrap) tr:is(:has(> td.remarks-header), :has(> td > textarea.rubric-remarks)) {
+	        display: flex;
+	        position: sticky;
+	        left: 0;
+	        width: 100cqw;
+	        box-sizing: border-box;
+	    }
+
+	    .proposal-workspace :is(.proposal-rubric-scroll, .progress-table-wrap) tr:is(:has(> td.remarks-header), :has(> td > textarea.rubric-remarks))> td {
+	        display: block;
+	        flex: 1 1 auto;
+	        min-width: 0;
+	        box-sizing: border-box;
+	    }
+
+	    .proposal-workspace :is(.proposal-rubric-scroll, .progress-table-wrap) tr:has(> td.remarks-header)> td.mark-cell {
+	        flex: 0 0 auto;
+	        min-width: 72px;
+	        display: flex;
+	        align-items: center;
+	        justify-content: center;
+	    }
+
+	    .proposal-workspace :is(.proposal-rubric-scroll, .progress-table-wrap) .rubric-remarks {
+	        width: 100%;
+	        max-width: 100%;
+	        box-sizing: border-box;
+	    }
+	}
